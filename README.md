@@ -159,3 +159,6 @@ Two original three-decision cases extend the visual lesson into histopathologica
 
 ## Matched thyrocyte ER retention cutaways (v0.47)
 An original pair of 960×720 Blender renders shows the secretory-pathway compartment in a polarized thyrocyte: thin versus distended rough-ER cisternae, symbolic Tg cargo, Golgi, apical vesicles and the extracellular lumen. The comparison is schematic, not a reconstruction, specimen or quantitative assay; human primary studies of intracellular retention motivate the comparison. The annotated color key, formative check, normal TEM link and staged retention case support evidence-based interpretation. Reproduce both images and two named editable scenes with blender -b -t 8 --python scripts/render-tg-retention.py -- OUTPUT_DIR.
+
+## Recall studio redesign (v0.48)
+Four topic decks organize all 35 recall cards by content, with six new source-linked evidence and mechanism prompts. The desk displays new, returning and future review dates, offers 5/10/all eligible cards, preserves overdue priority and supports practice-only sessions without altering the schedule. Reveal before self-rating; skipping does not change a due date. The original numeric card IDs and timestamp backup schema are preserved, so existing revision dates remain valid.

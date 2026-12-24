@@ -303,7 +303,13 @@ export const recall=[
  ['What is an important limit of PAS-positive thyroid colloid?','PAS highlights carbohydrate-rich material; it does not establish follicular lineage by itself.'],
  ['What separates thyroid follicular epithelium from a capillary?','Distinct basal laminae and a thin interstitial connective tissue compartment.'],
  ['What does megalin-associated thyroglobulin transcytosis illustrate?','Some intact precursor can cross thyrocytes rather than enter the principal lysosomal hormone-liberation route; experimental evidence is strongest in models.'],
- ['Why must a colloid gap be interpreted cautiously?','Fixation and processing may retract colloid; a gap does not independently prove increased thyroid activity.']
+ ['Why must a colloid gap be interpreted cautiously?','Fixation and processing may retract colloid; a gap does not independently prove increased thyroid activity.'],
+ ['Can a thyroglobulin-positive cell fail to secrete colloid normally?','Yes. Synthesis and intracellular protein detection do not establish export to the follicular lumen. Some variants impair trafficking.'],
+ ['Where has retained variant thyroglobulin been localized in human tissue?','Within distended rough endoplasmic reticulum in specific reported cases; ER dilation alone is nonspecific.'],
+ ['Why include a low-expression positive control in immunohistochemistry?','A strong-positive control may stain despite inadequate sensitivity to weak antigen expression. A failed low-positive reference limits the interpretation of negative samples.'],
+ ['Why can a fibrotic nodule boundary in dyshormonogenetic goiter mislead?','Fibrosis may distort the interface and mimic invasion. Additional representative sections and lesion-specific criteria are needed; the background does not exclude a coexisting malignancy.'],
+ ['How do NIS and TPO defects differ in location?','NIS-dependent trapping is on the basolateral membrane; TPO-dependent organification occurs at the apical colloid-facing interface. Iodide uptake does not establish successful organification.'],
+ ['What does a vascular corrosion cast demonstrate, and what does it not demonstrate?','It preserves the shape of resin-filled vascular lumina. It does not directly measure perfusion, living endothelial function or all tissue relationships.']
 ];
 
 // Original, source-linked teaching scripts: concise listening units, not copied prose.
