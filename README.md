@@ -108,3 +108,6 @@ Embed QA: the checked UFMG and gross-microanatomy iframe previews showed their a
 
 ## Visual study search (v0.30)
 Search now indexes twelve 3D/motion experiences (the follicular cutaway, six transport stages and five opt-in Sketchfab models) plus ten cross-edition comparison practicals. Each search result opens the exact scene or pair. Model metadata is local; a search never loads a streaming viewer. Comparative practice answers are not indexed.
+
+## Parathyroid three-dimensional comparison (v0.31)
+Original Blender schematic of adult parathyroid cellular cords, chief cells, oxyphil cells, stromal adipocytes, and intercord capillaries. Four camera-projected labels can be toggled; a real CC0 H&E image connects the model to microscopic appearance and two practical checks test architectural reasoning. No quantitative stereology is implied. Reference: [University of Leeds thyroid and parathyroid histology](https://histology.leeds.ac.uk/home/glandular/thyroid/) and [Indiana University endocrine atlas](https://vmicro.iusm.iu.edu/hs_vm/ppt/endocrine_students.pdf#page=16). Reproduce the render with `blender -b -t 8 --python scripts/render-parathyroid.py -- OUTPUT_DIR`; convert the generated still to JPEG. The original render is searchable, locally hosted, and does not contact Sketchfab.
