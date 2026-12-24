@@ -1,4 +1,8 @@
 export const sources=[
+ ['cap-thyroid','College of American Pathologists · Thyroid resection protocol v4.4.0.0 (2023)','https://www.cap.org/wp-content/uploads/2026/07/Thyroid_4.4.0.0.REL_CAPCP.pdf?download=true'],
+ ['pseudo-invasion','Chebib et al. · Vascular and capsular pseudoinvasion','https://pubmed.ncbi.nlm.nih.gov/19666948/'],
+ ['vascular-criteria','Pathological criteria and clinical significance of thyroid vascular invasion','https://pubmed.ncbi.nlm.nih.gov/21804527/'],
+ ['capsule-3d','3D serial reconstruction of capsular invasion in follicular tumors','https://pubmed.ncbi.nlm.nih.gov/21171511/'],
  ['guide-unknown24','Histology Guide · Look Alike 24, paired H&E sections','https://histologyguide.com/slideview/look-alike-24/21-slide-1.html'],
  ['guide-mhs209','Histology Guide · MHS 209 annotated composite specimen','https://histologyguide.com/slideview/MHS-209-thyroid-parathyroid-thymus/13-slide-1.html'],
  ['guide-para154','Histology Guide · MH 154 parathyroid comparator','https://www.histologyguide.com/slideview/MH-154-parathyroid/13-slide-1.html'],

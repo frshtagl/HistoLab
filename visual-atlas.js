@@ -13,6 +13,7 @@ export function buildVisualAtlas(c){
  add('lab:whole-slide','microscopy','Find the tissue boundary','Linked whole-slide H&E practical','Investigate paired sections from Histology Guide; record your interpretation before viewing the annotated specimen.','#slide/whole-slide',null,'Source-hosted visual practical');
  c.slides.forEach(x=>add('slide:'+x.id,'microscopy',x.title,x.mag,x.desc,'#slide/'+x.id,x.file,'Authentic H&E'));
  add('lab:stain','diagrams','Immunostain localization lab','Interactive teaching schematic','Compare nuclear, cytoplasmic and extracellular staining and simulate a failed positive control.','#slide/stain-lab',null,'Interactive diagram');
+ add('lab:interface','diagrams','Tumor interface serial-section lab','Interactive teaching schematic','Compare four hypothetical interface patterns across multiple planes.','#slide/interface-lab',null,'Interactive diagram');
  c.diagramAtlas.forEach(x=>add('diagram:'+x.id,'diagrams',x.title,x.kind,x.desc,'#mind/atlas/'+x.id,'diagrams/'+x.id+'.svg','Original diagram'));
  add('lab:follicle','models','One follicle in three dimensions','Original Blender','Inspect cutaway architecture with toggleable landmarks and a silent camera-orbit study.','#slide/3d','assets/3d/follicle.jpg','3D teaching render');
  add('lab:parathyroid','models','Solid cords, not follicles','Original Blender','Explore chief cells, oxyphils, adipocytes and vessels, then compare the maquette with genuine parathyroid H&E.','#slide/3d/parathyroid','assets/3d/parathyroid.jpg','3D teaching render');
