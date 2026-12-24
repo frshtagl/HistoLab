@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Solid endocrine focus in thyroid region;
+:Describe architecture and tissue context;
+:Review stain controls and consider a panel;
+switch (Convergent evidence in context)
+case (PTH / GATA3)
+ :Supports parathyroid\ndifferentiation;
+case (Calcitonin)
+ :Supports thyroid C-cell\ndifferentiation;
+case (Tg / TTF-1)
+ :Supports thyroid follicular\ndifferentiation;
+case (Equivocal or discordant)
+ :Reassess specimen and\nexpand differential;
+endswitch
+:Separate tissue lineage from biological behavior;
+:Integrate full criteria; no single stain proves malignancy;
+stop
+@enduml
