@@ -143,13 +143,14 @@ Visual companion: Find the ultimobranchial trajectory; direct mouse lineage trac
 
 Viva checkpoint: histology before full maturity
 Detecting thyroglobulin in an early specimen does not prove adult-level hormone output. Follicular organization, membrane polarity, enzyme expression and endocrine regulation mature across overlapping stages. Ectopic thyroid may retain recognizable follicles along the developmental migration pathway.
-Visual companion: Note that structural maturation, luminal colloid and full endocrine activity are not the same milestone.
+Visual companion: Inspect this original early follicular cutaway: the luminal colloid and epithelial polarity illustrate structural differentiation, not full mature endocrine output.
 
 Sources:
 Dom et al. · Human embryonic thyroid transcriptomics (2021) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8270686/
 Johansson et al. · C-cell lineage evidence (2015) — https://pubmed.ncbi.nlm.nih.gov/26395490/
 Human fetal thyroid morphometry (1992) — https://pubmed.ncbi.nlm.nih.gov/1504461/
 Histopathological characterization of ectopic thyroid (2018) — https://pmc.ncbi.nlm.nih.gov/articles/PMC5822907/
+Human fetal thyroid · ultrastructural observations of follicle formation — https://pubmed.ncbi.nlm.nih.gov/6627357/
 
 
 08 · Reading ultrastructure and sorting

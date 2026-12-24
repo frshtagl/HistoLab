@@ -1,3 +1,4 @@
+import {fetalStages} from './fetal-follicle.js';
 import {emStations} from './em-atlas.js';
 import {studyPaths} from './study-paths.js';
 // Local search index. Source content only: never indexes learner records,
@@ -30,6 +31,7 @@ export function buildStudyIndex(c){
  // Navigable learning experiences added after the original search index.
  add('lab:blender-follicle','3D and motion','Blender thyroid follicle cutaway','Original 3D anatomy studio','Explore a schematic thyroid follicle with five labeled structures, an annotated still and a silent camera orbit.','colloid cuboidal thyrocyte nucleus basal lamina capillary blender 3d render animation','#slide/3d');
  add('lab:blender-parathyroid','3D and motion','Blender parathyroid tissue block','Original 3D anatomy studio','Study solid endocrine cell cords, an oxyphil group, adipocytes and intercord vessels, then compare with an actual H&E specimen.','chief cells parathyroid oxyphil adipocyte capillary histology blender 3d render','#slide/3d/parathyroid');
+ fetalStages.forEach(s=>add('fetal:'+s.id,'3D and motion',s.title,'Original Blender development · '+s.interval,s.description,'fetal folliculogenesis thyroid precursor colloid 3d render','#slide/3d/fetal/'+s.id));
  (c.transportStages||[]).forEach(s=>add('motion:'+s.id,'3D and motion',s.title,'Thyroid hormone motion graphic · '+s.tag,s.description,'animation transport polarity '+s.token+' '+s.routes.map(r=>r.label).join(' '),'#slide/transport-motion/'+s.id));
  (c.sketchfabModels||[]).forEach(m=>add('sketchfab:'+m.id,'3D and motion',m.title,'Sketchfab · '+m.kind+' · '+m.author,m.summary,'model interactive 3d viewer '+m.tasks.join(' '),'#slide/sketchfab/'+m.id));
  (c.figureComparisons||[]).forEach(p=>{const figures=[p.left,p.right].map(id=>c.textbookFigures.find(f=>f.id===id)).filter(Boolean);add('figure-compare:'+p.id,'Comparisons',p.title,'Cross-edition comparative practical',p.prompt,figures.map(f=>f.figure+' '+f.title+' '+f.type).join(' '),'#mind/figure-compare/'+p.id)});
