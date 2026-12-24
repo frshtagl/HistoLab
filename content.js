@@ -290,6 +290,11 @@ export const listeningLessons=[
  ['Orient the electron micrograph','Trace the luminal interface first, then distinguish a supranuclear Golgi region and basal rough endoplasmic reticulum. A separate endothelial basal lamina lies beyond the follicular basal lamina, with connective tissue in between.'],
  ['Compare cargo routes','Lysosomes liberate free hormone from retrieved thyroglobulin. Experimental work also illustrates intact thyroglobulin crossing the cell through a megalin-associated pathway. The alternative route should not be equated with the predominant liberation of free thyroid hormone.'],
  ['Viva checkpoint: distinguish evidence from artifact','A peripheral follicle section may appear solid, and colloid may contract during preparation. Species also matters: a canine image may show clearer C cells than a human section. Use the entire architectural pattern, staining information, and confirmatory evidence.']
+ ]},
+ {id:'lineage-reasoning',title:'09 · Architecture, lineage and stain interpretation',tag:'Advanced comparative histology',sources:['para-lab','para-gata','para-pth','para-cyto','ihc'],parts:[
+  ['Read the architecture before the color','A pale area may be colloid inside a thyroid follicle, an extracted lipid compartment in a parathyroid adipocyte, or simply an interstitial space. Assess the surrounding nuclei and the boundary of the space. In a typical thyroid follicle, a continuous epithelial rim surrounds colloid. A parathyroid adipocyte does not have a follicular epithelial wall. These are structural observations, not measurements of hormone output.'],
+  ['Locate the signal within the cell','Compare principal cells and larger oxyphil cells in a schematic parathyroid block. The larger granular oxyphil cytoplasm reflects mitochondrial abundance rather than colloid inside the cells. In immunohistochemistry, parathyroid hormone typically produces cytoplasmic staining, whereas GATA three expression is assessed in nuclei. Location of signal and adequate controls help distinguish true marker staining from nonspecific background. The colors in this Blender model are purely teaching labels, not immunostain results.'],
+  ['Resolve an overlapping endocrine pattern','Chromogranin supports neuroendocrine differentiation but is not exclusive to the parathyroid. A panel is often more informative than a single marker: parathyroid hormone and GATA three may support parathyroid lineage, calcitonin supports C cell differentiation, and thyroglobulin with thyroid transcription factor one can support follicular thyroid lineage in the right setting. Staining intensity and sensitivity vary with tissue and preparation. Tissue identity is not equivalent to a malignant diagnosis.']
  ]}
 ];
 
@@ -452,9 +457,9 @@ export const listeningVisuals={
   ['diagram','architecture','Connect the luminal reservoir to follicular cells, basal C cells and the vascular support system.']
  ],
  synthesis:[
-  ['diagram','hormone-synthesis','Start at the vascular side: basolateral NIS imports iodide, and apical transport delivers it to the luminal interface.'],
-  ['diagram','hormone-synthesis','Find the apical interface where oxidation, organification and coupling occur before storage.'],
-  ['diagram','tg-sorting','Follow the major lysosomal route toward liberated hormone. The separate intact-protein route is an experimentally supported alternative.']
+  ['motion','uptake','Trace the blue arrow from the vascular compartment across the basal membrane into the thyrocyte. The separate apical step follows.'],
+  ['motion','coupling','Follow the amber route at the apical surface. This simplified arrow marks iodination and coupling on thyroglobulin, not a stream of free hormone into blood.'],
+  ['motion','retrieve','Trace retrieval of iodinated thyroglobulin from colloid through the endosomal pathway toward the lysosome. Free hormone can then be released and directed toward blood.']
  ],
  'c-cells':[
   ['diagram','architecture','Contrast the principal epithelial population with C cells that do not open into the lumen.'],
@@ -480,5 +485,10 @@ export const listeningVisuals={
   ['diagram','ultrastructure','Orient lumen, basal rough ER, interstitial matrix and the vascular-facing cell boundary.'],
   ['diagram','tg-sorting','Compare the lysosomal branch and the experimentally demonstrated intact-thyroglobulin transport branch.'],
   ['diagram','section-pitfalls','Observe the section and preparation branches and review why both require cautious interpretation.']
+ ],
+ 'lineage-reasoning':[
+  ['slide','para400','Find the large pale lipid-extracted profile and dense endocrine cells. Compare the boundary with a thyroid follicle: it lacks a continuous colloid-facing epithelial rim.'],
+  ['render','parathyroid','In the original Blender schematic, blue chief cells and coral oxyphil cells form solid groups. Yellow adipocytes have displaced nuclei; red vascular channels lie in the intercord space. Colors are illustrative.'],
+  ['diagram','endocrine-lineage','Read the three lineage branches as evidence to correlate, not independent diagnoses. Discordant findings require review of tissue, stain controls and the differential.']
  ]
 };

@@ -234,3 +234,4 @@
 }
 .worksheet-sheet header{display:block;margin-bottom:0}
 @media print{body:has(.worksheet-sheet) main>header{display:none!important}body:has(.worksheet-sheet) main,body:has(.worksheet-sheet) #page{overflow:visible!important}.worksheet-sheet header{display:block!important}.worksheet-station{overflow:visible!important}}
+.listen-visual-image svg{display:block;width:100%;max-width:480px;height:auto;margin:auto;max-height:355px}.listen-visual-image:has(svg){background:#eaf1f5}
