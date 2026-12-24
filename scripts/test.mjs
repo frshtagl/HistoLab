@@ -92,3 +92,9 @@ const privateKeys=Object.keys(privateFigures);
 assert.ok(privateKeys.length===0||privateKeys.length===textbookFigures.length);
 for(const f of textbookFigures){const a=privateFigures[f.id],url='http://127.0.0.1:8787/assets/private-figures/'+f.id+'.jpg';const res=await worker.fetch(new Request(url));if(a){assert.equal(a.file,'assets/private-figures/'+f.id+'.jpg');assert.ok(a.width>200&&a.height>100);assert.equal(res.status,200);assert.equal(res.headers.get('Content-Type'),'image/jpeg');const data=new Uint8Array(await res.arrayBuffer());assert.equal(data[0],255);assert.equal(data[1],216);}else assert.notEqual(res.headers.get('Content-Type'),'image/jpeg')}
 console.log('PASS: private figure layer '+privateKeys.length+' images; public build has no textbook image payloads.');
+
+import {figureViva,figureZoomLevels,nextFigureZoom} from '../figure-viva.js';
+assert.deepEqual(Object.keys(figureViva).sort(),textbookFigures.map(f=>f.id).sort());for(const [id,pair] of Object.entries(figureViva)){assert.equal(pair.length,2);assert.ok(pair[0].length>25&&pair[1].length>50)}
+assert.equal(new Set(Object.values(figureViva).map(q=>q[0])).size,24);assert.deepEqual(figureZoomLevels,[1,1.5,2,3]);assert.equal(nextFigureZoom(1,-1),1);assert.equal(nextFigureZoom(3,1),3);assert.equal(nextFigureZoom(1.5,1),2);assert.equal(nextFigureZoom(2,-1),1.5);
+assert.equal((await worker.fetch(new Request('http://127.0.0.1:8787/figure-viva.js'))).status,200);
+console.log('PASS: 24 unique source-linked oral practical prompts, reveal answers, four bounded digital zoom levels.');
