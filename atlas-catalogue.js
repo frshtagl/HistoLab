@@ -7,7 +7,8 @@ import {cartilage} from './modules/cartilage.js';
 import {bone} from './modules/bone.js';
 import {muscle} from './modules/muscle.js';
 import {nervous} from './modules/nervous.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous];
+import {skin} from './modules/skin.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -17,8 +18,8 @@ export const atlasSections=[
  {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
   {id:'thyroid',title:'Thyroid gland',status:'available',desc:'Complete first module · established learning studio',href:'#learn'},
   {id:'endocrine-other',title:'Other endocrine organs',status:'planned',desc:'Pituitary, adrenal, parathyroid and pineal'}]},
- {title:'Organ-system atlas',description:'Developed methodically after the foundations.',items:[
-  {id:'integument',title:'Integumentary system',status:'planned',desc:'Skin, appendages and receptors'},
+ {title:'Organ-system atlas',description:'Explore normal tissue architecture organ by organ.',items:[
+  {id:'integument',title:'Integumentary system',status:'available',desc:'One unit · epidermis, appendages and receptors',href:'#atlas/integument'},
   {id:'cardiovascular',title:'Cardiovascular',status:'planned',desc:'Heart, arteries, veins and microcirculation'},
   {id:'blood-immune',title:'Blood & lymphoid organs',status:'planned',desc:'Blood, marrow, thymus, spleen and lymph nodes'},
   {id:'respiratory',title:'Respiratory',status:'planned',desc:'Conducting and gas-exchange regions'},

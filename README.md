@@ -186,3 +186,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ### v0.56 · Nervous tissue
 `#atlas/nervous` opens eight original identification diagrams for neurons, spinal cord, CNS glia, sensory and autonomic ganglia, peripheral nerve section planes and Schwann-cell ultrastructure. Ten explained MCQs, four readings, linked microscopy and PlantUML source. Human nerve degeneration evidence is distinguished from comparative specimen teaching. All four basic tissue families now have at least one working unit.
+
+### v0.57 · Integument
+`#atlas/integument` opens the first additional organ-system module: thick and thin skin, epidermal differentiation, the anagen bulb, sebaceous and eccrine glands, and Meissner/Pacinian corpuscles. Eight illustrated stations, ten explained questions, authentic linked specimens, and a downloadable PlantUML map with human filaggrin studies. Apocrine, nail and clinical dermatoses remain planned deepenings.
