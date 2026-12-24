@@ -192,3 +192,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.58 — stomach regional histology
 `#atlas/digestive-stomach` adds eight original schematic identification stations with three ID points each: cardia, fundus/body, pylorus, gastric wall, both junctions, oxyntic gland cell distribution and a cautiously labelled corpus atrophy comparison. Ten explained MCQs, four reading/listening sections, linked source-hosted specimens (comparative monkey junction clearly identified), and an editable PlantUML map. Human tissue mapping informs the warning that antral glands can contain parietal and chief cells. The other digestive units remain planned.
+
+## v0.59 — esophagus
+`#atlas/digestive-esophagus` adds eight original sectional/outlining schematics, regional identification points, duct orientation, separate mucosal and submucosal gland compartments, muscle transition, plexus location and a cautiously labelled comparison of normal and intestinalized lining. Ten explained questions, four reading sections, editable PlantUML and genuine linked virtual specimens. Human specimen studies qualify the conventional three-thirds muscle rule and show uneven gland distribution. No pathological diagnosis is assigned from the illustrations.
