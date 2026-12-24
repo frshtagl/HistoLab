@@ -30,6 +30,6 @@ export const glandularEpithelium={
  {id:'gland-q07',q:'A colon specimen shows round glands in one region and long straight continuous glands in another. Why can both be the same architecture?',options:['Every crypt becomes an acinus before secretion.','The round glands are always endocrine follicles.','Different cutting planes reveal different profiles of the same tubular structure.','Tubular glands must have multiple ducts.'],correct:2,why:['No such change is implied.','Gland patterns depend on anatomy, not roundness alone.','Correct. Transverse and longitudinal cuts expose different cross-sections.','Duct branching is a separate classification axis.'],pattern:'straight'},
  {id:'gland-q08',q:'Which statement best describes milk secretion without oversimplifying the gland’s traditional name?',options:['All milk components are released only by whole-cell disintegration.','Milk lipid droplets pass through the same vesicle mechanism as every milk protein.','Milk proteins cannot be secreted by exocytosis.','Milk lipid release involves an apical membrane envelope, whereas proteins and lactose can be released by exocytosis.'],correct:3,why:['Mammary cells remain viable through repeated secretion.','Milk lipid and protein release use different pathways.','Protein-containing secretory vesicles fuse at the apical membrane.','Correct. The release mechanism depends on the product.'],pattern:'mixed'}
  ],
- related:[['Covering and lining epithelia','#atlas/epithelium']],
- next:['Cell junctions and apical specializations','Epithelial adaptation and metaplasia']
+ related:[['Covering and lining epithelia','#atlas/epithelium'],['Junctions and apical specializations','#atlas/epithelium-ultrastructure']],
+ next:['Epithelial adaptation and metaplasia']
 };
