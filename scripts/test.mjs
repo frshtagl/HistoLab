@@ -98,3 +98,8 @@ assert.deepEqual(Object.keys(figureViva).sort(),textbookFigures.map(f=>f.id).sor
 assert.equal(new Set(Object.values(figureViva).map(q=>q[0])).size,24);assert.deepEqual(figureZoomLevels,[1,1.5,2,3]);assert.equal(nextFigureZoom(1,-1),1);assert.equal(nextFigureZoom(3,1),3);assert.equal(nextFigureZoom(1.5,1),2);assert.equal(nextFigureZoom(2,-1),1.5);
 assert.equal((await worker.fetch(new Request('http://127.0.0.1:8787/figure-viva.js'))).status,200);
 console.log('PASS: 24 unique source-linked oral practical prompts, reveal answers, four bounded digital zoom levels.');
+
+import {figureComparisons,findFigureComparison} from '../figure-compare.js';
+assert.equal(figureComparisons.length,10);assert.equal(new Set(figureComparisons.map(p=>p.id)).size,10);const used=new Set();for(const p of figureComparisons){assert.notEqual(p.left,p.right);assert.equal(p.observations.length,2);assert.ok(p.prompt.length>45&&p.takeaway.length>60);for(const id of [p.left,p.right]){assert.ok(textbookFigures.some(f=>f.id===id));assert.ok(!used.has(id));used.add(id)}assert.equal(findFigureComparison(p.id),p)}
+assert.equal(used.size,20);assert.equal(findFigureComparison('unknown'),figureComparisons[0]);assert.equal((await worker.fetch(new Request('http://127.0.0.1:8787/figure-compare.js'))).status,200);
+console.log('PASS: 10 guided original comparisons, 20 unique valid source figure IDs, paired observations and source-safe module.');
