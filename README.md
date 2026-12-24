@@ -156,3 +156,6 @@ A tenth three-part lesson contrasts NIS, TPO/DUOX and thyroglobulin-related dysf
 
 ## Dyshormonogenesis evidence conference (v0.46)
 Two original three-decision cases extend the visual lesson into histopathological reasoning: compartment-specific thyroglobulin retention and fibrosis/atypia that can mimic tumor invasion. Four new MCQs test human variant-study evidence, including NIS translation, familial TPO organification, longitudinal DUOX2 phenotype and TG secretion/phenotype variation. These are source-linked, variant-specific teaching examples, not diagnostic or treatment instructions. Eight clinical cases and 86 MCQs now reuse the existing local progress structure.
+
+## Matched thyrocyte ER retention cutaways (v0.47)
+An original pair of 960×720 Blender renders shows the secretory-pathway compartment in a polarized thyrocyte: thin versus distended rough-ER cisternae, symbolic Tg cargo, Golgi, apical vesicles and the extracellular lumen. The comparison is schematic, not a reconstruction, specimen or quantitative assay; human primary studies of intracellular retention motivate the comparison. The annotated color key, formative check, normal TEM link and staged retention case support evidence-based interpretation. Reproduce both images and two named editable scenes with blender -b -t 8 --python scripts/render-tg-retention.py -- OUTPUT_DIR.

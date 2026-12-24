@@ -1,3 +1,4 @@
+import {tgComparison} from './tg-retention.js';
 import {fetalStages} from './fetal-follicle.js';
 import {emStations} from './em-atlas.js';
 // Browse by educational format; no external requests or private figure paths.
@@ -21,6 +22,7 @@ export function buildVisualAtlas(c){
  add('lab:follicle','models','One follicle in three dimensions','Original Blender','Inspect cutaway architecture with toggleable landmarks and a silent camera-orbit study.','#slide/3d','assets/3d/follicle.jpg','3D teaching render');
  add('lab:parathyroid','models','Solid cords, not follicles','Original Blender','Explore chief cells, oxyphils, adipocytes and vessels, then compare the maquette with genuine parathyroid H&E.','#slide/3d/parathyroid','assets/3d/parathyroid.jpg','3D teaching render');
  add('lab:section','models','Sectioning and retraction lab','Interactive geometric schematic','Move a simulated cutting plane and investigate a processing artifact.','#slide/section-lab',null,'Interactive lab');
+ add('lab:tg-retention','models',tgComparison.title,'Original Blender · comparison',tgComparison.description,'#slide/3d/tg',tgComparison.files[1],'Paired 3D histology render');
  fetalStages.forEach(s=>add('fetal:'+s.id,'models',s.title,'Original Blender · '+s.interval,s.description,'#slide/3d/fetal/'+s.id,s.file,'3D developmental render'));
  c.transportStages.forEach(x=>add('motion:'+x.id,'models',x.title,x.tag,x.description,'#slide/transport-motion/'+x.id,null,'Silent motion graphic'));
  c.sketchfabModels.forEach(x=>add('sketchfab:'+x.id,'models',x.title,x.kind+' · '+x.author,x.summary,'#slide/sketchfab/'+x.id,null,'Optional external viewer'));
