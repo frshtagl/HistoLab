@@ -5,12 +5,13 @@ import {epithelialUltrastructure} from './modules/epithelial-ultrastructure.js';
 import {connectiveTissue} from './modules/connective-tissue.js';
 import {cartilage} from './modules/cartilage.js';
 import {bone} from './modules/bone.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone];
+import {muscle} from './modules/muscle.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
   {id:'connective',title:'Connective tissue',status:'available',desc:'Three units · matrix, adipose, cartilage and bone',href:'#atlas/connective'},
-  {id:'muscle',title:'Muscle tissue',status:'planned',desc:'Skeletal, cardiac and smooth muscle'},
+  {id:'muscle',title:'Muscle tissue',status:'available',desc:'One unit · skeletal, cardiac and smooth muscle',href:'#atlas/muscle'},
   {id:'nervous',title:'Nervous tissue',status:'planned',desc:'Neurons, glia and peripheral nerves'}]},
  {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
   {id:'thyroid',title:'Thyroid gland',status:'available',desc:'Complete first module · established learning studio',href:'#learn'},
