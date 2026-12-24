@@ -31,6 +31,6 @@ export const connectiveTissue={
  {id:'connect-q07',q:'A biopsy has smaller adipocytes containing many droplets. What would most directly strengthen evidence for a thermogenic phenotype?',options:['Absence of all nuclei','A parallel collagen bundle','UCP1 expression with appropriate controls','A larger unilocular droplet'],correct:2,why:['Nuclei remain present.','Collagen architecture does not establish thermogenic cell identity.','Correct. UCP1 supports the molecular thermogenic phenotype; activity still requires functional evidence.','That finding fits typical white adipocyte morphology.'],pattern:'brown'},
  {id:'connect-q08',q:'A tendon is cut transversely and collagen alignment is less obvious. Which next step improves identification?',options:['Call it irregular solely because profiles are round','Discard all transverse sections','Infer precise fiber direction from one nucleus','Compare a longitudinal plane and surrounding anatomical context'],correct:3,why:['Section orientation can disguise direction.','Transverse sections remain useful.','One profile is inadequate.','Correct. Multiple planes and continuous bundle orientation clarify organization.'],pattern:'regular'}
  ],
- related:[['Cartilage: structure and growth','#atlas/connective-cartilage'],['Covering and lining epithelia','#atlas/epithelium'],['Epithelial junctions','#atlas/epithelium-ultrastructure']],
- next:['Bone architecture and remodeling','Connective tissue cells and repair']
+ related:[['Bone: architecture and remodeling','#atlas/connective-bone'],['Cartilage: structure and growth','#atlas/connective-cartilage'],['Covering and lining epithelia','#atlas/epithelium'],['Epithelial junctions','#atlas/epithelium-ultrastructure']],
+ next:['Connective tissue cells and repair']
 };

@@ -177,3 +177,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## Cartilage atlas (v0.53)
 `#atlas/connective-cartilage` adds six original visual stations (hyaline, elastic, fibrocartilage, chondrogenesis, articular and epiphyseal growth plate), eight rationalized MCQs and an editable PlantUML map, with linked guided specimen resources. Human and comparative animal specimens are explicitly distinguished. The unit includes evidence-based clinical notes on articular surface matrix disruption and separates articular zonation from endochondral growth. A future bone unit will address architecture and remodeling independently.
+
+## Bone architecture and remodeling (v0.54)
+`#atlas/connective-bone` adds seven original architecture stations: osteonal cross and longitudinal sections, lacunar-canalicular network, trabecular organization, bone cell surfaces, woven bone and cortical remodeling. It includes eight new explained MCQs, linked light/EM evidence with species and preparations, and a genuine PlantUML mind map. Clinical interpretation separates quantity, turnover and mineralization; comparative examples are explicitly distinguished and no diagnosis follows from a schematic.

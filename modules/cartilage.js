@@ -30,6 +30,6 @@ export const cartilage={
  {id:'cart-q07',q:'Which finding is a defensible observation in an osteoarthritic articular cartilage study, without diagnosing from a single image?',options:['Every clear lacuna proves disease','Hyaline matrix must lack collagen','Surface fibrillation/fissuring and progressive matrix disruption may be observed','Perichondrium always thickens over the joint surface'],correct:2,why:['Preparation can cause lacunar spaces.','Hyaline cartilage contains collagen.','Correct. Human ultrastructural studies describe these changes; context is required.','Articular cartilage normally lacks surface perichondrium.'],pattern:'articular'},
  {id:'cart-q08',q:'Two nearby chondrocytes in a common territorial matrix suggest a local cell cluster. What is the best conclusion?',options:['A vessel invaded the lacuna','Every pair proves an exact mitotic rate','Appositional growth must be occurring','An isogenous group is consistent with interstitial growth, but cannot quantify current growth'],correct:3,why:['Normal cartilage lacks vessels in the matrix.','A static section cannot measure a proliferation rate.','Appositional growth occurs at a margin.','Correct. Daughter-cell groups may reflect division within cartilage matrix.'],pattern:'hyaline'}
  ],
- related:[['Connective tissue proper','#atlas/connective'],['Epithelium and matrix junctions','#atlas/epithelium-ultrastructure']],
- next:['Bone architecture and remodeling','Connective tissue cells and repair']
+ related:[['Bone: architecture and remodeling','#atlas/connective-bone'],['Connective tissue proper','#atlas/connective'],['Epithelium and matrix junctions','#atlas/epithelium-ultrastructure']],
+ next:['Connective tissue cells and repair']
 };
