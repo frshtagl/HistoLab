@@ -2,11 +2,12 @@
 import {epithelium} from './modules/epithelium.js';
 import {glandularEpithelium} from './modules/glandular-epithelium.js';
 import {epithelialUltrastructure} from './modules/epithelial-ultrastructure.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure];
+import {connectiveTissue} from './modules/connective-tissue.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
-  {id:'connective',title:'Connective tissue',status:'planned',desc:'Cells, fibers, matrix, cartilage and bone'},
+  {id:'connective',title:'Connective tissue',status:'available',desc:'First unit: fibers, matrix, adipose · more planned',href:'#atlas/connective'},
   {id:'muscle',title:'Muscle tissue',status:'planned',desc:'Skeletal, cardiac and smooth muscle'},
   {id:'nervous',title:'Nervous tissue',status:'planned',desc:'Neurons, glia and peripheral nerves'}]},
  {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
