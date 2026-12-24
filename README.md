@@ -117,3 +117,6 @@ Two new fictional three-stage cases distinguish a parathyroid focus from other t
 
 ## Visual learning library (v0.33)
 A dedicated visual browsing route organizes 64 individual learning entries into authentic microscopy, original PlantUML diagrams, 3D/motion, book references and cross-edition comparisons. Six curated highlights form a suggested starting pathway. Locally hosted visual previews load lazily; the gallery itself does not load third-party embeds or textbook crops. Each card links to the existing full teaching experience.
+
+## Printable comparative histology worksheet (v0.34)
+Four paired-field stations (12 original reasoning tasks) use six authentic CC0 microscopy fields and an original Blender teaching visual. Student questions and instructor answers live in separate view modes, with source credits and key references. Browser printing isolates the worksheet, uses white backgrounds and page-breaks between stations; learners may save as PDF using the system print dialog. No textbook crops, external viewers, student data or credentials are included.
