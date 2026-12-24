@@ -50,3 +50,6 @@ npm test
 ```
 
 Standalone repository: https://github.com/frshtagl/HistoLab. The original models---3D branch remains intact as a historical backup. No API keys, private hosting files or device progress are included.
+
+## Case conference (v0.17)
+Four staged fictional cases connect thyroid histology to functional evidence, specimen limitations, histochemistry and embryology. Each has three sequential decisions, rationales for every option, a final reference-linked debrief and local draft/completion records independent of quiz or mock-exam scores. No patient data, real clinical decisions or additional external API calls are involved. Cases include a destructive versus synthesis mechanism, the follicular tumor capsule interface, stromal amyloid and lineage evidence, and ectopic thyroid with retained differentiation. Source references are provided after each case.

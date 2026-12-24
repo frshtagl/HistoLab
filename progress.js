@@ -50,3 +50,12 @@ export function examSummary(exam,questions){
  const topics=Object.keys(examQuota).map(id=>{const items=rows.filter(r=>r.topic===id);return {id,total:items.length,correct:items.filter(r=>r.outcome==='correct').length,answered:items.filter(r=>r.outcome!=='blank').length}});
  return {correct,answered,blank:rows.length-answered,total:rows.length,percent:Math.round(correct/rows.length*100),rows,topics};
 }
+
+// Each case stores only response indices under a stable case ID; no narrative/user data.
+export function validCaseDraft(d,caseData){
+ return !!d&&Array.isArray(d.answers)&&d.answers.length<=caseData.stages.length&&d.answers.every((a,i)=>Number.isInteger(a)&&a>=0&&a<caseData.stages[i].options.length);
+}
+export function scoreCase(d,caseData){
+ if(!validCaseDraft(d,caseData))return 0;
+ return d.answers.reduce((n,a,i)=>n+Number(a===caseData.stages[i].correct),0);
+}
