@@ -82,6 +82,8 @@ Sources:
 University of Utah WebPath · C-cell immunostain — https://webpath.med.utah.edu/ENDOHTML/ENDO104.html
 Indiana University · Endocrine lab — https://vmicro.iusm.iu.edu/hs_vm/docs/lab13_4.htm
 Endotext · Thyroid microanatomy and physiology — https://www.ncbi.nlm.nih.gov/books/NBK285554/
+Histology Guide · EM 188 parafollicular cell TEM — https://histologyguide.com/EM-view/EM-188-parafollicular-cell/13-photo-1.html
+Histology Guide · EM 263 canine thyroid vascular cast — https://histologyguide.com/EM-view/EM-263-thyroid/13-photo-1.html
 
 
 05 · Graves, Hashimoto and subacute thyroiditis
@@ -171,6 +173,8 @@ Ross & Pawlina · Histology, 7e · Ch 21, pp 757–765, 784–785 — https://bo
 Eroschenko · diFiore’s Atlas, 12e · Ch 19, pp 463–469 — https://cir.nii.ac.jp/crid/1971712334736726340
 Experimental Tg transcytosis through megalin · PMID 10702280 — https://pubmed.ncbi.nlm.nih.gov/10702280/
 Preferential transport of low-hormonogenic Tg · PMID 14657389 — https://pubmed.ncbi.nlm.nih.gov/14657389/
+Histology Guide · RD 219 thyroid follicular cell TEM — https://histologyguide.com/EM-view/RD-219-thyroid/13-photo-1.html
+Histology Guide · EM 317 fractured canine thyroid SEM — https://histologyguide.com/EM-view/EM-317-thyroid/13-photo-1.html
 
 
 09 · Architecture, lineage and stain interpretation

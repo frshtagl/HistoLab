@@ -141,3 +141,6 @@ Four new original schematic stations demonstrate 12 hypothetical section planes 
 
 ## Guided study sessions (v0.41)
 Four goal-based pathways organize existing learning material into distinct practical sequences: foundations, structure–function, clinical morphology and developmental lineage. Each study path has suggested durations, deep links, a curated 4–6 question retrieval session, and progress derived from the existing device record. Untracked visual activities are labeled self-guided rather than counted automatically. Attempts reuse stable MCQ IDs; existing backups and mock exam structure remain unchanged. No new learner data is collected or transmitted.
+
+## Source-hosted electron microscopy atlas (v0.42)
+Four guided stations link five verified Histology Guide EM specimens: RD 219 follicular-cell TEM, EM 188 C-cell TEM, EM 317 fractured canine follicle SEM, and EM 263 canine vascular cast with EM 262 monkey comparison. Distinct observation tasks, source specimen and sampling metadata, one interpretation question per station, and explicit imaging/preparation limitations support a progression from organelle localization to surface and vascular topology. The source images remain with their institution; no copied images or external embeds are loaded. Search and the visual atlas index every station.

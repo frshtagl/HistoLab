@@ -1,3 +1,4 @@
+import {emStations} from './em-atlas.js';
 import {studyPaths} from './study-paths.js';
 // Local search index. Source content only: never indexes learner records,
 // tutor conversations, answer keys, quiz options or case outcomes.
@@ -23,6 +24,7 @@ export function buildStudyIndex(c){
  add('lab:stain','Microscopy','Immunostain localization lab','Original interactive schematic','Switch morphology and antibody reference diagrams; compare nuclear, cytoplasmic and extracellular staining and a failed positive control.','PTH GATA3 calcitonin thyroglobulin IHC positive control antibody immunohistochemistry','#slide/stain-lab');
  add('lab:whole-slide','Microscopy','Whole-slide tissue boundary practical','Linked H&E visual assessment','Explore two source-hosted sections, identify the tissue architectures and verify your evidence after committing to five responses.','whole slide virtual microscope H&E Histology Guide low power boundary look alike 24','#slide/whole-slide');
  add('lab:interface','Microscopy','Tumor interface serial-section lab','Original interactive schematic','Move across hypothetical section planes and compare capsular and vascular relationships; practice evaluating evidence and sampling limitations.','capsular invasion vascular angioinvasion follicular neoplasm thrombus artifact pseudoinvasion serial sections','#slide/interface-lab');
+ emStations.forEach(s=>add('em:'+s.id,'Microscopy',s.title,s.mode+' · '+s.code+' · '+s.specimen,s.target,s.tasks.map(t=>t[0]).join(' ')+' TEM SEM electron microscopy','#slide/em-atlas/'+s.id));
  c.slides.forEach(s=>add('slide:'+s.id,'Microscopy',s.title,'Authentic H&E image · '+s.mag,s.desc,s.spots.map(p=>p.slice(2).join(' ')).join(' '),'#slide/'+s.id));
  c.slideComparisons.forEach(s=>{const src=c.sources.find(r=>r[0]===s.id);if(src)add('compare:'+s.id,'Microscopy',s.title,s.group+' · '+s.type,s.task,src[1],src[2],true)});
  // Navigable learning experiences added after the original search index.
