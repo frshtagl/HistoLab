@@ -2,7 +2,7 @@
 // Thumbnails reference only reviewed locally hosted originals / licensed H&E.
 export const atlasCategories=[
  ['microscopy','Microscopy','Authentic H&E fields'],
- ['diagrams','Diagrams','Editable PlantUML'],
+ ['diagrams','Diagrams','Editable PlantUML and interactive diagrams'],
  ['models','3D & motion','Blender, motion and optional Sketchfab'],
  ['textbooks','Book figures','Edition-specific figure references'],
  ['comparisons','Comparisons','Cross-edition guided study']
@@ -11,6 +11,7 @@ export function buildVisualAtlas(c){
  const rows=[];
  const add=(id,category,title,tag,description,href,image=null,format='')=>rows.push({id,category,title,tag,description,href,image,format});
  c.slides.forEach(x=>add('slide:'+x.id,'microscopy',x.title,x.mag,x.desc,'#slide/'+x.id,x.file,'Authentic H&E'));
+ add('lab:stain','diagrams','Immunostain localization lab','Interactive teaching schematic','Compare nuclear, cytoplasmic and extracellular staining and simulate a failed positive control.','#slide/stain-lab',null,'Interactive diagram');
  c.diagramAtlas.forEach(x=>add('diagram:'+x.id,'diagrams',x.title,x.kind,x.desc,'#mind/atlas/'+x.id,'diagrams/'+x.id+'.svg','Original diagram'));
  add('lab:follicle','models','One follicle in three dimensions','Original Blender','Inspect cutaway architecture with toggleable landmarks and a silent camera-orbit study.','#slide/3d','assets/3d/follicle.jpg','3D teaching render');
  add('lab:parathyroid','models','Solid cords, not follicles','Original Blender','Explore chief cells, oxyphils, adipocytes and vessels, then compare the maquette with genuine parathyroid H&E.','#slide/3d/parathyroid','assets/3d/parathyroid.jpg','3D teaching render');

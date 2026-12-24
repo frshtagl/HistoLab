@@ -1,4 +1,5 @@
 export const sources=[
+ ['cap-ihc','College of American Pathologists · IHC validation and quality controls','https://www.cap.org/education/practice-hubs/immunohistochemistry-topic-center/'],
  ["mct8-mouse","MCT8 and thyroid hormone efflux · mouse study","https://pubmed.ncbi.nlm.nih.gov/20679730/"],
  ["iodide-escape","Iodide excess and NIS adaptation · rat study","https://pubmed.ncbi.nlm.nih.gov/10433193/"],
  ["transport-localization","PBF and MCT8 membrane localization · experimental study","https://pubmed.ncbi.nlm.nih.gov/22535767/"],
