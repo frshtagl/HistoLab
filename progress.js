@@ -59,3 +59,68 @@ export function scoreCase(d,caseData){
  if(!validCaseDraft(d,caseData))return 0;
  return d.answers.reduce((n,a,i)=>n+Number(a===caseData.stages[i].correct),0);
 }
+
+// Portable, versioned study backups. Accept only known IDs and primitive data.
+// Explicit replacement rather than an ambiguous merge: attempt totals and drafts
+// must never be double-counted. Nothing here accesses the network or storage.
+export const backupLimit=256*1024;
+const fail=()=>{throw Error('This file is not a valid HistoLab study backup.')};
+const obj=v=>{if(!v||typeof v!=='object'||Array.isArray(v)||Object.getPrototypeOf(v)!==Object.prototype)fail();return v};
+const keys=(v,allowed)=>{obj(v);if(Object.keys(v).some(k=>!allowed.includes(k)))fail();return v};
+const integer=(v,min=0,max=1e9)=>{if(!Number.isSafeInteger(v)||v<min||v>max)fail();return v};
+const timestamp=v=>integer(v,0,8640000000000000);
+const bool=v=>{if(typeof v!=='boolean')fail();return v};
+const one=(v,ids)=>{if(!ids.includes(v))fail();return v};
+const list=(v,ids)=>{if(!Array.isArray(v)||v.length>ids.length||new Set(v).size!==v.length)fail();return v.map(x=>one(x,ids))};
+const dictionary=(v,ids,parse)=>{obj(v);return Object.fromEntries(Object.entries(v).map(([k,value])=>[one(k,ids),parse(value,k)]))};
+const optional=(src,key,parse,out)=>{if(Object.hasOwn(src,key))out[key]=parse(src[key])};
+
+export function validateStudyState(input,c){
+ const src=keys(input,['done','recall','best','questionProgress','unitsReviewed','theme','mapsDone','diagramsReviewed','caseDrafts','casesCompleted','topicBest','examDraft','lastExam','mockBest','practicalBest','listenRate','listenReviewed','slideChallengeBest']);
+ const out={done:[],recall:{},best:0,questionProgress:{},unitsReviewed:[]};
+ const ids=rows=>rows.map(row=>row.id);
+ for(const [key,values] of [['done',['learn','slide','mind','quiz','recall','listen','tutor']],['unitsReviewed',ids(c.courseUnits)],['mapsDone',ids(c.maps)],['diagramsReviewed',ids(c.diagramAtlas)],['listenReviewed',ids(c.listeningLessons)]])optional(src,key,v=>list(v,values),out);
+ for(const [key,max] of [['best',100],['mockBest',20],['practicalBest',c.practicalStations.length*3],['slideChallengeBest',c.slideChallenges.length]])optional(src,key,v=>integer(v,0,max),out);
+ optional(src,'theme',v=>one(v,['light','dark']),out);
+ optional(src,'listenRate',v=>one(v,[0.75,1,1.25]),out);
+ optional(src,'recall',v=>dictionary(v,c.recall.map((_,i)=>String(i)),timestamp),out);
+ optional(src,'topicBest',v=>dictionary(v,ids(c.questionSets),x=>integer(x,0,100)),out);
+ optional(src,'questionProgress',v=>dictionary(v,c.questions.map(q=>q[0]),p=>{
+  keys(p,['attempts','correct','lastCorrect','lastAt','bookmarked']);let row={};
+  optional(p,'bookmarked',bool,row);
+  if(Object.hasOwn(p,'attempts')){
+   row.attempts=integer(p.attempts,1);row.correct=integer(p.correct,0,row.attempts);row.lastCorrect=bool(p.lastCorrect);row.lastAt=timestamp(p.lastAt);
+   if((row.lastCorrect&&row.correct===0)||(!row.lastCorrect&&row.correct===row.attempts))fail();
+  }else if(['correct','lastCorrect','lastAt'].some(k=>Object.hasOwn(p,k)))fail();
+  return row;
+ }),out);
+ optional(src,'caseDrafts',v=>dictionary(v,ids(c.clinicalCases),(d,id)=>{
+  keys(d,['answers']);if(!validCaseDraft(d,c.clinicalCases.find(x=>x.id===id)))fail();return {answers:[...d.answers]};
+ }),out);
+ optional(src,'casesCompleted',v=>dictionary(v,ids(c.clinicalCases),(d,id)=>{
+  keys(d,['best','last','attempts']);const max=c.clinicalCases.find(x=>x.id===id).stages.length;
+  return {best:integer(d.best,0,max),last:integer(d.last,0,d.best),attempts:integer(d.attempts,1)};
+ }),out);
+ const exam=e=>{
+  keys(e,['v','started','items','answers','flags','current']);
+  if(!validExam(e,c.questionSets))fail();
+  e.items.forEach(i=>keys(i,['id','topic','order']));
+  return {v:1,started:timestamp(e.started),items:e.items.map(i=>({id:i.id,topic:i.topic,order:[...i.order]})),answers:Object.fromEntries(Object.entries(e.answers)),flags:[...e.flags],current:e.current};
+ };
+ optional(src,'examDraft',exam,out);
+ optional(src,'lastExam',v=>{keys(v,['exam','submitted']);return {exam:exam(v.exam),submitted:timestamp(v.submitted)}},out);
+ return out;
+}
+export function makeStudyBackup(state,c,now=Date.now()){
+ return {format:'histolab-study-progress',version:1,exportedAt:timestamp(now),study:validateStudyState(state,c)};
+}
+export function parseStudyBackup(text,c){
+ if(typeof text!=='string'||new TextEncoder().encode(text).length>backupLimit)fail();
+ let data;try{data=JSON.parse(text)}catch{fail()}
+ keys(data,['format','version','exportedAt','study']);
+ if(data.format!=='histolab-study-progress'||data.version!==1)fail();
+ return {format:data.format,version:1,exportedAt:timestamp(data.exportedAt),study:validateStudyState(data.study,c)};
+}
+export function studyOverview(state,c,now=Date.now()){
+ return {units:state.unitsReviewed?.length||0,questions:summarize(c.questions,state.questionProgress||{}).attempted,bookmarks:summarize(c.questions,state.questionProgress||{}).bookmarked,recalls:c.recall.filter((_,i)=>(state.recall?.[i]||0)>now).length,maps:(state.mapsDone?.length||0)+(state.diagramsReviewed?.length||0),listening:state.listenReviewed?.length||0,cases:Object.keys(state.casesCompleted||{}).length,caseDrafts:Object.keys(state.caseDrafts||{}).length,examDraft:!!state.examDraft,best:state.best||0,mockBest:state.mockBest||0,practicalBest:state.practicalBest||0,slideBest:state.slideChallengeBest||0};
+}

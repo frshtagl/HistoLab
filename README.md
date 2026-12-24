@@ -61,3 +61,6 @@ New images are from Berkshire Community College Bioscience Image Library, CC0 1.
 - https://commons.wikimedia.org/wiki/File:Capsule_of_the_Human_Thyroid_Gland_(32534056467).jpg (40×)
 - https://commons.wikimedia.org/wiki/File:Adipocyte_Proliferation_in_Adult_Parathyroid_Gland_(32580624797).jpg (100×)
 - https://commons.wikimedia.org/wiki/File:Adipocytes_in_Adult_Parathyroid_Gland_(46621204125).jpg (400×)
+
+## Portable study progress (v0.19)
+Learn → Study progress & backup shows the current study record and exports a versioned JSON snapshot. The file contains only known learning-state fields, not the tutor conversation, credentials, or account identity. Import is entirely local, limited to 256 KiB, strictly validates known IDs, numeric limits and data structure, previews current versus backup records, and requires explicit confirmation before replacing browser storage. Export the current record before restoring if you want to preserve it. Replacement is intentional: merging two snapshots could duplicate attempts or silently overwrite an exam draft. Invalid files, cancellation and storage failures do not replace current progress. Backups are portable between compatible versions with the same known content IDs; future versions should retain IDs or provide migration. Recall card indices remain stable and must not be reordered.
