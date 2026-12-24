@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+skinparam ArrowColor #507597
+skinparam DiamondBackgroundColor #FFF0D7
+start
+:Follicular-patterned thyroid sample;
+if (Only cytology available?) then (Yes)
+  :Architecture and cells can be described;\ncapsular invasion is not established;
+  stop
+else (Histological tissue)
+  :Assess tumor-capsule interface\nand vessels with adequate sampling;
+endif
+if (Unequivocal capsular or\nvascular invasion?) then (Yes)
+  :Invasion supports malignancy\nin the appropriate tumor category;
+else (No or uncertain)
+  :Apply full diagnostic criteria;\nexclude disqualifying features;
+  :No invasion is not by itself\na complete diagnosis;
+endif
+:Integrate nuclear morphology,\narchitecture and other findings;
+stop
+@enduml

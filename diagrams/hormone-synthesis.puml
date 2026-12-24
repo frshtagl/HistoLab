@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+skinparam ArrowColor #507597
+start
+partition "Basolateral membrane" {
+  :NIS uses the sodium gradient\nto import iodide;
+}
+partition "Apical interface and lumen" {
+  :Iodide enters follicular lumen;
+  :TPO and H2O2 support oxidation\nand organification;
+  :Tyrosyl residues in thyroglobulin\nform MIT and DIT;
+  :Coupling forms T3 and T4\nwithin thyroglobulin;
+  :Colloid stores iodinated protein;
+}
+partition "Follicular cell and blood" {
+  :Endocytosis of thyroglobulin;
+  :Lysosomal proteolysis releases\nT3 and T4;
+  :Hormone exits to circulation;
+}
+stop
+@enduml

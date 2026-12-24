@@ -1,0 +1,38 @@
+@startmindmap
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+<style>
+node {
+  BackgroundColor #E8F2FF
+  LineColor #6797C8
+  FontColor #173047
+  RoundCorner 16
+  Padding 10
+}
+rootNode {
+  BackgroundColor #0A66C2
+  FontColor #FFFFFF
+}
+arrow {
+  LineColor #708CA6
+}
+</style>
+* Thyroid microarchitecture
+** Follicular compartment
+*** Epithelial rim
+**** Apical surface faces colloid
+**** Basal surface faces stroma
+*** Lumen
+**** Thyroglobulin-rich colloid
+** Parafollicular compartment
+*** Calcitonin-producing C cells
+*** No direct luminal contact
+left side
+** Interfollicular stroma
+*** Connective tissue support
+*** Fenestrated capillaries
+** Identification strategy
+*** Low power: follicle pattern
+*** High power: lining and stroma
+*** C-cell identity: confirm with stains
+@endmindmap

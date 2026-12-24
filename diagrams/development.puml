@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+skinparam ArrowColor #507597
+start
+fork
+  :Median pharyngeal\nendodermal primordium;
+  :Repositioning toward\npretracheal site;
+  :Pre-colloid epithelial organization;
+  :Polarized colloid-containing follicles;
+fork again
+  :Ultimobranchial epithelium;
+  :Incorporation into thyroid;
+  :C-cell differentiation;
+  note right
+    Endodermal origin directly traced
+    in mouse; human observations
+    are supportive, not lineage tracing.
+  end note
+end fork
+:Organized follicular and\nparafollicular compartments;
+:Functional maturation continues;
+stop
+@enduml
