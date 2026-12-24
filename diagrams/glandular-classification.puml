@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Where does secretion go?;
+if (Toward an epithelial surface?) then (Yes)
+ :Exocrine;
+ if (One specialized cell?) then (Yes)
+  :Unicellular — direct release;
+ else (No)
+  :Multicellular;
+  fork
+   :Duct system:\nsimple or compound;
+  fork again
+   :Secretory unit:\ntubular, acinar or mixed;
+  fork again
+   :Product:\nserous, mucous, lipid-rich or mixed;
+  fork again
+   :Release mechanism:\nmerocrine, holocrine, apocrine-like;
+  end fork
+ endif
+else (No)
+ :Endocrine — internal milieu;
+ :Ductless cords, clusters or closed follicles;
+endif
+:Correlate architecture and tissue context;\nDo not infer every release pathway from the gland name;
+stop
+@enduml

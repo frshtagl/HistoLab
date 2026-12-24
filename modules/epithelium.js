@@ -31,5 +31,6 @@ export const epithelium={
  {id:'epi-q07',q:'A small glandular lumen is lined by one layer of cells whose height is similar to width, with round nuclei. Which description is best?',options:['Stratified squamous','Simple columnar','Simple cuboidal','Pseudostratified ciliated'],correct:2,why:['Only one true layer is described.','The cells are not appreciably taller than wide.','Correct. These are typical cuboidal epithelial features.','There is no evidence of different heights and cilia.'],pattern:'cuboidal'},
  {id:'epi-q08',q:'Which surface specialization primarily increases absorptive surface area in intestinal enterocytes?',options:['Cornified squames','Motile airway cilia','Nuclear grooves','Microvilli forming the brush border'],correct:3,why:['Cornification is a protective specialization.','Motile cilia move material along the surface.','Nuclear morphology does not increase apical area.','Correct. Densely arranged microvilli increase absorptive area.'],pattern:'columnar'}
  ],
- next:['Glandular epithelial architecture and secretion','Cell junctions, basal lamina and surface ultrastructure','Epithelial adaptation and metaplasia']
+ related:[['Glandular epithelium · Unit 02','#atlas/epithelium-glands']],
+ next:['Cell junctions, basal lamina and surface ultrastructure','Epithelial adaptation and metaplasia']
 };

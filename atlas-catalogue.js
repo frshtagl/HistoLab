@@ -1,9 +1,10 @@
 // Registry: module IDs and routes are stable. Planned entries are not lessons.
 import {epithelium} from './modules/epithelium.js';
-export const atlasModules=[epithelium];
+import {glandularEpithelium} from './modules/glandular-epithelium.js';
+export const atlasModules=[epithelium,glandularEpithelium];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
-  {id:'epithelium',title:'Epithelium',status:'available',desc:'Covering & lining · morphology · polarity',href:'#atlas/epithelium'},
+  {id:'epithelium',title:'Epithelium',status:'available',desc:'Two units · covering, lining and glands',href:'#atlas/epithelium'},
   {id:'connective',title:'Connective tissue',status:'planned',desc:'Cells, fibers, matrix, cartilage and bone'},
   {id:'muscle',title:'Muscle tissue',status:'planned',desc:'Skeletal, cardiac and smooth muscle'},
   {id:'nervous',title:'Nervous tissue',status:'planned',desc:'Neurons, glia and peripheral nerves'}]},

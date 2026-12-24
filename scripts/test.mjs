@@ -198,7 +198,7 @@ assert.deepEqual(recallQueue(recall,dates,'all','due',5,time),[0,4,5,6,7]);asser
 
 import {atlasSections,atlasModules,findAtlasModule} from '../atlas-catalogue.js';
 import {epitheliumGraphic} from '../modules/epithelium-graphics.js';
-assert.equal(atlasModules.length,1);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
+assert.equal(atlasModules.length,2);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
 for(const p of epithelial.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/histologyguide\.com\/slideview\//);assert.match(epitheliumGraphic(p.id),/<svg.*role="img"/);assert.ok(!epitheliumGraphic(p.id).includes('<script'))}
 for(const q of epithelial.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&epithelial.patterns.some(p=>p.id===q.pattern))}
 assert.equal(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='available').length,2);assert.ok(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='planned').every(x=>!x.href));for(const f of ['atlas-catalogue.js','atlas-view.js','modules/epithelium.js','modules/epithelium-graphics.js','diagrams/epithelium-classification.svg','diagrams/epithelium-classification.puml'])assert.equal((await worker.fetch(req('/'+f))).status,200);
@@ -206,3 +206,9 @@ const newCatalogue={...catalogue,atlasModules};const withAtlas={...study,atlasPr
 console.log('PASS: modular atlas routes, planned/available visibility, seven patterns, eight questions, real specimen links, editable diagram and backward-compatible atlas progress.');
 
 assert.ok(findStudyItems(index,'urothelium','Atlas modules').some(x=>x.href==='#atlas/epithelium/urothelium'));assert.equal(studyOverview(withAtlas,newCatalogue).atlas[0].reviewed,2);assert.equal(studyOverview(withAtlas,newCatalogue).atlas[0].best,7);
+
+const glandular=findAtlasModule('epithelium-glands');assert.equal(glandular.patterns.length,6);assert.equal(glandular.questions.length,8);assert.equal(glandular.reading.length,4);assert.equal(new Set(glandular.questions.map(q=>q.id)).size,8);
+for(const p of glandular.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/histologyguide\.com\/slideview\//);assert.match(glandular.graphic(p.id),/<svg.*role="img"/);assert.ok(findStudyItems(index,p.title,'Atlas modules').some(x=>x.href==='#atlas/epithelium-glands/'+p.id))}
+for(const q of glandular.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&glandular.patterns.some(p=>p.id===q.pattern))}
+for(const f of ['modules/glandular-epithelium.js','modules/gland-graphics.js','diagrams/glandular-classification.puml','diagrams/glandular-classification.svg'])assert.equal((await worker.fetch(req('/'+f))).status,200);
+const both={...withAtlas,atlasProgress:{...withAtlas.atlasProgress,'epithelium-glands':{reviewed:['coiled'],attempts:1,best:8,last:8}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(both,newCatalogue,123456)),newCatalogue).study,both);console.log('PASS: glandular unit; six original topologies, eight questions, two-unit progress and search routes.');
