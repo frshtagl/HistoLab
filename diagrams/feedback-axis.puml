@@ -1,0 +1,21 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Hypothalamus releases TRH;
+:Anterior pituitary releases TSH;
+:Follicular cells synthesize and release T4/T3;
+:Circulating bound and free hormone pools;
+fork
+ :Target cell uptake via transporters;
+ :Local deiodination and nuclear signaling;
+fork again
+ :Free hormone and local T3 contribute to feedback;
+ :Reduce TRH/TSH drive;
+end fork
+stop
+@enduml

@@ -133,3 +133,24 @@ Dom et al. · Human embryonic thyroid transcriptomics (2021) — https://pmc.ncb
 Johansson et al. · C-cell lineage evidence (2015) — https://pubmed.ncbi.nlm.nih.gov/26395490/
 Human fetal thyroid morphometry (1992) — https://pubmed.ncbi.nlm.nih.gov/1504461/
 Histopathological characterization of ectopic thyroid (2018) — https://pmc.ncbi.nlm.nih.gov/articles/PMC5822907/
+
+================================================================
+
+08 · Reading ultrastructure and sorting
+Advanced microscopy
+
+Orient the electron micrograph
+Trace the luminal interface first, then distinguish a supranuclear Golgi region and basal rough endoplasmic reticulum. A separate endothelial basal lamina lies beyond the follicular basal lamina, with connective tissue in between.
+
+Compare cargo routes
+Lysosomes liberate free hormone from retrieved thyroglobulin. Experimental work also illustrates intact thyroglobulin crossing the cell through a megalin-associated pathway. The alternative route should not be equated with the predominant liberation of free thyroid hormone.
+
+Viva checkpoint: distinguish evidence from artifact
+A peripheral follicle section may appear solid, and colloid may contract during preparation. Species also matters: a canine image may show clearer C cells than a human section. Use the entire architectural pattern, staining information, and confirmatory evidence.
+
+Sources:
+Mescher · Junqueira’s Basic Histology, 16e · Ch 20, pp 430–434 — https://accessmedicine.mhmedical.com/content.aspx?bookid=3047&sectionid=255122552
+Ross & Pawlina · Histology, 7e · Ch 21, pp 757–765, 784–785 — https://books.google.com/books?vid=ISBN9781451187427
+Eroschenko · diFiore’s Atlas, 12e · Ch 19, pp 463–469 — https://cir.nii.ac.jp/crid/1971712334736726340
+Experimental Tg transcytosis through megalin · PMID 10702280 — https://pubmed.ncbi.nlm.nih.gov/10702280/
+Preferential transport of low-hormonogenic Tg · PMID 14657389 — https://pubmed.ncbi.nlm.nih.gov/14657389/

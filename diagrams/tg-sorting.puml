@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam roundcorner 16
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Colloid contains iodinated thyroglobulin;
+:Apical uptake into vesicles;
+if (Cargo routing) then (Major pathway)
+ :Endosomal trafficking;
+ :Lysosomal proteolysis;
+ :Free T3/T4 released;
+ :Unused iodotyrosines recycled;
+else (Alternative route)
+ :Megalin-associated cargo sorting;
+ :Intact precursor crosses cell;
+ :Basolateral Tg delivery;
+ note right
+ Experimental cell and animal evidence;
+ human quantitative contribution uncertain
+ end note
+endif
+stop
+@enduml

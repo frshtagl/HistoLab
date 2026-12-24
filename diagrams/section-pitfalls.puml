@@ -1,0 +1,25 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Survey multiple thyroid fields;
+if (Lumen not apparent?) then (Yes)
+ :Consider tangential follicular profile;
+ :Inspect neighboring profiles;
+else (No)
+ :Describe lining and colloid;
+endif
+if (Colloid separated from wall?) then (Yes)
+ :Consider preparation shrinkage;
+ :Assess contour and tissue context;
+else (No)
+ :Record observed morphology;
+endif
+:Document specimen, stain and limits;
+:Do not infer lineage or diagnosis from one clue;
+stop
+@enduml

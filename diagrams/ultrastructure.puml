@@ -1,0 +1,23 @@
+@startmindmap
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+* <b>Thyrocyte on TEM</b>
+** Luminal domain
+*** Short microvilli
+*** Junctional complexes
+*** Endocytic vesicles
+** Cytoplasm
+*** Supranuclear Golgi
+*** Basal rough ER
+*** Endosomes and lysosomes
+left side
+** Vascular interface
+*** Follicular basal lamina
+*** Interstitial matrix
+*** Endothelial basal lamina
+*** Fenestrated capillary
+** Distinct C-cell compartment
+*** Dense peptide granules
+*** No direct luminal contact
+@endmindmap
