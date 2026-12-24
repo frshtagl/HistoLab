@@ -183,3 +183,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ### v0.55 · Muscle tissue
 `#atlas/muscle` compares skeletal, cardiac and smooth muscle in longitudinal and transverse planes, adds an intercalated-disc ultrastructure station, seven original illustrations and linked specimens, eight explained MCQs, four readings, and an editable PlantUML classification. Human cardiac renewal is distinguished from adequate tissue repair. 
+
+### v0.56 · Nervous tissue
+`#atlas/nervous` opens eight original identification diagrams for neurons, spinal cord, CNS glia, sensory and autonomic ganglia, peripheral nerve section planes and Schwann-cell ultrastructure. Ten explained MCQs, four readings, linked microscopy and PlantUML source. Human nerve degeneration evidence is distinguished from comparative specimen teaching. All four basic tissue families now have at least one working unit.

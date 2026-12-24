@@ -6,13 +6,14 @@ import {connectiveTissue} from './modules/connective-tissue.js';
 import {cartilage} from './modules/cartilage.js';
 import {bone} from './modules/bone.js';
 import {muscle} from './modules/muscle.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle];
+import {nervous} from './modules/nervous.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
   {id:'connective',title:'Connective tissue',status:'available',desc:'Three units · matrix, adipose, cartilage and bone',href:'#atlas/connective'},
   {id:'muscle',title:'Muscle tissue',status:'available',desc:'One unit · skeletal, cardiac and smooth muscle',href:'#atlas/muscle'},
-  {id:'nervous',title:'Nervous tissue',status:'planned',desc:'Neurons, glia and peripheral nerves'}]},
+  {id:'nervous',title:'Nervous tissue',status:'available',desc:'One unit · neurons, glia and peripheral nerves',href:'#atlas/nervous'}]},
  {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
   {id:'thyroid',title:'Thyroid gland',status:'available',desc:'Complete first module · established learning studio',href:'#learn'},
   {id:'endocrine-other',title:'Other endocrine organs',status:'planned',desc:'Pituitary, adrenal, parathyroid and pineal'}]},
