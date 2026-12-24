@@ -1,4 +1,8 @@
 export const sources=[
+ ['guide-unknown24','Histology Guide · Look Alike 24, paired H&E sections','https://histologyguide.com/slideview/look-alike-24/21-slide-1.html'],
+ ['guide-mhs209','Histology Guide · MHS 209 annotated composite specimen','https://histologyguide.com/slideview/MHS-209-thyroid-parathyroid-thymus/13-slide-1.html'],
+ ['guide-para154','Histology Guide · MH 154 parathyroid comparator','https://www.histologyguide.com/slideview/MH-154-parathyroid/13-slide-1.html'],
+ ['guide-thymus079','Histology Guide · MH 079 thymus comparator','https://www.histologyguide.com/slideview/MH-079-thymus/10-slide-1.html'],
  ['cap-ihc','College of American Pathologists · IHC validation and quality controls','https://www.cap.org/education/practice-hubs/immunohistochemistry-topic-center/'],
  ["mct8-mouse","MCT8 and thyroid hormone efflux · mouse study","https://pubmed.ncbi.nlm.nih.gov/20679730/"],
  ["iodide-escape","Iodide excess and NIS adaptation · rat study","https://pubmed.ncbi.nlm.nih.gov/10433193/"],
