@@ -153,3 +153,6 @@ Three independent Blender cutaway stage renders contrast pre-colloid precursor c
 
 ## Inherited thyroid synthesis defects: visual listening lesson (v0.45)
 A tenth three-part lesson contrasts NIS, TPO/DUOX and thyroglobulin-related dysfunction, explains why a stimulated gland may grow despite reduced hormone output, and distinguishes tissue architecture from functional and molecular evidence. Two new locally rendered, editable PlantUML flowcharts and the existing feedback diagram accompany the sections. Primary human variant studies, a 21-case morphological study and the ENDO-ERN consensus support the teaching text; these correlations are not diagnostic criteria. All 30 sections remain available as a text transcript with optional learner-initiated local speech.
+
+## Dyshormonogenesis evidence conference (v0.46)
+Two original three-decision cases extend the visual lesson into histopathological reasoning: compartment-specific thyroglobulin retention and fibrosis/atypia that can mimic tumor invasion. Four new MCQs test human variant-study evidence, including NIS translation, familial TPO organification, longitudinal DUOX2 phenotype and TG secretion/phenotype variation. These are source-linked, variant-specific teaching examples, not diagnostic or treatment instructions. Eight clinical cases and 86 MCQs now reuse the existing local progress structure.
