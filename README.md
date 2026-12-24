@@ -174,3 +174,6 @@ Third epithelial unit links the junctional complex, desmosomes, hemidesmosomes, 
 
 ## Connective tissue proper (v0.52)
 The new available connective-tissue module at `#atlas/connective` introduces seven original architecture diagrams, seven linked Histology Guide specimens, four readings, eight explained MCQs, a PlantUML classification mind map, and separate local progress. It distinguishes fiber orientation from tissue section plane, reticular dermis from reticular fiber networks, appropriate silver/elastic stains, and brown-adipocyte morphology from UCP1/functional evidence. The atlas catalogue now has three available tissue or organ modules; cartilage, bone, muscle and nervous tissue are explicitly still planned.
+
+## Cartilage atlas (v0.53)
+`#atlas/connective-cartilage` adds six original visual stations (hyaline, elastic, fibrocartilage, chondrogenesis, articular and epiphyseal growth plate), eight rationalized MCQs and an editable PlantUML map, with linked guided specimen resources. Human and comparative animal specimens are explicitly distinguished. The unit includes evidence-based clinical notes on articular surface matrix disruption and separates articular zonation from endochondral growth. A future bone unit will address architecture and remodeling independently.
