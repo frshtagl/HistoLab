@@ -8,7 +8,8 @@ import {bone} from './modules/bone.js';
 import {muscle} from './modules/muscle.js';
 import {nervous} from './modules/nervous.js';
 import {skin} from './modules/skin.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin];
+import {stomach} from './modules/stomach.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -23,7 +24,7 @@ export const atlasSections=[
   {id:'cardiovascular',title:'Cardiovascular',status:'planned',desc:'Heart, arteries, veins and microcirculation'},
   {id:'blood-immune',title:'Blood & lymphoid organs',status:'planned',desc:'Blood, marrow, thymus, spleen and lymph nodes'},
   {id:'respiratory',title:'Respiratory',status:'planned',desc:'Conducting and gas-exchange regions'},
-  {id:'digestive',title:'Digestive tract',status:'planned',desc:'Oral cavity, esophagus, stomach, intestine'},
+  {id:'digestive',title:'Digestive tract',status:'available',desc:'One unit · stomach regions and gastric glands',href:'#atlas/digestive-stomach'},
   {id:'accessory-digestive',title:'Digestive glands',status:'planned',desc:'Salivary glands, liver, pancreas, gallbladder'},
   {id:'urinary',title:'Urinary',status:'planned',desc:'Kidney, ureter, bladder and urethra'},
   {id:'male',title:'Male reproductive',status:'planned',desc:'Testis, ducts and accessory glands'},

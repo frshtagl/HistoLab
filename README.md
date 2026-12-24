@@ -189,3 +189,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ### v0.57 · Integument
 `#atlas/integument` opens the first additional organ-system module: thick and thin skin, epidermal differentiation, the anagen bulb, sebaceous and eccrine glands, and Meissner/Pacinian corpuscles. Eight illustrated stations, ten explained questions, authentic linked specimens, and a downloadable PlantUML map with human filaggrin studies. Apocrine, nail and clinical dermatoses remain planned deepenings.
+
+## v0.58 — stomach regional histology
+`#atlas/digestive-stomach` adds eight original schematic identification stations with three ID points each: cardia, fundus/body, pylorus, gastric wall, both junctions, oxyntic gland cell distribution and a cautiously labelled corpus atrophy comparison. Ten explained MCQs, four reading/listening sections, linked source-hosted specimens (comparative monkey junction clearly identified), and an editable PlantUML map. Human tissue mapping informs the warning that antral glands can contain parietal and chief cells. The other digestive units remain planned.
