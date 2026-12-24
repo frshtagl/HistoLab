@@ -42,5 +42,5 @@ export default {async fetch(req,env={}){
  const file=ASSETS[url.pathname==='/'?'/index.html':url.pathname];
  if(!file)return new Response('Not found',{status:404});
  const data=file.b64?Uint8Array.from(atob(file.b64),c=>c.charCodeAt(0)):file.text;
- return new Response(req.method==='HEAD'?null:data,{headers:{'Content-Type':file.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'self'; base-uri 'none'; frame-ancestors 'self'"}});
+ return new Response(req.method==='HEAD'?null:data,{headers:{'Content-Type':file.type,'Cache-Control':'no-cache','X-Content-Type-Options':'nosniff','Referrer-Policy':'no-referrer','Content-Security-Policy':"default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self'; script-src 'self'; connect-src 'self'; frame-src 'self' blob:; object-src 'none'; base-uri 'none'; frame-ancestors 'self'"}});
 }};
