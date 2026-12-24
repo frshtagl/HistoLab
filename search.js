@@ -17,6 +17,7 @@ export function buildStudyIndex(c){
   const b=c.figureBooks.find(b=>b.id===f.book);
   add('figure:'+f.id,'Textbook figures',f.title,b.title+' · '+b.edition+' · '+f.figure+' · p. '+f.page,f.description,f.clue+' '+f.type,'#mind/figures/'+f.id)
  });
+ add('lab:sectioning','Microscopy','Interactive sectioning lab','Original geometric simulation','Move a cutting plane through an idealized thyroid follicle. Compare lumen-bearing and tangential profiles and test a processing retraction artifact.','section plane tangential cutting colloid geometry artifact histology','#slide/section-lab');
  c.slides.forEach(s=>add('slide:'+s.id,'Microscopy',s.title,'Authentic H&E image · '+s.mag,s.desc,s.spots.map(p=>p.slice(2).join(' ')).join(' '),'#slide/'+s.id));
  c.slideComparisons.forEach(s=>{const src=c.sources.find(r=>r[0]===s.id);if(src)add('compare:'+s.id,'Microscopy',s.title,s.group+' · '+s.type,s.task,src[1],src[2],true)});
  c.listeningLessons.forEach(l=>l.parts.forEach(([title,text],i)=>{
