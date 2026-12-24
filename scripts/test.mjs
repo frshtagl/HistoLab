@@ -157,3 +157,12 @@ assert.equal(interfaceScenarios.length,4);
 for(const s of interfaceScenarios){assert.equal(s.observations.length,3);assert.equal(s.options.length,3);assert.ok(s.correct>=0&&s.correct<3);s.sourceIds.forEach(id=>assert.ok(ids.has(id)));assert.equal(findInterface(s.id).id,s.id);let frames=new Set();for(let i=0;i<3;i++){const frame=interfaceGraphic(s.id,i,true);assert.match(frame,/^<svg.*role="img"/);assert.ok(!/<script|<image|https?:/i.test(frame));assert.ok(!interfaceGraphic(s.id,i,false).includes('Fibrous capsule</text>'));frames.add(frame);}assert.equal(frames.size,3);}
 assert.ok(findStudyItems(index,'tumor interface','Microscopy').some(r=>r.href==='#slide/interface-lab'));assert.ok(gallery.some(r=>r.href==='#slide/interface-lab'));assert.equal((await worker.fetch(req('/interface-lab.js'))).status,200);
 console.log('PASS: four original interface stations, 12 schematic section planes, interpretation tasks and source-linked navigation.');
+
+import {studyPaths,findStudyPath,stepProgress,pathProgress,pathQuestions} from '../study-paths.js';
+assert.equal(studyPaths.length,4);
+for(const p of studyPaths){assert.equal(findStudyPath(p.id).id,p.id);assert.equal(p.steps.reduce((n,s)=>n+s.minutes,0),p.minutes);let sample=pathProgress(p,{});assert.equal(sample.complete,0);assert.ok(sample.next);for(const s of p.steps){let t=s.track;if(!t)continue;if(t.kind==='unit')assert.ok(courseUnits.some(u=>u.id===t.id));if(t.kind==='map')assert.ok(maps.some(m=>m.id===t.id));if(t.kind==='diagram')assert.ok(diagramAtlas.some(d=>d.id===t.id));if(t.kind==='case')assert.ok(clinicalCases.some(c=>c.id===t.id));if(t.kind==='questions')assert.deepEqual(pathQuestions(p,questions).map(q=>q[0]),t.ids);}assert.ok(index.some(x=>x.href==='#learn/paths/'+p.id));}
+const allQ={questionProgress:Object.fromEntries(questions.map(q=>[q[0],{attempts:1,lastCorrect:true}]))};
+assert.equal(stepProgress(studyPaths[0].steps[1],allQ).tracked,false);assert.equal(stepProgress(studyPaths[0].steps[3],allQ).done,true);
+assert.equal(pathProgress(studyPaths[0],{...allQ,unitsReviewed:['architecture'],mapsDone:['architecture']}).complete,3);
+assert.equal((await worker.fetch(req('/study-paths.js'))).status,200);
+console.log('PASS: four guided study paths; all 20 curated question IDs and existing progress references valid.');

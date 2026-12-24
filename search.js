@@ -1,3 +1,4 @@
+import {studyPaths} from './study-paths.js';
 // Local search index. Source content only: never indexes learner records,
 // tutor conversations, answer keys, quiz options or case outcomes.
 export function normalizeStudyText(value){
@@ -10,6 +11,7 @@ export function buildStudyIndex(c){
  const add=(id,category,title,context,preview,terms,href,external=false)=>{
   rows.push({id,category,title,context,preview,href,external,fields:[normalizeStudyText(title),normalizeStudyText(context),normalizeStudyText(preview),normalizeStudyText(terms)]});
  };
+ studyPaths.forEach(p=>add('path:'+p.id,'Reading',p.title,'Guided study path · '+p.minutes+' min suggested',p.summary,p.steps.map(s=>s.title).join(' '),'#learn/paths/'+p.id));
  c.courseUnits.forEach(u=>u.sections.forEach(([title,body],i)=>add('unit:'+u.id+':'+i,'Reading',title,u.title,body,u.objectives.join(' '),'#learn/'+u.id+'/'+i)));
  c.maps.forEach(m=>add('map:'+m.id,'Diagrams',m.title,'Interactive concept map',m.summary,m.nodes.map(n=>n.slice(1,3).join(' ')).join(' '),'#mind/'+m.id));
  c.diagramAtlas.forEach(d=>add('diagram:'+d.id,'Diagrams',d.title,'PlantUML · '+d.kind,d.desc,d.points.join(' '),'#mind/atlas/'+d.id));
