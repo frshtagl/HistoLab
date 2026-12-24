@@ -1,0 +1,62 @@
+// Local search index. Source content only: never indexes learner records,
+// tutor conversations, answer keys, quiz options or case outcomes.
+export function normalizeStudyText(value){
+ return String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
+}
+const categories=['Reading','Diagrams','Textbook figures','Microscopy','Listening','MCQs','Cases','Sources'];
+export const studyCategories=categories;
+export function buildStudyIndex(c){
+ const rows=[];
+ const add=(id,category,title,context,preview,terms,href,external=false)=>{
+  rows.push({id,category,title,context,preview,href,external,fields:[normalizeStudyText(title),normalizeStudyText(context),normalizeStudyText(preview),normalizeStudyText(terms)]});
+ };
+ c.courseUnits.forEach(u=>u.sections.forEach(([title,body],i)=>add('unit:'+u.id+':'+i,'Reading',title,u.title,body,u.objectives.join(' '),'#learn/'+u.id+'/'+i)));
+ c.maps.forEach(m=>add('map:'+m.id,'Diagrams',m.title,'Interactive concept map',m.summary,m.nodes.map(n=>n.slice(1,3).join(' ')).join(' '),'#mind/'+m.id));
+ c.diagramAtlas.forEach(d=>add('diagram:'+d.id,'Diagrams',d.title,'PlantUML · '+d.kind,d.desc,d.points.join(' '),'#mind/atlas/'+d.id));
+ c.textbookFigures.forEach(f=>{
+  const b=c.figureBooks.find(b=>b.id===f.book);
+  add('figure:'+f.id,'Textbook figures',f.title,b.title+' · '+b.edition+' · '+f.figure+' · p. '+f.page,f.description,f.clue+' '+f.type,'#mind/figures/'+f.id)
+ });
+ c.slides.forEach(s=>add('slide:'+s.id,'Microscopy',s.title,'Authentic H&E image · '+s.mag,s.desc,s.spots.map(p=>p.slice(2).join(' ')).join(' '),'#slide/'+s.id));
+ c.slideComparisons.forEach(s=>{const src=c.sources.find(r=>r[0]===s.id);if(src)add('compare:'+s.id,'Microscopy',s.title,s.group+' · '+s.type,s.task,src[1],src[2],true)});
+ c.listeningLessons.forEach(l=>l.parts.forEach(([title,text],i)=>{
+  const v=c.listeningVisuals[l.id]?.[i];add('listen:'+l.id+':'+i,'Listening',title,l.title+' · section '+(i+1),text,v?.[2]||'','#listen/'+l.id+'/'+i)
+ }));
+ c.questions.forEach(q=>{let set=c.questionSets.find(s=>s.id!=='all'&&s.questions.some(row=>row[0]===q[0]));add('question:'+q[0],'MCQs',q[1],set?.title||'Question bank','Practice this question without revealing the answer.','','#quiz/question/'+q[0])});
+ c.clinicalCases.forEach(k=>add('case:'+k.id,'Cases',k.title,k.category,k.objective,'','#quiz/cases/'+k.id));
+ c.sources.forEach(([id,title,href])=>add('source:'+id,'Sources',title,'Scientific reference','Open the original source or bibliographic record.','',href,true));
+ return rows;
+}
+export function findStudyItems(index,query,category='all'){
+ let norm=normalizeStudyText(String(query??'').slice(0,150));
+ // Join common anatomical variants without broadening a term into an unrelated one.
+ const aliases={'hurthle':'oncocytic','hurtle':'oncocytic','thyrotropin':'tsh','calcitonin cells':'c cells'};
+ const words=norm.split(' ').filter(Boolean);
+ if(!words.length)return [];
+ const alternatives=[norm];
+ for(const [a,b] of Object.entries(aliases)){if(norm.includes(a))alternatives.push(norm.replace(a,b));if(norm.includes(b))alternatives.push(norm.replace(b,a))}
+ const contains=(field,token)=>token.length<=2?field.split(' ').includes(token):field.includes(token);
+ const result=[];
+ for(const row of index){
+  if(category!=='all'&&row.category!==category)continue;
+  let best=0;
+  for(const alt of new Set(alternatives)){
+   const tokens=alt.split(' ').filter(Boolean),[title,context,preview,terms]=row.fields;
+   if(!tokens.every(t=>[title,context,preview,terms].some(f=>contains(f,t))))continue;
+   let score=tokens.reduce((sum,t)=>sum+(contains(title,t)?12:contains(context,t)?6:contains(preview,t)?3:1),0);
+   score+=(title===alt?35:title.includes(alt)?17:context.includes(alt)?8:preview.includes(alt)?4:0);
+   if(alt===norm)score+=2;
+   best=Math.max(best,score)
+  }
+  if(best)result.push({...row,score:best});
+ }
+ return result.sort((a,b)=>b.score-a.score||a.title.localeCompare(b.title,'en')||a.id.localeCompare(b.id,'en'))
+}
+export function studySnippet(row,query,limit=190){
+ const body=row.preview||'',q=normalizeStudyText(query).split(' ').filter(Boolean);if(body.length<=limit)return body;
+ const tokens=body.match(/\S+/g)||[];
+ let at=tokens.findIndex(t=>q.some(x=>normalizeStudyText(t).includes(x)));if(at<0)at=0;
+ let start=Math.max(0,at-7),end=start,chars=0;while(end<tokens.length&&chars+tokens[end].length+1<=limit){chars+=tokens[end].length+1;end++}
+ if(end===start)return body.slice(0,limit)+'…';
+ return (start?'…':'')+tokens.slice(start,end).join(' ')+(end<tokens.length?'…':'');
+}
