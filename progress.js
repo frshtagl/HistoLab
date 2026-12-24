@@ -76,7 +76,7 @@ const dictionary=(v,ids,parse)=>{obj(v);return Object.fromEntries(Object.entries
 const optional=(src,key,parse,out)=>{if(Object.hasOwn(src,key))out[key]=parse(src[key])};
 
 export function validateStudyState(input,c){
- const src=keys(input,['done','recall','best','questionProgress','unitsReviewed','theme','mapsDone','diagramsReviewed','caseDrafts','casesCompleted','topicBest','examDraft','lastExam','mockBest','practicalBest','listenRate','listenReviewed','slideChallengeBest']);
+ const src=keys(input,['done','recall','best','questionProgress','unitsReviewed','theme','mapsDone','diagramsReviewed','caseDrafts','casesCompleted','topicBest','examDraft','lastExam','mockBest','practicalBest','listenRate','listenReviewed','slideChallengeBest','atlasProgress']);
  const out={done:[],recall:{},best:0,questionProgress:{},unitsReviewed:[]};
  const ids=rows=>rows.map(row=>row.id);
  for(const [key,values] of [['done',['learn','slide','mind','quiz','recall','listen','tutor']],['unitsReviewed',ids(c.courseUnits)],['mapsDone',ids(c.maps)],['diagramsReviewed',ids(c.diagramAtlas)],['listenReviewed',ids(c.listeningLessons)]])optional(src,key,v=>list(v,values),out);
@@ -93,6 +93,10 @@ export function validateStudyState(input,c){
    if((row.lastCorrect&&row.correct===0)||(!row.lastCorrect&&row.correct===row.attempts))fail();
   }else if(['correct','lastCorrect','lastAt'].some(k=>Object.hasOwn(p,k)))fail();
   return row;
+ }),out);
+ optional(src,'atlasProgress',v=>dictionary(v,ids(c.atlasModules||[]),(r,id)=>{
+  keys(r,['reviewed','attempts','best','last']);const m=c.atlasModules.find(x=>x.id===id);
+  return {reviewed:list(r.reviewed,m.patterns.map(p=>p.id)),attempts:integer(r.attempts),best:integer(r.best,0,m.questions.length),last:integer(r.last,0,r.best)};
  }),out);
  optional(src,'caseDrafts',v=>dictionary(v,ids(c.clinicalCases),(d,id)=>{
   keys(d,['answers']);if(!validCaseDraft(d,c.clinicalCases.find(x=>x.id===id)))fail();return {answers:[...d.answers]};
@@ -122,5 +126,5 @@ export function parseStudyBackup(text,c){
  return {format:data.format,version:1,exportedAt:timestamp(data.exportedAt),study:validateStudyState(data.study,c)};
 }
 export function studyOverview(state,c,now=Date.now()){
- return {units:state.unitsReviewed?.length||0,questions:summarize(c.questions,state.questionProgress||{}).attempted,bookmarks:summarize(c.questions,state.questionProgress||{}).bookmarked,recalls:c.recall.filter((_,i)=>(state.recall?.[i]||0)>now).length,maps:(state.mapsDone?.length||0)+(state.diagramsReviewed?.length||0),listening:state.listenReviewed?.length||0,cases:Object.keys(state.casesCompleted||{}).length,caseDrafts:Object.keys(state.caseDrafts||{}).length,examDraft:!!state.examDraft,best:state.best||0,mockBest:state.mockBest||0,practicalBest:state.practicalBest||0,slideBest:state.slideChallengeBest||0};
+ return {...(c.atlasModules?{atlas:c.atlasModules.map(m=>({title:m.title,reviewed:state.atlasProgress?.[m.id]?.reviewed?.length||0,total:m.patterns.length,best:state.atlasProgress?.[m.id]?.best||0,questions:m.questions.length}))}:{}),units:state.unitsReviewed?.length||0,questions:summarize(c.questions,state.questionProgress||{}).attempted,bookmarks:summarize(c.questions,state.questionProgress||{}).bookmarked,recalls:c.recall.filter((_,i)=>(state.recall?.[i]||0)>now).length,maps:(state.mapsDone?.length||0)+(state.diagramsReviewed?.length||0),listening:state.listenReviewed?.length||0,cases:Object.keys(state.casesCompleted||{}).length,caseDrafts:Object.keys(state.caseDrafts||{}).length,examDraft:!!state.examDraft,best:state.best||0,mockBest:state.mockBest||0,practicalBest:state.practicalBest||0,slideBest:state.slideChallengeBest||0};
 }

@@ -1,3 +1,4 @@
+import {atlasModules} from './atlas-catalogue.js';
 import {tgComparison} from './tg-retention.js';
 import {fetalStages} from './fetal-follicle.js';
 import {emStations} from './em-atlas.js';
@@ -7,13 +8,14 @@ import {studyPaths} from './study-paths.js';
 export function normalizeStudyText(value){
  return String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 }
-const categories=['Reading','Diagrams','Textbook figures','Microscopy','3D and motion','Comparisons','Listening','MCQs','Cases','Sources'];
+const categories=['Atlas modules','Reading','Diagrams','Textbook figures','Microscopy','3D and motion','Comparisons','Listening','MCQs','Cases','Sources'];
 export const studyCategories=categories;
 export function buildStudyIndex(c){
  const rows=[];
  const add=(id,category,title,context,preview,terms,href,external=false)=>{
   rows.push({id,category,title,context,preview,href,external,fields:[normalizeStudyText(title),normalizeStudyText(context),normalizeStudyText(preview),normalizeStudyText(terms)]});
  };
+ atlasModules.forEach(m=>{add('atlas:'+m.id,'Atlas modules',m.title,m.stage,m.description,m.objectives.join(' '),'#atlas/'+m.id);m.patterns.forEach(p=>add('atlas:'+m.id+':'+p.id,'Atlas modules',p.title,m.title+' · '+p.tag,p.role,p.sites+' '+p.points.join(' '),'#atlas/'+m.id+'/'+p.id));});
  studyPaths.forEach(p=>add('path:'+p.id,'Reading',p.title,'Guided study path · '+p.minutes+' min suggested',p.summary,p.steps.map(s=>s.title).join(' '),'#learn/paths/'+p.id));
  c.courseUnits.forEach(u=>u.sections.forEach(([title,body],i)=>add('unit:'+u.id+':'+i,'Reading',title,u.title,body,u.objectives.join(' '),'#learn/'+u.id+'/'+i)));
  c.maps.forEach(m=>add('map:'+m.id,'Diagrams',m.title,'Interactive concept map',m.summary,m.nodes.map(n=>n.slice(1,3).join(' ')).join(' '),'#mind/'+m.id));

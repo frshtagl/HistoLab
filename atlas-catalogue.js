@@ -1,0 +1,25 @@
+// Registry: module IDs and routes are stable. Planned entries are not lessons.
+import {epithelium} from './modules/epithelium.js';
+export const atlasModules=[epithelium];
+export const atlasSections=[
+ {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
+  {id:'epithelium',title:'Epithelium',status:'available',desc:'Covering & lining · morphology · polarity',href:'#atlas/epithelium'},
+  {id:'connective',title:'Connective tissue',status:'planned',desc:'Cells, fibers, matrix, cartilage and bone'},
+  {id:'muscle',title:'Muscle tissue',status:'planned',desc:'Skeletal, cardiac and smooth muscle'},
+  {id:'nervous',title:'Nervous tissue',status:'planned',desc:'Neurons, glia and peripheral nerves'}]},
+ {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
+  {id:'thyroid',title:'Thyroid gland',status:'available',desc:'Complete first module · established learning studio',href:'#learn'},
+  {id:'endocrine-other',title:'Other endocrine organs',status:'planned',desc:'Pituitary, adrenal, parathyroid and pineal'}]},
+ {title:'Organ-system atlas',description:'Developed methodically after the foundations.',items:[
+  {id:'integument',title:'Integumentary system',status:'planned',desc:'Skin, appendages and receptors'},
+  {id:'cardiovascular',title:'Cardiovascular',status:'planned',desc:'Heart, arteries, veins and microcirculation'},
+  {id:'blood-immune',title:'Blood & lymphoid organs',status:'planned',desc:'Blood, marrow, thymus, spleen and lymph nodes'},
+  {id:'respiratory',title:'Respiratory',status:'planned',desc:'Conducting and gas-exchange regions'},
+  {id:'digestive',title:'Digestive tract',status:'planned',desc:'Oral cavity, esophagus, stomach, intestine'},
+  {id:'accessory-digestive',title:'Digestive glands',status:'planned',desc:'Salivary glands, liver, pancreas, gallbladder'},
+  {id:'urinary',title:'Urinary',status:'planned',desc:'Kidney, ureter, bladder and urethra'},
+  {id:'male',title:'Male reproductive',status:'planned',desc:'Testis, ducts and accessory glands'},
+  {id:'female',title:'Female reproductive',status:'planned',desc:'Ovary, uterine tube, uterus and vagina'},
+  {id:'sensory',title:'Special senses',status:'planned',desc:'Eye, ear and associated epithelia'}]}
+];
+export function findAtlasModule(id){return atlasModules.find(m=>m.id===id)}

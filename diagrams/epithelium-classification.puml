@@ -1,0 +1,29 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E8F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Find free surface and basal boundary;
+if (All cells contact basal boundary?) then (Yes)
+ if (All cells reach free surface?) then (Yes)
+  :Simple epithelium;
+  :Describe flat, cube-like or tall cells;
+ else (No)
+  :Pseudostratified epithelium;
+  :Describe apical cell shape and cilia if present;
+ endif
+else (No)
+ :Stratified epithelium;
+ if (Umbrella cells in urinary context?) then (Yes)
+  :Urothelium;
+ else (No)
+  :Classify by surface cell shape;
+  :Note keratinization if present;
+ endif
+endif
+:Check multiple well-oriented areas\nand interpret tissue context;
+stop
+@enduml

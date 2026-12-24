@@ -162,3 +162,6 @@ An original pair of 960×720 Blender renders shows the secretory-pathway compart
 
 ## Recall studio redesign (v0.48)
 Four topic decks organize all 35 recall cards by content, with six new source-linked evidence and mechanism prompts. The desk displays new, returning and future review dates, offers 5/10/all eligible cards, preserves overdue priority and supports practice-only sessions without altering the schedule. Reveal before self-rating; skipping does not change a due date. The original numeric card IDs and timestamp backup schema are preserved, so existing revision dates remain valid.
+
+## Complete human histology atlas foundation (v0.49)
+The root now opens a modular atlas catalogue, while every existing thyroid deep link remains available. The first basic-tissue unit contains seven original epithelial section drawings, source-linked observation tasks in seven institutional virtual specimens, a locally generated editable PlantUML classification flowchart, four readings, learning objectives, eight independently explained MCQs and optional learner-initiated local speech for identification points. Module review and quiz scores are included in the portable backup; previous thyroid data keeps its original identifiers. Planned modules are explicitly labeled and have no fake lesson links.
