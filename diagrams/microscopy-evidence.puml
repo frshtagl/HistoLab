@@ -1,0 +1,38 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Start with a structural learning question;
+if (Which spatial scale?) then (Tissue organization)
+ :H&E survey + higher-power views;
+ :Identify cell groups, lumina,\nstroma and boundaries;
+else (Ultrastructure)
+ if (Internal section or exposed surface?) then (Internal)
+  :TEM: thin-plane organelles\nand membrane organization;
+ else (Surface)
+  if (Vascular cast?) then (Yes)
+   :SEM of resin-filled channels;
+   :Interpret vessel-lumen topology,\nnot intact tissue or perfusion;
+  else (No)
+   :SEM of prepared tissue surface;
+   :Interpret exposed contours,\nnot internal cell chemistry;
+  endif
+ endif
+endif
+if (Need molecular localization?) then (Yes)
+ :Use relevant controlled stain(s);\ncheck cellular compartment and context;
+else (No)
+ :Describe morphology directly;
+endif
+if (Interface uncertain in one section?) then (Yes)
+ :Consider additional levels and\nadequate peripheral sampling;
+else (No)
+ :Record observed evidence and its scope;
+endif
+:Do not infer rate, lineage, or behavior\nfrom structural appearance alone;
+stop
+@enduml
