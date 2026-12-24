@@ -1,13 +1,14 @@
 {
   "name": "histolab-thyroid",
-  "version": "0.38.0",
+  "version": "0.39.0",
   "type": "module",
   "private": true,
   "scripts": {
     "build": "node scripts/build.mjs",
     "start": "node server.mjs",
     "test": "node scripts/test.mjs",
-    "dev": "node scripts/build.mjs && node server.mjs"
+    "dev": "node scripts/build.mjs && node server.mjs",
+    "export:release": "node scripts/export-release.mjs"
   },
   "engines": {
     "node": ">=22"

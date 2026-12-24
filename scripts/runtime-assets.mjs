@@ -1,0 +1,14 @@
+// One runtime inventory shared by builds and source handoff archives.
+import {readdir,lstat} from 'node:fs/promises';
+import {resolve} from 'node:path';
+export const coreAssets=Object.freeze(['index.html','styles.css','app.js','content.js','progress.js','search.js','section-lab.js','textbook-viewer.js','private-figures.js','figure-viva.js','figure-compare.js','transport-motion.js','sketchfab-models.js','worksheet.js','visual-atlas.js','para-anatomy.js','stain-lab.js','whole-slide.js','assets/3d/parathyroid.jpg','assets/3d/follicle.jpg','assets/3d/follicle.mp4','assets/low.jpg','assets/high.jpg','assets/scallop.jpg','assets/capsule.jpg','assets/para100.jpg','assets/para400.jpg','resources/thyroid-listening-transcripts.txt']);
+export async function runtimeAssets(root,privateFigures){
+ const files=[...coreAssets];
+ files.push(...(await readdir(resolve(root,'diagrams'))).filter(f=>/^[a-z-]+\.(svg|puml)$/.test(f)).sort().map(f=>'diagrams/'+f));
+ for(const [id,a] of Object.entries(privateFigures)){
+  if(!/^[a-z0-9]+$/.test(id)||a.file!=='assets/private-figures/'+id+'.jpg')throw Error('invalid private figure path');
+  files.push(a.file);
+ }
+ for(const file of files){const info=await lstat(resolve(root,file));if(!info.isFile()||info.isSymbolicLink())throw Error('Non-regular asset: '+file);}
+ return files;
+}
