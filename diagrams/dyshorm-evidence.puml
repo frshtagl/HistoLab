@@ -1,0 +1,27 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Hypothetical congenital low hormone output;
+:Separate architecture from synthesis;
+if (Present gland?) then (Present)
+ :Gland may be enlarged, normal-sized\nor occasionally small;
+ :Examine pattern and tissue context;
+else (Absent or ectopic)
+ :Investigate developmental positioning\nand tissue amount;
+endif
+:Separate evidence types;
+fork
+ :H&E: proliferative architecture,\ncolloid, cytologic appearance;
+fork again
+ :Functional evidence: uptake,\norganification and biochemical context;
+fork again
+ :Molecular evidence: variant\ninterpretation and segregation;
+end fork
+:Correlate findings; no architecture\nalone identifies a biosynthetic gene;
+stop
+@enduml

@@ -1,5 +1,5 @@
 HISTOLAB — THYROID HISTOLOGY
-9 guided listening lessons, 27 sections
+10 guided listening lessons, 30 sections
 Original educational transcripts • synchronized visual notes • source links included
 
 01 · Recognizing normal thyroid
@@ -199,4 +199,27 @@ Ordóñez · GATA3 expression in parathyroid lesions (2014) — https://pubmed.n
 Altınay et al. · PTH, GATA3 and PAX8 staining (2021) — https://pubmed.ncbi.nlm.nih.gov/33566340/
 Erdogan-Durmus et al. · parathyroid immunocytochemistry (2023) — https://pubmed.ncbi.nlm.nih.gov/37042181/
 Thyroid neoplasms · Immunohistochemistry — https://pmc.ncbi.nlm.nih.gov/articles/PMC10266214/
+
+
+10 · Dyshormonogenesis: structure versus output
+Developmental and functional correlation
+
+Locate the disrupted synthetic step
+A gland can develop in the normal position but fail to manufacture adequate hormone. A sodium iodide symporter defect can prevent effective iodide trapping across the basal membrane. By contrast, thyroid peroxidase or the peroxide supply system may impair organification after iodide reaches the cell. Thyroglobulin variants can impair precursor production, trafficking or formation of hormone on the precursor. Human molecular studies demonstrate defects at each of these compartments.
+Visual companion: Follow the labels along the basal and apical compartments. The annotations mark representative sites of disruption, not distinct microscopic stains.
+
+Why a gland may enlarge despite low output
+When hormone production is inadequate, reduced negative feedback can increase TSH stimulation. The follicular epithelium may proliferate and the gland can enlarge. Dyshormonogenesis is not synonymous with goiter: gene function and residual hormone output vary, and some affected glands are not enlarged. A large gland does not establish excessive thyroid hormone production.
+Visual companion: Follow negative feedback from circulating hormone to the pituitary and the TSH arrow to the thyroid. Low hormone synthesis can provoke growth despite limited hormone output.
+
+Viva checkpoint: can histology identify the gene?
+No. Human dyshormonogenetic goiters may exhibit varied microfollicular, trabecular, papillary or oncocytic patterns and atypical cells. These appearances can overlap other conditions. A morphological study of 21 cases demonstrated heterogeneous patterns. Distinguish what the section shows from biochemical evidence of a functional block and molecular evidence of a causal variant. This is a teaching correlation, not a diagnostic algorithm for a patient.
+Visual companion: Follow the separate evidence branches to see why the shape and size of the gland, its functional output, and the molecular finding are not interchangeable.
+
+Sources:
+Human NIS translation defect · functional variant study — https://pubmed.ncbi.nlm.nih.gov/21565787/
+Human TPO truncation and total organification defect — https://pubmed.ncbi.nlm.nih.gov/25328990/
+Human thyroglobulin variants · clinical and molecular study — https://pmc.ncbi.nlm.nih.gov/articles/PMC11260715/
+Dyshormonogenetic goiter · 21-case morphology and immunohistochemistry study — https://pubmed.ncbi.nlm.nih.gov/32370435/
+ENDO-ERN congenital hypothyroidism consensus (2020–2021) — https://pmc.ncbi.nlm.nih.gov/articles/PMC8001676/
 

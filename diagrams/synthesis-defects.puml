@@ -1,0 +1,32 @@
+@startuml
+skinparam backgroundColor #FFFFFF
+skinparam defaultFontName DejaVu Sans
+skinparam shadowing false
+skinparam ActivityBackgroundColor #E7F2FF
+skinparam ActivityBorderColor #6797C8
+skinparam ActivityFontColor #173047
+start
+:Follicular cell with a vascular-facing basal surface;
+:Blood iodide → NIS-dependent uptake;
+note right
+  SLC5A5 defect:
+  iodide trapping impaired;
+  uptake may be very low
+end note
+:Apical delivery to lumen;
+:Thyroglobulin secreted into colloid;
+note right
+  TG variant:
+  precursor synthesis, secretion
+  or hormonogenesis may fail
+end note
+:TPO uses DUOX-derived peroxide\nfor organification and coupling;
+note right
+  TPO / DUOX defects:
+  iodine incorporation impaired;
+  uptake does not prove synthesis
+end note
+:Hormone stored on thyroglobulin;
+:Retrieval and hormone liberation;
+stop
+@enduml
