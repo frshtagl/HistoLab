@@ -3,7 +3,7 @@
 export function normalizeStudyText(value){
  return String(value??'').normalize('NFKD').replace(/\p{M}/gu,'').toLowerCase().replace(/[^\p{L}\p{N}]+/gu,' ').trim().replace(/\s+/g,' ');
 }
-const categories=['Reading','Diagrams','Textbook figures','Microscopy','Listening','MCQs','Cases','Sources'];
+const categories=['Reading','Diagrams','Textbook figures','Microscopy','3D and motion','Comparisons','Listening','MCQs','Cases','Sources'];
 export const studyCategories=categories;
 export function buildStudyIndex(c){
  const rows=[];
@@ -20,6 +20,11 @@ export function buildStudyIndex(c){
  add('lab:sectioning','Microscopy','Interactive sectioning lab','Original geometric simulation','Move a cutting plane through an idealized thyroid follicle. Compare lumen-bearing and tangential profiles and test a processing retraction artifact.','section plane tangential cutting colloid geometry artifact histology','#slide/section-lab');
  c.slides.forEach(s=>add('slide:'+s.id,'Microscopy',s.title,'Authentic H&E image · '+s.mag,s.desc,s.spots.map(p=>p.slice(2).join(' ')).join(' '),'#slide/'+s.id));
  c.slideComparisons.forEach(s=>{const src=c.sources.find(r=>r[0]===s.id);if(src)add('compare:'+s.id,'Microscopy',s.title,s.group+' · '+s.type,s.task,src[1],src[2],true)});
+ // Navigable learning experiences added after the original search index.
+ add('lab:blender-follicle','3D and motion','Blender thyroid follicle cutaway','Original 3D anatomy studio','Explore a schematic thyroid follicle with five labeled structures, an annotated still and a silent camera orbit.','colloid cuboidal thyrocyte nucleus basal lamina capillary blender 3d render animation','#slide/3d');
+ (c.transportStages||[]).forEach(s=>add('motion:'+s.id,'3D and motion',s.title,'Thyroid hormone motion graphic · '+s.tag,s.description,'animation transport polarity '+s.token+' '+s.routes.map(r=>r.label).join(' '),'#slide/transport-motion/'+s.id));
+ (c.sketchfabModels||[]).forEach(m=>add('sketchfab:'+m.id,'3D and motion',m.title,'Sketchfab · '+m.kind+' · '+m.author,m.summary,'model interactive 3d viewer '+m.tasks.join(' '),'#slide/sketchfab/'+m.id));
+ (c.figureComparisons||[]).forEach(p=>{const figures=[p.left,p.right].map(id=>c.textbookFigures.find(f=>f.id===id)).filter(Boolean);add('figure-compare:'+p.id,'Comparisons',p.title,'Cross-edition comparative practical',p.prompt,figures.map(f=>f.figure+' '+f.title+' '+f.type).join(' '),'#mind/figure-compare/'+p.id)});
  c.listeningLessons.forEach(l=>l.parts.forEach(([title,text],i)=>{
   const v=c.listeningVisuals[l.id]?.[i];add('listen:'+l.id+':'+i,'Listening',title,l.title+' · section '+(i+1),text,v?.[2]||'','#listen/'+l.id+'/'+i)
  }));
