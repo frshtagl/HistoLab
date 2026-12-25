@@ -287,3 +287,6 @@ Fourteen original identification schematics and 16 explained MCQs, with human H&
 
 ### v0.90 — Endometrial 3D sectioning lab
 Three original Blender renders from one continuous hollow gland reconstruction: isolated network and actual functional/basal geometric section slabs. Based on human serial 3D studies (PMIDs 32476144, 33796844, 35177608), not calibrated specimen data. Four additional explained interpretation questions. Reproduce with scripts/render-endometrial-network.py.
+
+### v0.91 · cervix and vagina
+Twelve original teaching schematics, fifteen explained questions, authentic linked MH 172/173 specimens, human transformation-zone and reserve-cell evidence, mucus, stromal regional variation, vaginal glycogen and epithelial maturation, benign cysts and morphology-first clinical comparisons, and editable PlantUML.
