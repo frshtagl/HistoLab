@@ -216,3 +216,6 @@ Ten original pancreatic identification stations, linked H&E/azan/special stain a
 
 ### v0.66 — Conducting respiratory airways
 Ten original identification stations covering epiglottis, laryngeal folds, trachea, respiratory epithelium and mucociliary clearance, intrapulmonary bronchus, bronchiole and club-cell phenotype, terminal/respiratory transition and clinical remodeling. Four source-reviewed readings, twelve explained MCQs, actual institutional LM/EM links and editable PlantUML.
+
+### v0.67 — Respiratory parenchyma
+Ten original alveolar and pleural teaching stations, including shared septa, type I/II pneumocytes, thin and thick diffusion pathways, lamellar bodies, airspace macrophages, pores, emphysematous change and fibrosis. Human LM/EM and research links, four readings, twelve explained MCQs, editable PlantUML and cross-linked conducting airway module.
