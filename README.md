@@ -270,3 +270,6 @@ Fourteen original identification schematics, sixteen explained questions, human 
 
 ### v0.84 — Male accessory glands and erectile tissue
 Twelve original identification schematics and fourteen explained questions covering the folded seminal vesicle, prostatic zones and epithelial markers, corpora amylacea, bulbourethral glands, erectile columns and sinusoidal organization, and clinical morphology.
+
+### v0.85 — Human ovarian follicle histology
+Fourteen original diagrams, sixteen explained questions, six preantral stages using the NICHD-sponsored human morphology consensus, oocyte–granulosa interfaces, antral architecture, human steroidogenic localization, atresia and sampling bias. First female reproductive atlas unit.
