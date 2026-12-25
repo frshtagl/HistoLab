@@ -308,3 +308,6 @@ Fourteen original identification diagrams and sixteen explained questions: capsu
 
 ### v0.97 · Parathyroid histology
 Thirteen original stations and sixteen explained questions extend the thyroid practical with stromal vs intracellular lipid, chief-cell peptide organelles, oxyphil mitochondria and human pathological cell studies, vascular interface, calcium sensing, pouch derivatives, neighboring thymus/thyroid, GCM2 and PTH immunostains, adenoma and multigland patterns, renal secondary hyperparathyroidism, reticulin and WHO 2022 diagnostic criteria. Linked genuine microscopy, human original research and editable PlantUML; no diagnostic inference from fat or parafibromin alone.
+
+### v0.98 · Pineal histology
+Thirteen original stations and sixteen explained questions on pinealocyte morphology, glia, mineral concretions, age variation, human circadian and vascular evidence, cysts and integrated diagnostic differential. Linked Indiana University human microscopy and primary human studies; editable PlantUML map.
