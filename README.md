@@ -243,3 +243,6 @@ Ten original stations and twelve explained MCQs distinguish capsule/cortex/parac
 
 ### v0.75 — spleen architecture and blood filtration
 Eleven original histology/clinical stations, thirteen explained questions, four readings and editable PlantUML map cover human splenic architecture, white/red pulp, PALS and follicular interface, stave cells, sheathed capillaries, open circulation, erythrocyte deformability, pitting, organ comparison and infarction. Human serial-reconstruction and ex vivo evidence qualify simplified rodent-style diagrams; linked SEM specimens have unspecified species. Source-linked H&E, azan, silver and clinical examples accompany original schematics.
+
+### v0.76 — thymic histology and central tolerance
+Eleven original stations, thirteen explained questions, four readings and editable PlantUML cover thymic incomplete lobules, cortical thymocytes, epithelial reticulum, medullary Hassall corpuscles, selective vascular barrier, conventional αβ trajectories, positive selection and central tolerance, age-related involution and autoimmune-associated ectopic follicles. Human spatial cell atlases, ultrastructure and immunohistology qualify simplified models; selection, function and diagnosis cannot be assigned from morphology alone.
