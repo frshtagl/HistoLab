@@ -326,3 +326,6 @@ Fourteen original identification stations and sixteen explained MCQs cover cochl
 
 ### v1.0.3 — Vestibular sensory histology
 Fourteen original identification stations, sixteen explained MCQs, a source-linked reading module, and an editable PlantUML map covering the vestibular labyrinth, crista and cupula, maculae, striola, otoconia, type I/II hair cells, kinocilium, support cells, dark cells, neural pathways and BPPV. Human microscopy and institution-hosted slides complement original schematic teaching.
+
+### v1.0.4 — Olfactory sensory neuroepithelium
+Fourteen original identification stations, sixteen explained MCQs, editable PlantUML and read-aloud-compatible text for regional mucosa, nuclear zones, olfactory neurons, sensory cilia, sustentacular and basal populations, Bowman glands, nerve fascicles, ensheathing glia, bulb input, respiratory comparison, aging and inflammatory pathology. Linked Yale MedCell, Histology Guide respiratory comparator and human biopsy/single-cell evidence; sampling and clinical interpretation limits explicit.
