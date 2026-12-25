@@ -198,3 +198,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.60 — lips, palate and tongue
 `#atlas/digestive-oral` adds ten original identification diagrams, including sectional lip anatomy, lining and masticatory mucosa, palate comparison, all four lingual papillae, taste bud, muscle organization and a clinical mucus-extravasation schematic. Twelve explained MCQs, four readings, real linked institutional specimens, local read-aloud and editable PlantUML. Human tissue studies clarify variable keratinization and taste-bud occurrence; comparative or species-unspecified slides are labelled appropriately. All three upper digestive units cross-link without duplication.
+
+## v0.61 — small intestine
+`#atlas/digestive-small-intestine` adds nine original stations covering duodenal Brunner glands, jejunal plicae, ileal lymphoid aggregates, three scales of surface amplification, crypt architecture, brush border, capillary/lacteal transport, M cells, and illustration of mucosal injury. Twelve explained MCQs, four readings, genuine editable PlantUML and source-linked light and electron microscopy. Human epithelial transcriptomics qualifies marker-based lineage identity; prospective biopsy evidence qualifies the interpretation of villous injury. No diagnosis from schematic morphology alone.
