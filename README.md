@@ -273,3 +273,6 @@ Twelve original identification schematics and fourteen explained questions cover
 
 ### v0.85 — Human ovarian follicle histology
 Fourteen original diagrams, sixteen explained questions, six preantral stages using the NICHD-sponsored human morphology consensus, oocyte–granulosa interfaces, antral architecture, human steroidogenic localization, atresia and sampling bias. First female reproductive atlas unit.
+
+### v0.86 — Ovulation, luteal and age-related ovarian histology
+Twelve original diagrams and fourteen explained questions, including human corpus hemorrhagicum and corpus luteum, steroidogenic ultrastructure, vascular remodeling, functional versus structural luteolysis, corpus albicans, hCG rescue and functional cyst morphology.
