@@ -329,3 +329,6 @@ Fourteen original identification stations, sixteen explained MCQs, a source-link
 
 ### v1.0.4 — Olfactory sensory neuroepithelium
 Fourteen original identification stations, sixteen explained MCQs, editable PlantUML and read-aloud-compatible text for regional mucosa, nuclear zones, olfactory neurons, sensory cilia, sustentacular and basal populations, Bowman glands, nerve fascicles, ensheathing glia, bulb input, respiratory comparison, aging and inflammatory pathology. Linked Yale MedCell, Histology Guide respiratory comparator and human biopsy/single-cell evidence; sampling and clinical interpretation limits explicit.
+
+### v1.0.5 — Gustatory sensory histology
+Fourteen original stations and sixteen explained MCQs cover papillary distribution, fungiform, vallate, foliate and filiform identification, taste bud and pore microanatomy, Type I–III cells, epithelial renewal, von Ebner gland drainage, VII/IX/X afferents and radiotherapy-related dysgeusia. Human histology and marker evidence, model-specific channel signaling, authentic linked specimens, editable PlantUML and read-aloud-compatible readings.
