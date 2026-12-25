@@ -210,3 +210,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.64 — liver and gallbladder
 `#atlas/digestive-liver` adds ten original ID stations: classical lobule, portal tract, portal lobule/acinus, hepatocyte polarity, opposing fluid routes, space of Disse, Kupffer/stellate cell contrast, fibrosis/nodular remodeling, gallbladder wall and Rokitansky–Aschoff sinuses. Twelve explained MCQs, four readings, real linked light/EM specimens, editable PlantUML and human spatial transcriptomic studies. Conceptual lobular boundaries are not claimed to be real human septa; clinical schematics do not diagnose disease.
+
+### v0.65 — Pancreas
+Ten original pancreatic identification stations, linked H&E/azan/special stain and EM evidence, four source-reviewed readings, twelve explained MCQs and an editable PlantUML map. Human islet heterogeneity, duct contribution to bicarbonate secretion and cautious chronic pancreatitis comparison are explicitly distinguished from schematic models.
