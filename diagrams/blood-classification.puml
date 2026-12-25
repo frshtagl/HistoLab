@@ -1,0 +1,23 @@
+@startmindmap
+skinparam backgroundColor transparent
+* Peripheral blood film
+** Film quality
+*** Scan head to feather edge
+*** Select representative monolayer
+** Erythrocytes
+*** Normal: anucleate biconcave disc
+*** Reticulocyte: residual RNA
+*** Size / pallor / shape independently
+*** Fragments: correlate clinically
+** Granulocytes
+*** Neutrophil: fine granules; segmented nucleus
+**** MPO primary / lactoferrin specific / gelatinase
+*** Eosinophil: coarse red-orange granules
+**** Crystalloid core enriched in MBP
+*** Basophil: coarse purple granules
+**** Histamine; IgE-associated signaling
+** Evidence levels
+*** Film: morphology
+*** TEM: ultrastructure
+*** Immunolabeling: molecular identity
+@endmindmap

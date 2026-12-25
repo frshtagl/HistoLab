@@ -21,7 +21,8 @@ import {alveolar} from './modules/alveoli.js';
 import {vessels} from './modules/vessels.js';
 import {microvascular} from './modules/microcirculation.js';
 import {heart} from './modules/heart.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart];
+import {blood} from './modules/blood.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -34,7 +35,7 @@ export const atlasSections=[
  {title:'Organ-system atlas',description:'Explore normal tissue architecture organ by organ.',items:[
   {id:'integument',title:'Integumentary system',status:'available',desc:'One unit · epidermis, appendages and receptors',href:'#atlas/integument'},
   {id:'cardiovascular',title:'Cardiovascular',status:'available',desc:'Three units · vascular walls, microcirculation and heart',href:'#atlas/cardiovascular-vessels'},
-  {id:'blood-immune',title:'Blood & lymphoid organs',status:'planned',desc:'Blood, marrow, thymus, spleen and lymph nodes'},
+  {id:'blood-immune',title:'Blood & lymphoid organs',status:'available',desc:'One unit · erythrocytes and granulocytes; further blood and lymphoid units planned',href:'#atlas/blood-erythrocytes-granulocytes'},
   {id:'respiratory',title:'Respiratory',status:'available',desc:'Two units · conducting airways, alveoli and pleura',href:'#atlas/respiratory-airways'},
   {id:'digestive',title:'Digestive tract',status:'available',desc:'Five units · oral cavity, esophagus, stomach, small and large intestine',href:'#atlas/digestive-stomach'},
   {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Three units · salivary, hepatobiliary and pancreas',href:'#atlas/digestive-salivary'},
