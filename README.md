@@ -267,3 +267,6 @@ Fourteen original identification diagrams, sixteen explained questions, human st
 
 ### v0.83 — Male excurrent genital ducts
 Fourteen original identification schematics, sixteen explained questions, human rete and epididymis microscopy, primary cilia and single-cell evidence, vas ampulla and ejaculatory duct, obstruction and CFTR-linked congenital absence.
+
+### v0.84 — Male accessory glands and erectile tissue
+Twelve original identification schematics and fourteen explained questions covering the folded seminal vesicle, prostatic zones and epithelial markers, corpora amylacea, bulbourethral glands, erectile columns and sinusoidal organization, and clinical morphology.

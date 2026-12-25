@@ -33,7 +33,8 @@ import {nephron} from './modules/nephron.js';
 import {urinaryTract} from './modules/urinary-tract.js';
 import {testis} from './modules/testis.js';
 import {maleDucts} from './modules/male-ducts.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts];
+import {maleGlands} from './modules/male-glands.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -51,7 +52,7 @@ export const atlasSections=[
   {id:'digestive',title:'Digestive tract',status:'available',desc:'Five units · oral cavity, esophagus, stomach, small and large intestine',href:'#atlas/digestive-stomach'},
   {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Three units · salivary, hepatobiliary and pancreas',href:'#atlas/digestive-salivary'},
   {id:'urinary',title:'Urinary',status:'available',desc:'Four units · renal architecture, filtration, tubules and urinary outflow',href:'#atlas/urinary-kidney'},
-  {id:'male',title:'Male reproductive',status:'available',desc:'Two units · testis and excurrent genital ducts',href:'#atlas/male-testis'},
+  {id:'male',title:'Male reproductive',status:'available',desc:'Three units · testis, excurrent ducts and accessory glands',href:'#atlas/male-testis'},
   {id:'female',title:'Female reproductive',status:'planned',desc:'Ovary, uterine tube, uterus and vagina'},
   {id:'sensory',title:'Special senses',status:'planned',desc:'Eye, ear and associated epithelia'}]}
 ];
