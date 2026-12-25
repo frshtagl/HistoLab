@@ -237,3 +237,6 @@ The first blood/immune unit adds ten original blood-film and ultrastructure stat
 
 ### v0.73 — agranulocytes, platelets and hematopoiesis
 Thirteen original stations compare resting and reactive lymphocytes, monocytes, platelet morphology and ultrastructure, counting artifacts, red marrow and aspirate/core distinction, erythroid maturation and niche, granulopoiesis, megakaryocyte/osteoclast morphology and proplatelet spatial relationships. Four readings, fourteen explained questions and an editable PlantUML map include authentic institutional specimen references and primary human studies. The classical lineage and island models are explicitly qualified by human spatial and single-cell evidence.
+
+### v0.74 — lymph node architecture, flow and immunological compartments
+Ten original stations and twelve explained MCQs distinguish capsule/cortex/paracortex/medulla, lymphatic and blood routes, endothelial niches, primary and secondary follicles, dynamic germinal-center states, B/T immunophenotype, cord/sinus organization, silver reticulin and reactive patterns. Four structured readings and editable PlantUML source accompany authentic Histology Guide H&E/azan/silver and WebPath immunostains/reactive specimens. Recent human single-cell and spatial evidence qualifies simplified classical models; reactive appearances are not diagnostic alone.
