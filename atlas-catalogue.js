@@ -13,7 +13,8 @@ import {esophagus} from './modules/esophagus.js';
 import {oral} from './modules/oral.js';
 import {smallIntestine} from './modules/small-intestine.js';
 import {largeIntestine} from './modules/large-intestine.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine];
+import {salivary} from './modules/salivary.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -29,7 +30,7 @@ export const atlasSections=[
   {id:'blood-immune',title:'Blood & lymphoid organs',status:'planned',desc:'Blood, marrow, thymus, spleen and lymph nodes'},
   {id:'respiratory',title:'Respiratory',status:'planned',desc:'Conducting and gas-exchange regions'},
   {id:'digestive',title:'Digestive tract',status:'available',desc:'Five units · oral cavity, esophagus, stomach, small and large intestine',href:'#atlas/digestive-stomach'},
-  {id:'accessory-digestive',title:'Digestive glands',status:'planned',desc:'Salivary glands, liver, pancreas, gallbladder'},
+  {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Salivary gland unit · liver and pancreas planned',href:'#atlas/digestive-salivary'},
   {id:'urinary',title:'Urinary',status:'planned',desc:'Kidney, ureter, bladder and urethra'},
   {id:'male',title:'Male reproductive',status:'planned',desc:'Testis, ducts and accessory glands'},
   {id:'female',title:'Female reproductive',status:'planned',desc:'Ovary, uterine tube, uterus and vagina'},

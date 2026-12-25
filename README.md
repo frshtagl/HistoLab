@@ -204,3 +204,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.62 — colon, appendix, rectum and anal canal
 `#atlas/digestive-large-intestine` adds nine original schematics with regional identification points, including crypt section planes, site-aware Paneth cell interpretation, colonic versus rectal muscle layers, appendix, anorectal epithelial zones and sphincters, chronic/active colitis and mural acute appendiceal inflammation. Twelve explained MCQs, four readings, editable PlantUML, linked institutional specimens and human tissue studies. Conservative clinical explanations distinguish normal variability, tissue sampling and histologic injury patterns from diagnosis.
+
+## v0.63 — major salivary glands
+`#atlas/digestive-salivary` opens the digestive accessory gland group with nine original ID stations, all three major glands, connected duct hierarchy, ion modification, myoepithelial investment, rat fixation-dependent demilune evidence, and clinical comparisons of obstruction and focal lymphocytic sialadenitis. Twelve explained MCQs, four readings, authentic linked light/EM specimens and an editable PlantUML diagram. Clinical illustrations are not diagnostic or calibrated biopsy fields. Human SEM and biopsy studies distinguish actual evidence from comparative animal findings.
