@@ -320,3 +320,6 @@ Fourteen new original identification diagrams and sixteen explained questions ad
 
 ## v1.0.1 · lens and ciliary body
 Fourteen new original identification stations, sixteen explained questions, genuine human studies and an editable map extend the special senses atlas to lens differentiation, ciliary epithelium, zonules and cataract correlations.
+
+### v1.0.2 — Cochlea and auditory histology
+Fourteen original identification stations and sixteen explained MCQs cover cochlear turns, scalae, Reissner and basilar membranes, organ of Corti, inner/outer hair cells, supporting cells, stereocilia, tectorial membrane, stria vascularis, spiral ganglion, degeneration and hydrops. Linked Histology Guide and human microscopy research; editable PlantUML map, read-aloud reading and independent progress. Schematics are conceptual and not diagnostic.
