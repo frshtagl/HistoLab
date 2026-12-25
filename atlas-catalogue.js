@@ -47,7 +47,8 @@ import {adrenal} from './modules/adrenal.js';
 import {parathyroid} from './modules/parathyroid.js';
 import {pineal} from './modules/pineal.js';
 import {retina} from './modules/retina.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina];
+import {anteriorEye} from './modules/anterior-eye.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -70,6 +71,6 @@ export const atlasSections=[
   {id:'urinary',title:'Urinary',status:'available',desc:'Four units · renal architecture, filtration, tubules and urinary outflow',href:'#atlas/urinary-kidney'},
   {id:'male',title:'Male reproductive',status:'available',desc:'Three units · testis, excurrent ducts and accessory glands',href:'#atlas/male-testis'},
   {id:'female',title:'Female reproductive',status:'available',desc:'Eight units · ovaries, luteal cycle, tube, uterus, cervix/vagina, placenta, fetal membranes and mammary gland',href:'#atlas/female-ovary'},
-  {id:'sensory',title:'Special senses',status:'available',desc:'Retina and optic nerve; anterior eye and ear planned',href:'#atlas/sensory-retina'}]}
+  {id:'sensory',title:'Special senses',status:'available',desc:'Two units · retina, optic nerve, anterior eye and ocular surface',href:'#atlas/sensory-retina'}]}
 ];
 export function findAtlasModule(id){return atlasModules.find(m=>m.id===id)}

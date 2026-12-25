@@ -314,3 +314,6 @@ Thirteen original stations and sixteen explained questions on pinealocyte morpho
 
 ### v0.99 · Retina and optic disc
 Fourteen visual stations and sixteen explained questions on retinal lamination, RPE, retinocircuitry, foveal maturation, optic disc, capillary architecture, OCT, drusen and processing separation. Original diagrams, editable PlantUML and linked Histology Guide specimens with primary human evidence.
+
+## v1.0 · anterior eye and ocular surface
+Fourteen new original identification diagrams and sixteen explained questions address corneal layers, limbus, conjunctiva, sclera, iris, conventional aqueous outflow, keratoconus and Fuchs dystrophy. Human primary histology and microscopy are linked in the module; the 50th teaching unit is independently selectable.
