@@ -335,3 +335,13 @@ for(const q of heartUnit.questions){assert.equal(q.options.length,4);assert.equa
 for(const f of ['modules/heart.js','modules/heart-graphics.js','diagrams/heart-classification.puml','diagrams/heart-classification.svg'])assert.equal((await worker.fetch(req('/'+f))).status,200);
 assert.match(await readFile(new URL('../diagrams/heart-classification.svg',import.meta.url),'utf8'),/data-diagram-type="MINDMAP"/);
 const twentytwo={...twentyone,atlasProgress:{...twentyone.atlasProgress,'cardiovascular-heart':{reviewed:['purkinje','valve'],attempts:1,best:12,last:12}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(twentytwo,newCatalogue,123456)),newCatalogue).study,twentytwo);console.log('PASS: ten cardiac stations, twelve explained questions, specimen links, editable PlantUML and independent progress.');
+
+assert.equal(vesselUnit.models.items.length,3);
+for(const v of vesselUnit.models.items){
+ assert.ok(vesselUnit.patterns.some(p=>p.id===v.pattern));
+ assert.match(v.file,/^assets\/3d\/wall-[a-z-]+\.jpg$/);
+ assert.ok(v.alt.length>60&&v.caption.length>60);
+ assert.equal((await worker.fetch(req('/'+v.file))).status,200);
+ const bytes=await readFile(new URL('../'+v.file,import.meta.url));assert.ok(bytes.length>10000&&bytes.length<180000);assert.equal(bytes[0],255);assert.equal(bytes[1],216);
+}
+console.log('PASS: three original vascular 3D teaching cutaways, accessible descriptions, station links and optimized runtime inventory.');

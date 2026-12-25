@@ -25,7 +25,7 @@ if(edition==='private'){
  if(JSON.stringify(actualPrivate.sort())!==JSON.stringify(expected))throw Error('Refused private export: figure map does not exactly match assets.');
 }
 const assets=await runtimeAssets(sourceRoot,privateFigures);
-const sourceFiles=['package.json','README.md','MIGRATION.md','worker.js','server.mjs','.env.example','.gitignore','scripts/build.mjs','scripts/runtime-assets.mjs','scripts/export-release.mjs','scripts/verify-release.mjs','scripts/export-listening.mjs','scripts/render-follicle.py','scripts/render-parathyroid.py','scripts/render-tg-retention.py','scripts/render-folliculogenesis.py','scripts/test.mjs'];
+const sourceFiles=['package.json','README.md','MIGRATION.md','worker.js','server.mjs','.env.example','.gitignore','scripts/build.mjs','scripts/runtime-assets.mjs','scripts/export-release.mjs','scripts/verify-release.mjs','scripts/export-listening.mjs','scripts/render-follicle.py','scripts/render-parathyroid.py','scripts/render-tg-retention.py','scripts/render-folliculogenesis.py','scripts/render-vascular-walls.py','scripts/test.mjs'];
 if(edition==='public')sourceFiles.push('.nojekyll');
 const files=[...new Set([...assets,...sourceFiles])].sort();
 // Keep real secrets, host-specific deployment credentials, Git metadata, build artifacts and learner records out.

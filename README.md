@@ -228,3 +228,6 @@ Ten original visual stations on capillary networks, continuous and fenestrated c
 
 ### v0.70 — Cardiac histology
 Ten original cardiac teaching stations, 12 explained questions, four reading sections, linked whole-slide specimens and editable PlantUML. The lesson distinguishes classical subendocardial Purkinje profiles from 2025 human MYL4-based evidence of deeper intramural networks and avoids rigid valve-avascularity and infarct-age assumptions.
+
+### v0.71 — comparative vascular wall cutaway studio
+Three original Blender-rendered teaching cutaways in the vascular unit compare elastic, muscular arterial and representative abdominal vena cava walls. Matched camera orientation, hollow lumina, exposed transverse and longitudinal cut surfaces, color legend and image descriptions make the differences visible. The illustrations normalize caliber and simplify layer numbers; they are not measured specimens. Rebuild via `blender -b -t 8 --python scripts/render-vascular-walls.py -- /output` and copy the three wall JPEGs to assets/3d. The script also saves an editable three-scene Blender file in the output directory. Specimen links and existing ID points accompany the models.
