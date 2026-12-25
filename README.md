@@ -213,3 +213,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ### v0.65 — Pancreas
 Ten original pancreatic identification stations, linked H&E/azan/special stain and EM evidence, four source-reviewed readings, twelve explained MCQs and an editable PlantUML map. Human islet heterogeneity, duct contribution to bicarbonate secretion and cautious chronic pancreatitis comparison are explicitly distinguished from schematic models.
+
+### v0.66 — Conducting respiratory airways
+Ten original identification stations covering epiglottis, laryngeal folds, trachea, respiratory epithelium and mucociliary clearance, intrapulmonary bronchus, bronchiole and club-cell phenotype, terminal/respiratory transition and clinical remodeling. Four source-reviewed readings, twelve explained MCQs, actual institutional LM/EM links and editable PlantUML.
