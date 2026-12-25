@@ -240,3 +240,6 @@ Thirteen original stations compare resting and reactive lymphocytes, monocytes, 
 
 ### v0.74 — lymph node architecture, flow and immunological compartments
 Ten original stations and twelve explained MCQs distinguish capsule/cortex/paracortex/medulla, lymphatic and blood routes, endothelial niches, primary and secondary follicles, dynamic germinal-center states, B/T immunophenotype, cord/sinus organization, silver reticulin and reactive patterns. Four structured readings and editable PlantUML source accompany authentic Histology Guide H&E/azan/silver and WebPath immunostains/reactive specimens. Recent human single-cell and spatial evidence qualifies simplified classical models; reactive appearances are not diagnostic alone.
+
+### v0.75 — spleen architecture and blood filtration
+Eleven original histology/clinical stations, thirteen explained questions, four readings and editable PlantUML map cover human splenic architecture, white/red pulp, PALS and follicular interface, stave cells, sheathed capillaries, open circulation, erythrocyte deformability, pitting, organ comparison and infarction. Human serial-reconstruction and ex vivo evidence qualify simplified rodent-style diagrams; linked SEM specimens have unspecified species. Source-linked H&E, azan, silver and clinical examples accompany original schematics.
