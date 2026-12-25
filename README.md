@@ -258,3 +258,6 @@ Twelve original diagrams, fourteen explained questions, four readings and editab
 
 ### v0.80 — Nephron segment histology
 Eleven original tubular identification diagrams, thirteen explained questions, human tissue marker evidence, four linked readings and editable PlantUML map. Principal/intercalated polarity, acute tubular injury and H&E/PAS/TEM comparison.
+
+### v0.81 — Ureter, bladder and urethra
+Thirteen illustrated identification stations, fifteen explained questions, linked human histological evidence, four readings and editable PlantUML. Urothelial distension, membrane plaques, ureterovesical junction, regional urethra, detrusor and clinical wall remodeling.

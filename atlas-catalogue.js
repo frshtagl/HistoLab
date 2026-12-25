@@ -30,7 +30,8 @@ import {malt} from './modules/malt.js';
 import {kidney} from './modules/kidney.js';
 import {glomerulus} from './modules/glomerulus.js';
 import {nephron} from './modules/nephron.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron];
+import {urinaryTract} from './modules/urinary-tract.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -47,7 +48,7 @@ export const atlasSections=[
   {id:'respiratory',title:'Respiratory',status:'available',desc:'Two units · conducting airways, alveoli and pleura',href:'#atlas/respiratory-airways'},
   {id:'digestive',title:'Digestive tract',status:'available',desc:'Five units · oral cavity, esophagus, stomach, small and large intestine',href:'#atlas/digestive-stomach'},
   {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Three units · salivary, hepatobiliary and pancreas',href:'#atlas/digestive-salivary'},
-  {id:'urinary',title:'Urinary',status:'available',desc:'Three units · renal architecture, filtration and nephron segments',href:'#atlas/urinary-kidney'},
+  {id:'urinary',title:'Urinary',status:'available',desc:'Four units · renal architecture, filtration, tubules and urinary outflow',href:'#atlas/urinary-kidney'},
   {id:'male',title:'Male reproductive',status:'planned',desc:'Testis, ducts and accessory glands'},
   {id:'female',title:'Female reproductive',status:'planned',desc:'Ovary, uterine tube, uterus and vagina'},
   {id:'sensory',title:'Special senses',status:'planned',desc:'Eye, ear and associated epithelia'}]}
