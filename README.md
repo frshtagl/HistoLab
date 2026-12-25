@@ -201,3 +201,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.61 — small intestine
 `#atlas/digestive-small-intestine` adds nine original stations covering duodenal Brunner glands, jejunal plicae, ileal lymphoid aggregates, three scales of surface amplification, crypt architecture, brush border, capillary/lacteal transport, M cells, and illustration of mucosal injury. Twelve explained MCQs, four readings, genuine editable PlantUML and source-linked light and electron microscopy. Human epithelial transcriptomics qualifies marker-based lineage identity; prospective biopsy evidence qualifies the interpretation of villous injury. No diagnosis from schematic morphology alone.
+
+## v0.62 — colon, appendix, rectum and anal canal
+`#atlas/digestive-large-intestine` adds nine original schematics with regional identification points, including crypt section planes, site-aware Paneth cell interpretation, colonic versus rectal muscle layers, appendix, anorectal epithelial zones and sphincters, chronic/active colitis and mural acute appendiceal inflammation. Twelve explained MCQs, four readings, editable PlantUML, linked institutional specimens and human tissue studies. Conservative clinical explanations distinguish normal variability, tissue sampling and histologic injury patterns from diagnosis.
