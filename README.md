@@ -278,3 +278,6 @@ Twelve original diagrams and fourteen explained questions, including human corpu
 
 ### v0.87 — Portable public web build
 The source now supports a self-contained, public-safe static staging directory for future mobile packaging. The host worker remains separate; the exported page explicitly disables live tutor requests and includes a verified asset manifest. No Android app or APK has been created. See MIGRATION.md.
+
+### v0.88 — Uterine tube
+Thirteen original identification schematics with human MH 171 H&E and human tissue research; 15 explained MCQs, four listening-ready readings and an editable PlantUML map. Includes regional organization, epithelial heterogeneity and cilia, prenatal morphogenesis, hydrosalpinx, implantation and STIC criteria.
