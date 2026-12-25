@@ -290,3 +290,6 @@ Three original Blender renders from one continuous hollow gland reconstruction: 
 
 ### v0.91 · cervix and vagina
 Twelve original teaching schematics, fifteen explained questions, authentic linked MH 172/173 specimens, human transformation-zone and reserve-cell evidence, mucus, stromal regional variation, vaginal glycogen and epithelial maturation, benign cysts and morphology-first clinical comparisons, and editable PlantUML.
+
+### v0.92 · Placental histology
+Thirteen original schematics and sixteen explained questions cover the villous tree and independent circulations, early and late villous structures, vasculosyncytial membrane, polarized GLUT1, Hofbauer cells, anchoring trophoblast, spiral artery remodeling, decidual interface, syncytial aggregates, Amsterdam-consensus malperfusion and abnormal placental attachment. Linked authentic MH 175 human microscopy and human evidence; editable PlantUML.
