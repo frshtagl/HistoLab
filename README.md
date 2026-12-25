@@ -261,3 +261,6 @@ Eleven original tubular identification diagrams, thirteen explained questions, h
 
 ### v0.81 — Ureter, bladder and urethra
 Thirteen illustrated identification stations, fifteen explained questions, linked human histological evidence, four readings and editable PlantUML. Urothelial distension, membrane plaques, ureterovesical junction, regional urethra, detrusor and clinical wall remodeling.
+
+### v0.82 — Testicular histology
+Fourteen original identification diagrams, sixteen explained questions, human studies of stage associations, Sertoli junctions and somatic niche, comparative development and morphology of spermatogenic impairment. First male reproductive unit.
