@@ -225,3 +225,6 @@ The first cardiovascular unit compares the intima, media and adventitia, elastic
 
 ### v0.69 — Microcirculation
 Ten original visual stations on capillary networks, continuous and fenestrated capillaries, glomerular and hepatic barriers, pericytes, brain barrier, venular recruitment, HEVs and initial lymphatics. Twelve explained questions, four readings, source-hosted microscopy links and editable PlantUML; tissue-specific barrier exceptions are explicit.
+
+### v0.70 — Cardiac histology
+Ten original cardiac teaching stations, 12 explained questions, four reading sections, linked whole-slide specimens and editable PlantUML. The lesson distinguishes classical subendocardial Purkinje profiles from 2025 human MYL4-based evidence of deeper intramural networks and avoids rigid valve-avascularity and infarct-age assumptions.
