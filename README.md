@@ -311,3 +311,6 @@ Thirteen original stations and sixteen explained questions extend the thyroid pr
 
 ### v0.98 · Pineal histology
 Thirteen original stations and sixteen explained questions on pinealocyte morphology, glia, mineral concretions, age variation, human circadian and vascular evidence, cysts and integrated diagnostic differential. Linked Indiana University human microscopy and primary human studies; editable PlantUML map.
+
+### v0.99 · Retina and optic disc
+Fourteen visual stations and sixteen explained questions on retinal lamination, RPE, retinocircuitry, foveal maturation, optic disc, capillary architecture, OCT, drusen and processing separation. Original diagrams, editable PlantUML and linked Histology Guide specimens with primary human evidence.
