@@ -252,3 +252,6 @@ Ten distinct original stations, twelve explained questions, four readings and ed
 
 ### v0.78 — kidney cortex, medulla and microarchitecture
 The urinary atlas opens with eleven original stations and thirteen explained questions, four readings and an editable PlantUML map. Original diagrams distinguish renal lobes and cortical lobules, columns and rays, pyramid stripes, short and long nephron loops, papillary outflow, vascular hierarchy, human inner-medullary bundle organization, fetal nephrogenic zone and regional chronic injury. Primary human spatial anatomy and immunohistochemistry qualify rodent-derived simplifications; renal specimen links include human H&E and azan and WebPath gross and microscopic fields.
+
+### v0.79 — renal corpuscle, filtration barrier and juxtaglomerular apparatus
+Twelve original diagrams, fourteen explained questions, four readings and editable PlantUML compare the two corpuscle poles, parietal lining, mesangium, layered capillary interface, endothelial fenestrae, alternating podocyte pedicels, GBM networks, JGA and local feedback, fetal process development, effacement and Alport-spectrum matrix changes. Real TEM and SEM specimens and human primary molecular/ultrastructural evidence are linked; no assumed specimen species, exact pore dimensions or diagnostic conclusions are implied.
