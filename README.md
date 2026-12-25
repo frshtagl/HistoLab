@@ -246,3 +246,6 @@ Eleven original histology/clinical stations, thirteen explained questions, four 
 
 ### v0.76 — thymic histology and central tolerance
 Eleven original stations, thirteen explained questions, four readings and editable PlantUML cover thymic incomplete lobules, cortical thymocytes, epithelial reticulum, medullary Hassall corpuscles, selective vascular barrier, conventional αβ trajectories, positive selection and central tolerance, age-related involution and autoimmune-associated ectopic follicles. Human spatial cell atlases, ultrastructure and immunohistology qualify simplified models; selection, function and diagnosis cannot be assigned from morphology alone.
+
+### v0.77 — Waldeyer ring and mucosa-associated lymphoid tissue
+Ten distinct original stations, twelve explained questions, four readings and editable PlantUML connect tonsillar topography, palatine crypt architecture, adenoid epithelial variation, lingual and tubal relationships, ileal follicular domes, M-cell antigen sampling, secretory IgA and clinical differential. Human morphology studies are explicitly labeled where a dedicated virtual specimen is unavailable. Separate the epithelial antibody transport route from antigen sampling; distinguish recent human M-cell antigen-presentation evidence from universal claims. No clinical diagnosis from morphology alone.
