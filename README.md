@@ -335,3 +335,6 @@ Fourteen original stations and sixteen explained MCQs cover papillary distributi
 
 ### v1.0.6 — External and middle ear
 Fourteen original stations and sixteen explained MCQs address auricular cartilage, regional external canal skin, ceruminous and sebaceous glands, pars tensa/flaccida, epithelial migration, ossicular interfaces, middle-ear and mastoid mucosa, pharyngotympanic tube, effusion, cholesteatoma and otosclerosis. Human primary microscopy and University of Minnesota temporal bone pathology are linked; bovine elastic cartilage is explicitly identified as a comparison specimen. Genuine editable PlantUML and independent study progress.
+
+### v1.0.7 — Mature tooth and periodontium
+Fourteen original stations and sixteen explained MCQs cover crown/root architecture, ground vs decalcification, rods and incremental markings, DEJ, tubular dentin, predentin/odontoblasts, pulp zones and apex, cementum, PDL, junctional epithelium, secondary/tertiary dentin and carious repair. Linked VCU Digital Histology and Leeds microscopy plus human tissue evidence, editable PlantUML and local progress. Dental development is reserved for a separate unit.
