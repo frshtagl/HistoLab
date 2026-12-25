@@ -1,6 +1,5 @@
-# HistoLab · Thyroid
-A responsive, Apple-inspired histology LMS prototype. No dependencies. Node 22+.
-Includes seven deep-study reading units (28 teaching sections with sources, objectives, reasoning checks and separate local unit progress), six actual H&E micrographs, zoom/pan/landmarks (including keyboard navigation), external Histology Guide MH 151, nine guided comparison micrographs linked to University of Utah WebPath, four interactive maps (including an original sectional follicular polarity diagram), 82 source-linked MCQs (all with option-by-option rationales, selectable topic sets, persistent focus review, per-question bookmarks, and missed-question retries), a 20-question shuffled mock exam (8 structure, 6 function, 6 clinical; saved draft, flagging, explicit submission and topic-level/option-level review), six real-image practical spotter stations (18 marks, locally self-assessed), twenty-nine spaced-recall cards, dark/light modes, always-visible seven-section mobile navigation, a nine-lesson Listening Studio (27 original transcript sections, local device voice selection, speed controls, pause/resume and copyable transcripts), and a Gemini-ready tutor. Learning progress is browser-local. Per-question tracking begins at v0.11; older best scores are retained. Correcting a missed question removes it from the persistent missed queue; bookmarks remain until explicitly removed. This is not a multi-user gradebook, clinical diagnostic tool, or calibrated microscope.
+# HistoLab · Human Histology Atlas
+A responsive, Apple-inspired learning atlas with original diagrams, authentic linked specimens, explained practice, and local learning progress. Node 22+, no runtime dependencies. The thyroid studio remains the complete original module and the Atlas catalogue now organizes basic tissues and organ-system histology. Module and question totals are calculated by the application rather than fixed in the README. This is a teaching atlas, not a clinical diagnostic system.
 
 The Listening Studio never starts playback automatically and only makes English voices that the browser marks local available. If your device has no local voice, transcripts remain fully readable; no generated recordings or external audio service are required. Listening review progress is browser-local.
 
@@ -276,3 +275,6 @@ Fourteen original diagrams, sixteen explained questions, six preantral stages us
 
 ### v0.86 — Ovulation, luteal and age-related ovarian histology
 Twelve original diagrams and fourteen explained questions, including human corpus hemorrhagicum and corpus luteum, steroidogenic ultrastructure, vascular remodeling, functional versus structural luteolysis, corpus albicans, hCG rescue and functional cyst morphology.
+
+### v0.87 — Portable public web build
+The source now supports a self-contained, public-safe static staging directory for future mobile packaging. The host worker remains separate; the exported page explicitly disables live tutor requests and includes a verified asset manifest. No Android app or APK has been created. See MIGRATION.md.

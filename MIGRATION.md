@@ -62,3 +62,19 @@ Only after you verify this, initialize and push from the extracted private sourc
 - Verify the private image count and gate only on authenticated hosting; preserve private access when deploying.
 - Review the connected AI configuration separately. Load only environment variables on an authorized server.
 - Retain a dated backup before replacing any working Git history.
+
+## Standalone public web staging (preparation for a future Android wrapper)
+
+From a clean **public-safe** source checkout (or a freshly verified public source ZIP):
+
+```sh
+npm run export:static
+npm run verify:static
+# Output: dist/android-web/ (root index.html, relative modules, figures and diagrams)
+```
+
+Choose a new output location with `npm run export:static -- /path/to/new-directory` and verify it with `npm run verify:static -- /path/to/new-directory`. The exporter refuses a private figure mapping or private asset directory with contents and does not overwrite a prior export. STATIC-MANIFEST.json records version, source-asset fingerprint and individual SHA-256 checksums. The static page explicitly enables offline tutor mode and prevents fetch connections; linked virtual specimens and user-initiated Sketchfab embeds still require internet. There is no key or server code in the bundle. Do not open it using a file URL; serve it over a local HTTP origin or later bundle it in a local WebView. The normal `npm run build` still creates the distinct hosted worker.
+
+When the user chooses to create the Android project, a wrapper can consume this static output, without waiting for GitHub Pages. This is not an APK or a completed Android compatibility test. Verify cold offline launch, quiz/navigation, progress persistence and JSON backup transfer on an Android device. TTS depends on support for installed voices; the transcript fallback remains available. Web and app origins do not share progress automatically.
+
+Editable Blender masters are deliberately not shipped as APK runtime data. The source ZIP contains original renders and reproducible render scripts; for the final owner handoff, ship an independently verified editable .blend asset archive or regenerate the masters from the corresponding scripts and record the Blender version.
