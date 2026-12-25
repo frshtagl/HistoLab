@@ -222,3 +222,6 @@ Ten original alveolar and pleural teaching stations, including shared septa, typ
 
 ### v0.68 — Vascular walls
 The first cardiovascular unit compares the intima, media and adventitia, elastic and muscular arteries, arterioles, medium and large veins, venous valves, vasa vasorum, elastic stains and atherosclerotic plaque. Ten original diagrams, 12 explained questions, four reading sections, actual microscopy links and editable PlantUML. Classification uses wall architecture rather than lumen shape alone. Clinical models are schematic and not diagnostic.
+
+### v0.69 — Microcirculation
+Ten original visual stations on capillary networks, continuous and fenestrated capillaries, glomerular and hepatic barriers, pericytes, brain barrier, venular recruitment, HEVs and initial lymphatics. Twelve explained questions, four readings, source-hosted microscopy links and editable PlantUML; tissue-specific barrier exceptions are explicit.
