@@ -219,3 +219,6 @@ Ten original identification stations covering epiglottis, laryngeal folds, trach
 
 ### v0.67 — Respiratory parenchyma
 Ten original alveolar and pleural teaching stations, including shared septa, type I/II pneumocytes, thin and thick diffusion pathways, lamellar bodies, airspace macrophages, pores, emphysematous change and fibrosis. Human LM/EM and research links, four readings, twelve explained MCQs, editable PlantUML and cross-linked conducting airway module.
+
+### v0.68 — Vascular walls
+The first cardiovascular unit compares the intima, media and adventitia, elastic and muscular arteries, arterioles, medium and large veins, venous valves, vasa vasorum, elastic stains and atherosclerotic plaque. Ten original diagrams, 12 explained questions, four reading sections, actual microscopy links and editable PlantUML. Classification uses wall architecture rather than lumen shape alone. Clinical models are schematic and not diagnostic.
