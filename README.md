@@ -302,3 +302,6 @@ Thirteen original illustrated stations and sixteen explained questions cover hum
 
 ### v0.95 · Pituitary gland histology
 Fourteen source-reviewed original stations and sixteen explained questions cover dual embryonic origins, pars distalis, staining and nuclear lineage markers, human progenitor evidence, pars intermedia and tuberalis, neurohypophysis, Herring bodies, portal circulation, reticulin patterns, WHO 2022 PitNET lineages and Rathke cleft cyst. Linked H&E, azan, vascular cast and human molecular evidence; editable PlantUML.
+
+### v0.96 · Adrenal histology
+Fourteen original identification diagrams and sixteen explained questions: capsule and three cortical zones, steroidogenic ultrastructure, human heterogeneous CYP11B2/CYP11B1 zonation, dual medullary blood supply, chromaffin secretion, central vein, fetal zone and postnatal involution, HISTALDO and WHO clinical comparisons. Actual source-linked light microscopy, human TEM and molecular evidence, editable PlantUML.

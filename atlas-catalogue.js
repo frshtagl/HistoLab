@@ -43,7 +43,8 @@ import {placenta} from './modules/placenta.js';
 import {fetalMembranes} from './modules/fetal-membranes.js';
 import {mammary} from './modules/mammary.js';
 import {pituitary} from './modules/pituitary.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary];
+import {adrenal} from './modules/adrenal.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -53,7 +54,8 @@ export const atlasSections=[
  {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
   {id:'thyroid',title:'Thyroid gland',status:'available',desc:'Complete first module · established learning studio',href:'#learn'},
   {id:'endocrine-pituitary',title:'Pituitary gland',status:'available',desc:'One unit · cell lineages, neural lobe and portal circulation',href:'#atlas/endocrine-pituitary'},
-  {id:'endocrine-other',title:'Other endocrine organs',status:'planned',desc:'Adrenal, parathyroid and pineal'}]},
+  {id:'endocrine-adrenal',title:'Adrenal gland',status:'available',desc:'One unit · zonation, steroidogenesis and chromaffin cells',href:'#atlas/endocrine-adrenal'},
+  {id:'endocrine-other',title:'Other endocrine organs',status:'planned',desc:'Parathyroid and pineal'}]},
  {title:'Organ-system atlas',description:'Explore normal tissue architecture organ by organ.',items:[
   {id:'integument',title:'Integumentary system',status:'available',desc:'One unit · epidermis, appendages and receptors',href:'#atlas/integument'},
   {id:'cardiovascular',title:'Cardiovascular',status:'available',desc:'Three units · vascular walls, microcirculation and heart',href:'#atlas/cardiovascular-vessels'},

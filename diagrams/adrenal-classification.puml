@@ -1,0 +1,29 @@
+@startmindmap
+skinparam backgroundColor transparent
+* Adrenal histology
+** Cortex
+*** Zona glomerulosa
+**** Arcuate solid clusters
+**** CYP11B2 / aldosterone
+*** Zona fasciculata
+**** Radial lipid-rich cords
+**** CYP11B1 / cortisol
+*** Zona reticularis
+**** Anastomosing compact cords
+**** DHEA / DHEAS
+*** Steroidogenesis
+**** Lipid droplets, smooth ER, mitochondria
+** Medulla
+*** Chromaffin nests, dense-core granules
+*** Preganglionic sympathetic fibers
+*** TH, DBH, PNMT
+** Blood supply
+*** Subcapsular plexus and cortical sinusoids
+*** Direct medullary arteries
+*** Central vein: longitudinal muscle
+** Development and clinical
+*** Fetal zone and postnatal involution
+*** CYP11B2 / HISTALDO
+*** SF1 cortical lineage vs chromaffin markers
+*** Reticulin and adverse features
+@endmindmap
