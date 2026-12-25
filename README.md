@@ -281,3 +281,6 @@ The source now supports a self-contained, public-safe static staging directory f
 
 ### v0.88 — Uterine tube
 Thirteen original identification schematics with human MH 171 H&E and human tissue research; 15 explained MCQs, four listening-ready readings and an editable PlantUML map. Includes regional organization, epithelial heterogeneity and cilia, prenatal morphogenesis, hydrosalpinx, implantation and STIC criteria.
+
+### v0.89 — Uterus and cyclic endometrium
+Fourteen original identification schematics and 16 explained MCQs, with human H&E, modern 3D basal gland reconstructions and clonal lineage evidence, vascular architecture, broad phase morphology and clinical comparisons. A new editable PlantUML map and human evidence distinguish histological phase recognition from unreliable exact day dating.
