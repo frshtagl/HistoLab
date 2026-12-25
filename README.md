@@ -323,3 +323,6 @@ Fourteen new original identification stations, sixteen explained questions, genu
 
 ### v1.0.2 — Cochlea and auditory histology
 Fourteen original identification stations and sixteen explained MCQs cover cochlear turns, scalae, Reissner and basilar membranes, organ of Corti, inner/outer hair cells, supporting cells, stereocilia, tectorial membrane, stria vascularis, spiral ganglion, degeneration and hydrops. Linked Histology Guide and human microscopy research; editable PlantUML map, read-aloud reading and independent progress. Schematics are conceptual and not diagnostic.
+
+### v1.0.3 — Vestibular sensory histology
+Fourteen original identification stations, sixteen explained MCQs, a source-linked reading module, and an editable PlantUML map covering the vestibular labyrinth, crista and cupula, maculae, striola, otoconia, type I/II hair cells, kinocilium, support cells, dark cells, neural pathways and BPPV. Human microscopy and institution-hosted slides complement original schematic teaching.
