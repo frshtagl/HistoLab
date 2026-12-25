@@ -40,7 +40,8 @@ import {uterineTube} from './modules/uterine-tube.js';
 import {uterus} from './modules/uterus.js';
 import {cervixVagina} from './modules/cervix-vagina.js';
 import {placenta} from './modules/placenta.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta];
+import {fetalMembranes} from './modules/fetal-membranes.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -59,7 +60,7 @@ export const atlasSections=[
   {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Three units · salivary, hepatobiliary and pancreas',href:'#atlas/digestive-salivary'},
   {id:'urinary',title:'Urinary',status:'available',desc:'Four units · renal architecture, filtration, tubules and urinary outflow',href:'#atlas/urinary-kidney'},
   {id:'male',title:'Male reproductive',status:'available',desc:'Three units · testis, excurrent ducts and accessory glands',href:'#atlas/male-testis'},
-  {id:'female',title:'Female reproductive',status:'available',desc:'Six units · ovaries, luteal remodeling, uterine tube, uterus, cervix/vagina and placenta',href:'#atlas/female-ovary'},
+  {id:'female',title:'Female reproductive',status:'available',desc:'Seven units · ovaries, luteal cycle, uterine tube, uterus, cervix/vagina, placenta, cord and membranes',href:'#atlas/female-ovary'},
   {id:'sensory',title:'Special senses',status:'planned',desc:'Eye, ear and associated epithelia'}]}
 ];
 export function findAtlasModule(id){return atlasModules.find(m=>m.id===id)}

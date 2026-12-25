@@ -293,3 +293,6 @@ Twelve original teaching schematics, fifteen explained questions, authentic link
 
 ### v0.92 · Placental histology
 Thirteen original schematics and sixteen explained questions cover the villous tree and independent circulations, early and late villous structures, vasculosyncytial membrane, polarized GLUT1, Hofbauer cells, anchoring trophoblast, spiral artery remodeling, decidual interface, syncytial aggregates, Amsterdam-consensus malperfusion and abnormal placental attachment. Linked authentic MH 175 human microscopy and human evidence; editable PlantUML.
+
+### v0.93 · Umbilical cord and fetal membranes
+Twelve source-reviewed original identification diagrams and fifteen explained questions cover vessel architecture and arterial occlusion, Wharton’s jelly and regional cells, duct remnants and cysts, authentic cord and twin membrane microscopy, amniotic and chorionic layers, rupture-associated matrix remodeling, maternal and fetal inflammatory patterns. Includes editable PlantUML.
