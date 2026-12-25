@@ -284,3 +284,6 @@ Thirteen original identification schematics with human MH 171 H&E and human tiss
 
 ### v0.89 — Uterus and cyclic endometrium
 Fourteen original identification schematics and 16 explained MCQs, with human H&E, modern 3D basal gland reconstructions and clonal lineage evidence, vascular architecture, broad phase morphology and clinical comparisons. A new editable PlantUML map and human evidence distinguish histological phase recognition from unreliable exact day dating.
+
+### v0.90 — Endometrial 3D sectioning lab
+Three original Blender renders from one continuous hollow gland reconstruction: isolated network and actual functional/basal geometric section slabs. Based on human serial 3D studies (PMIDs 32476144, 33796844, 35177608), not calibrated specimen data. Four additional explained interpretation questions. Reproduce with scripts/render-endometrial-network.py.
