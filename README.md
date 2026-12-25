@@ -296,3 +296,6 @@ Thirteen original schematics and sixteen explained questions cover the villous t
 
 ### v0.93 · Umbilical cord and fetal membranes
 Twelve source-reviewed original identification diagrams and fifteen explained questions cover vessel architecture and arterial occlusion, Wharton’s jelly and regional cells, duct remnants and cysts, authentic cord and twin membrane microscopy, amniotic and chorionic layers, rupture-associated matrix remodeling, maternal and fetal inflammatory patterns. Includes editable PlantUML.
+
+### v0.94 · Mammary gland histology
+Thirteen original illustrated stations and sixteen explained questions cover human 3D TDLU branching, ductal and stromal compartments, luminal–myoepithelial bilayer, pregnancy and lactation, milk protein exocytosis and fat globule budding, ejection, involution, nipple anatomy and diagnostic morphology with documented immunostain pitfalls. Includes authentic linked human microscopy and editable PlantUML.
