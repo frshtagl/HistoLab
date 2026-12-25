@@ -317,3 +317,6 @@ Fourteen visual stations and sixteen explained questions on retinal lamination, 
 
 ## v1.0 · anterior eye and ocular surface
 Fourteen new original identification diagrams and sixteen explained questions address corneal layers, limbus, conjunctiva, sclera, iris, conventional aqueous outflow, keratoconus and Fuchs dystrophy. Human primary histology and microscopy are linked in the module; the 50th teaching unit is independently selectable.
+
+## v1.0.1 · lens and ciliary body
+Fourteen new original identification stations, sixteen explained questions, genuine human studies and an editable map extend the special senses atlas to lens differentiation, ciliary epithelium, zonules and cataract correlations.
