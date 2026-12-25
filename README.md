@@ -332,3 +332,6 @@ Fourteen original identification stations, sixteen explained MCQs, editable Plan
 
 ### v1.0.5 — Gustatory sensory histology
 Fourteen original stations and sixteen explained MCQs cover papillary distribution, fungiform, vallate, foliate and filiform identification, taste bud and pore microanatomy, Type I–III cells, epithelial renewal, von Ebner gland drainage, VII/IX/X afferents and radiotherapy-related dysgeusia. Human histology and marker evidence, model-specific channel signaling, authentic linked specimens, editable PlantUML and read-aloud-compatible readings.
+
+### v1.0.6 — External and middle ear
+Fourteen original stations and sixteen explained MCQs address auricular cartilage, regional external canal skin, ceruminous and sebaceous glands, pars tensa/flaccida, epithelial migration, ossicular interfaces, middle-ear and mastoid mucosa, pharyngotympanic tube, effusion, cholesteatoma and otosclerosis. Human primary microscopy and University of Minnesota temporal bone pathology are linked; bovine elastic cartilage is explicitly identified as a comparison specimen. Genuine editable PlantUML and independent study progress.
