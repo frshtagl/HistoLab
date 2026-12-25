@@ -255,3 +255,6 @@ The urinary atlas opens with eleven original stations and thirteen explained que
 
 ### v0.79 — renal corpuscle, filtration barrier and juxtaglomerular apparatus
 Twelve original diagrams, fourteen explained questions, four readings and editable PlantUML compare the two corpuscle poles, parietal lining, mesangium, layered capillary interface, endothelial fenestrae, alternating podocyte pedicels, GBM networks, JGA and local feedback, fetal process development, effacement and Alport-spectrum matrix changes. Real TEM and SEM specimens and human primary molecular/ultrastructural evidence are linked; no assumed specimen species, exact pore dimensions or diagnostic conclusions are implied.
+
+### v0.80 — Nephron segment histology
+Eleven original tubular identification diagrams, thirteen explained questions, human tissue marker evidence, four linked readings and editable PlantUML map. Principal/intercalated polarity, acute tubular injury and H&E/PAS/TEM comparison.

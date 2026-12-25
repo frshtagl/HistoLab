@@ -1,0 +1,24 @@
+@startmindmap
+skinparam backgroundColor transparent
+* Nephron segments and collecting system
+** Proximal
+*** Convoluted: brush border, endocytosis
+*** Straight S3: reduced microvilli
+*** Basal labyrinth and mitochondria
+** Loop
+*** Thin limb: squamous epithelium
+*** Vasa recta differential: blood and endothelial markers
+*** Thick ascending: NKCC2 and uromodulin
+** Distal convolution
+*** DCT: NCC, clear lumen
+*** Connecting tubule: transitional marker domains
+** Collecting duct
+*** Principal: apical AQP2, basolateral AQP3
+*** Type A intercalated: apical proton pump, basal AE1
+*** Type B: apical pendrin, basal proton pump
+*** Other intercalated phenotypes
+** Microscopy and injury
+*** H&E, PAS, TEM, immunostaining
+*** Acute tubular injury: brush border loss, debris
+*** Correlate region, morphology and markers
+@endmindmap
