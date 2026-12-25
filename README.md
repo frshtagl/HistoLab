@@ -264,3 +264,6 @@ Thirteen illustrated identification stations, fifteen explained questions, linke
 
 ### v0.82 — Testicular histology
 Fourteen original identification diagrams, sixteen explained questions, human studies of stage associations, Sertoli junctions and somatic niche, comparative development and morphology of spermatogenic impairment. First male reproductive unit.
+
+### v0.83 — Male excurrent genital ducts
+Fourteen original identification schematics, sixteen explained questions, human rete and epididymis microscopy, primary cilia and single-cell evidence, vas ampulla and ejaculatory duct, obstruction and CFTR-linked congenital absence.
