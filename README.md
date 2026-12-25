@@ -299,3 +299,6 @@ Twelve source-reviewed original identification diagrams and fifteen explained qu
 
 ### v0.94 · Mammary gland histology
 Thirteen original illustrated stations and sixteen explained questions cover human 3D TDLU branching, ductal and stromal compartments, luminal–myoepithelial bilayer, pregnancy and lactation, milk protein exocytosis and fat globule budding, ejection, involution, nipple anatomy and diagnostic morphology with documented immunostain pitfalls. Includes authentic linked human microscopy and editable PlantUML.
+
+### v0.95 · Pituitary gland histology
+Fourteen source-reviewed original stations and sixteen explained questions cover dual embryonic origins, pars distalis, staining and nuclear lineage markers, human progenitor evidence, pars intermedia and tuberalis, neurohypophysis, Herring bodies, portal circulation, reticulin patterns, WHO 2022 PitNET lineages and Rathke cleft cyst. Linked H&E, azan, vascular cast and human molecular evidence; editable PlantUML.
