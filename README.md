@@ -195,3 +195,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.59 — esophagus
 `#atlas/digestive-esophagus` adds eight original sectional/outlining schematics, regional identification points, duct orientation, separate mucosal and submucosal gland compartments, muscle transition, plexus location and a cautiously labelled comparison of normal and intestinalized lining. Ten explained questions, four reading sections, editable PlantUML and genuine linked virtual specimens. Human specimen studies qualify the conventional three-thirds muscle rule and show uneven gland distribution. No pathological diagnosis is assigned from the illustrations.
+
+## v0.60 — lips, palate and tongue
+`#atlas/digestive-oral` adds ten original identification diagrams, including sectional lip anatomy, lining and masticatory mucosa, palate comparison, all four lingual papillae, taste bud, muscle organization and a clinical mucus-extravasation schematic. Twelve explained MCQs, four readings, real linked institutional specimens, local read-aloud and editable PlantUML. Human tissue studies clarify variable keratinization and taste-bud occurrence; comparative or species-unspecified slides are labelled appropriately. All three upper digestive units cross-link without duplication.
