@@ -207,3 +207,6 @@ The new available connective-tissue module at `#atlas/connective` introduces sev
 
 ## v0.63 — major salivary glands
 `#atlas/digestive-salivary` opens the digestive accessory gland group with nine original ID stations, all three major glands, connected duct hierarchy, ion modification, myoepithelial investment, rat fixation-dependent demilune evidence, and clinical comparisons of obstruction and focal lymphocytic sialadenitis. Twelve explained MCQs, four readings, authentic linked light/EM specimens and an editable PlantUML diagram. Clinical illustrations are not diagnostic or calibrated biopsy fields. Human SEM and biopsy studies distinguish actual evidence from comparative animal findings.
+
+## v0.64 — liver and gallbladder
+`#atlas/digestive-liver` adds ten original ID stations: classical lobule, portal tract, portal lobule/acinus, hepatocyte polarity, opposing fluid routes, space of Disse, Kupffer/stellate cell contrast, fibrosis/nodular remodeling, gallbladder wall and Rokitansky–Aschoff sinuses. Twelve explained MCQs, four readings, real linked light/EM specimens, editable PlantUML and human spatial transcriptomic studies. Conceptual lobular boundaries are not claimed to be real human septa; clinical schematics do not diagnose disease.
