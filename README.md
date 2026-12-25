@@ -305,3 +305,6 @@ Fourteen source-reviewed original stations and sixteen explained questions cover
 
 ### v0.96 · Adrenal histology
 Fourteen original identification diagrams and sixteen explained questions: capsule and three cortical zones, steroidogenic ultrastructure, human heterogeneous CYP11B2/CYP11B1 zonation, dual medullary blood supply, chromaffin secretion, central vein, fetal zone and postnatal involution, HISTALDO and WHO clinical comparisons. Actual source-linked light microscopy, human TEM and molecular evidence, editable PlantUML.
+
+### v0.97 · Parathyroid histology
+Thirteen original stations and sixteen explained questions extend the thyroid practical with stromal vs intracellular lipid, chief-cell peptide organelles, oxyphil mitochondria and human pathological cell studies, vascular interface, calcium sensing, pouch derivatives, neighboring thymus/thyroid, GCM2 and PTH immunostains, adenoma and multigland patterns, renal secondary hyperparathyroidism, reticulin and WHO 2022 diagnostic criteria. Linked genuine microscopy, human original research and editable PlantUML; no diagnostic inference from fat or parafibromin alone.

@@ -1,0 +1,25 @@
+@startmindmap
+skinparam backgroundColor #FCF7F2
+* Parathyroid gland
+** Normal histology
+*** Solid endocrine cords
+*** Chief cells: peptide secretion
+*** Oxyphil cells: mitochondria, variable function
+*** Variable stromal adipocytes
+*** Intercord capillaries
+** Feedback and lineage
+*** High calcium -> CaSR -> less PTH
+*** Low calcium -> increased PTH release
+*** GCM2 nuclear; PTH cytoplasmic
+** Development
+*** Third pouch: inferior glands and thymus
+*** Fourth pouch: superior glands
+*** Variable ectopic location
+** Clinical interpretation
+*** Adenoma vs multigland nodularity
+*** CKD secondary hyperparathyroidism
+*** Fat and reticulin: supportive, not definitive
+*** WHO 2022 atypical parathyroid tumour
+*** Carcinoma: qualifying invasion or metastasis
+*** Parafibromin loss: possible CDC73 alteration
+@endmindmap
