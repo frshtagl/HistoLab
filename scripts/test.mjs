@@ -793,3 +793,28 @@ let [compA,compB]=resolveComparison(ciBank,'missing','missing');assert.ok(compA&
 [compA,compB]=resolveComparison(ciBank,'digestive-stomach/fundus','digestive-stomach/fundus');assert.equal(compA.id,'digestive-stomach/fundus');assert.ok(compB.id.startsWith('digestive-stomach/')&&compB.id!==compA.id);
 assert.equal((await worker.fetch(req('/atlas-compare.js'))).status,200);
 console.log('PASS: atlas-wide comparison index, twenty curated differentials, deep links, distinct-station fallback and source-linked worksheet.');
+
+import {atlasProgressRows,atlasProgressSummary,atlasProgressGroups,atlasProgressFilter,studySuggestions,progressReport} from '../atlas-progress.js';
+const emptyAtlas=atlasProgressRows(atlasModules,{});
+assert.equal(emptyAtlas.length,atlasModules.length);
+assert.equal(atlasProgressSummary(emptyAtlas).reviewed,0);
+assert.equal(atlasProgressSummary(emptyAtlas).patterns,atlasModules.reduce((n,m)=>n+m.patterns.length,0));
+assert.equal(studySuggestions(emptyAtlas)[0].href,'#atlas/epithelium');
+const sampleM=atlasModules.find(m=>m.id==='musculoskeletal-tendon'),dashboardSecond=atlasModules.find(m=>m.id==='epithelium'),dashboardThird=atlasModules.find(m=>m.id==='muscle');
+const dashboardState={atlasProgress:{[sampleM.id]:{reviewed:[sampleM.patterns[0].id,sampleM.patterns[0].id,'invalid'],attempts:2,best:14,last:8},[dashboardSecond.id]:{reviewed:dashboardSecond.patterns.map(p=>p.id),attempts:1,best:8,last:8},[dashboardThird.id]:{reviewed:dashboardThird.patterns.map(p=>p.id),attempts:0,best:0,last:0}}};
+const originalDashboard=JSON.stringify(dashboardState),dashRows=atlasProgressRows(atlasModules,dashboardState),dashSummary=atlasProgressSummary(dashRows);
+assert.equal(dashSummary.started,3);assert.equal(dashSummary.complete,1);assert.equal(dashSummary.quizzed,2);assert.equal(dashSummary.attempts,3);
+assert.equal(dashRows.find(r=>r.id===sampleM.id).reviewed,1);
+assert.equal(atlasProgressFilter(dashRows,{status:'complete'}).length,1);
+assert.equal(atlasProgressFilter(dashRows,{status:'quiz-review'})[0].id,sampleM.id);
+assert.equal(atlasProgressFilter(dashRows,{group:'Musculoskeletal',query:'tendon'}).some(r=>r.id===sampleM.id),true);
+assert.equal(atlasProgressFilter(dashRows,{query:'not-existent'}).length,0);
+assert.equal(atlasProgressFilter(dashRows,{sort:'quiz'})[0].id,sampleM.id);
+assert.equal(studySuggestions(dashRows)[0].href,'#atlas/musculoskeletal-tendon/quiz');
+assert.equal(studySuggestions(dashRows)[1].href,'#atlas/muscle/quiz');
+assert.equal(atlasProgressGroups(dashRows).reduce((n,g)=>n+g.units,0),atlasModules.length);
+assert.equal(progressReport(dashRows).split('\r\n').length,atlasModules.length+2);
+assert.match(progressReport(dashRows),/"Not attempted"/);
+assert.equal(JSON.stringify(dashboardState),originalDashboard);
+assert.equal((await worker.fetch(req('/atlas-progress.js'))).status,200);
+console.log('PASS: atlas coverage dashboard, validated local records, filters, latest scores, actionable nonduplicative suggestions, CSV, no data mutation.');

@@ -289,3 +289,21 @@
 .compare-caption{font-size:.8rem;line-height:1.45}.compare-panel summary{font-weight:700;cursor:pointer;line-height:1.4;margin-bottom:12px}
 .compare-focus p{font-size:1.12rem;line-height:1.6;margin-bottom:0}
 @media(max-width:680px){.compare-select-grid,.compare-grid{grid-template-columns:1fr}.compare-art{min-height:0}.compare-actions{align-items:stretch}.compare-actions button{width:100%}}
+
+/* Atlas learning dashboard: coverage is not mastery. */
+.atlas-progress-next,.atlas-progress-groups{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px}
+.atlas-progress-next .card{display:flex;flex-direction:column;align-items:flex-start;gap:8px;min-width:0;overflow-wrap:anywhere}
+.atlas-progress-next .card p{flex:1}.atlas-progress-next .card h3{margin:5px 0}
+.atlas-progress-group{display:grid;gap:4px;text-align:left;min-width:0;padding:14px;border:1px solid var(--line);background:var(--bg);border-radius:14px;overflow-wrap:anywhere}
+.atlas-progress-group[aria-pressed=true]{border:2px solid var(--accent);background:var(--soft)}
+.atlas-progress-group .bar{width:100%;margin:3px 0}
+.atlas-progress-group span{color:var(--sub);font-size:12px}
+.atlas-progress-group .bar span{background:var(--accent)}
+.atlas-progress-controls{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:18px 0}
+.atlas-progress-controls label{display:grid;gap:6px;color:var(--sub);min-width:0;font-size:13px;font-weight:650}
+.atlas-progress-controls input,.atlas-progress-controls select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:10px;max-width:100%;width:100%;min-width:0;padding:10px}
+.atlas-progress-unit{display:grid;grid-template-columns:1.25fr minmax(100px,.8fr) minmax(110px,.8fr) minmax(100px,.8fr);gap:15px;align-items:center;border-top:1px solid var(--line);padding:18px 0;overflow-wrap:anywhere}
+.atlas-progress-unit>div{min-width:0}.atlas-progress-unit small{display:block}.atlas-progress-unit h3{margin:5px 0}
+.atlas-progress-links{align-items:flex-start;flex-direction:column;gap:6px}.atlas-progress-unit:last-child{border-bottom:1px solid var(--line);margin-bottom:14px}
+@media(max-width:1000px){.atlas-progress-next,.atlas-progress-groups{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-progress-controls{grid-template-columns:repeat(2,minmax(0,1fr))}.atlas-progress-unit{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:480px){.atlas-progress-next,.atlas-progress-controls,.atlas-progress-unit{grid-template-columns:minmax(0,1fr)}.atlas-progress-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.atlas-progress-group{padding:10px}.atlas-progress-links{flex-direction:row}}

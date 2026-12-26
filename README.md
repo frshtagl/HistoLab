@@ -405,3 +405,6 @@ Compare any pair of 845 original illustrated stations with independent organ/sta
 
 ### v1.0.28 — Tendon and myotendinous junction
 Fourteen original human-evidence-informed visual stations, 16 explained MCQs, editable PlantUML map and linked human ultrastructural studies. Fascicular hierarchy, sheaths, molecular states, muscle–tendon interdigitation and clinical interfaces.
+
+### v1.0.29 — Atlas learning dashboard
+A browser-local coverage dashboard for all general atlas units: system progress, unit filters, latest and best quiz scores, actionable next-station suggestions, CSV revision report and link to portable JSON backup. Existing progress data is unchanged. No score prediction or claims of mastery.
