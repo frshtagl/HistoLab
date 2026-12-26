@@ -309,3 +309,6 @@
 @media(max-width:480px){.atlas-progress-next,.atlas-progress-controls,.atlas-progress-unit{grid-template-columns:minmax(0,1fr)}.atlas-progress-groups{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.atlas-progress-group{padding:10px}.atlas-progress-links{flex-direction:row}}
 
 .atlas-motion-player{max-width:700px}.atlas-motion-player video{display:block;width:100%;height:auto;max-width:560px;border-radius:16px;border:1px solid var(--line);background:var(--bg);margin:12px 0}
+
+/* Long anatomy names must remain readable even in a very narrow mobile WebView. */
+@media(max-width:360px){h1,.hero h1{font-size:clamp(28px,8.8vw,35px);overflow-wrap:anywhere;letter-spacing:-1.45px}}

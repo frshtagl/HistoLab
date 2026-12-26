@@ -1,0 +1,27 @@
+@startmindmap
+skinparam backgroundColor #FFF8F3
+skinparam defaultFontName SansSerif
+* Human hepatic sinusoidal niche
+** Ultrastructure
+*** En face sieve plates
+*** Transcellular pores vs caveolae
+*** Blood-facing microvilli
+*** Fixation effects
+** Molecular gradients
+*** CLEC4G vs macrovascular phenotype
+*** Endothelial ANPEP / LYVE1 / ICAM1
+*** Hepatocyte PCK1 vs GLUL
+** Immune and stromal
+*** MARCO-associated macrophages
+*** GPC3 / DBH stellate populations
+*** Retinoid droplets
+** Fibrotic niche
+*** Caveolin-associated remodeling
+*** TREM2 / CD9 macrophages
+*** VWA1 / ACKR1 endothelial populations
+*** Mesenchymal interaction pathways
+** Evidence
+*** Human EM and spatial data
+*** RNA expression is not direct lineage tracing
+*** Functional assays test mechanisms
+@endmindmap

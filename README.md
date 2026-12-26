@@ -417,3 +417,6 @@ Three matched rendered views and a silent illustrative valve cycle, with editabl
 
 ### v1.0.32 — Editable Blender source recovery
 Regenerated six earlier anatomy masters (13 scenes) from their original builders, reopened and validated each with Blender 4.3.2. The existing lymphatic master and all published renders remain unchanged. See [recovery instructions](masters/README-recovered.md) and the [verification report](masters/recovery-report.json). All seven masters are required in source backups, never in the runtime or static web export; the original builders remain reproducible.
+
+### v1.0.33 — Human hepatic sinusoidal microenvironment
+Fourteen advanced stations and sixteen explained questions on human fixation-sensitive ultrastructure, zonated endothelial and hepatocyte signatures, macrophage and stellate heterogeneity, caveolin-linked remodeling and the fibrotic multicellular niche. Includes original diagrams, visual listening, and editable PlantUML; no quantitative or diagnostic inference from schematic anatomy.

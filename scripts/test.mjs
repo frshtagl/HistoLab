@@ -198,7 +198,7 @@ assert.deepEqual(recallQueue(recall,dates,'all','due',5,time),[0,4,5,6,7]);asser
 
 import {atlasSections,atlasModules,findAtlasModule} from '../atlas-catalogue.js';
 import {epitheliumGraphic} from '../modules/epithelium-graphics.js';
-assert.equal(atlasModules.length,74);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
+assert.equal(atlasModules.length,75);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
 for(const p of epithelial.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/histologyguide\.com\/slideview\//);assert.match(epitheliumGraphic(p.id),/<svg.*role="img"/);assert.ok(!epitheliumGraphic(p.id).includes('<script'))}
 for(const q of epithelial.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&epithelial.patterns.some(p=>p.id===q.pattern))}
 assert.equal(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='available').length,23);assert.ok(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='planned').every(x=>!x.href));for(const f of ['atlas-catalogue.js','atlas-view.js','modules/epithelium.js','modules/epithelium-graphics.js','diagrams/epithelium-classification.svg','diagrams/epithelium-classification.puml'])assert.equal((await worker.fetch(req('/'+f))).status,200);
@@ -752,6 +752,15 @@ for(const item of lymphaticsUnit.models.items){assert.ok(lymphaticsUnit.patterns
 const lymphMovie=await worker.fetch(req('/'+lymphaticsUnit.models.motion.file));assert.equal(lymphMovie.status,200);assert.match(lymphMovie.headers.get('content-type'),/video\/mp4/);assert.ok((await lymphMovie.arrayBuffer()).byteLength>10000);
 console.log('PASS: three source-linked lymphatic Blender cutaways and silent MP4 valve cycle.');
 
+
+const hepaticNicheUnit=findAtlasModule('digestive-hepatic-niche');assert.equal(hepaticNicheUnit.patterns.length,14);assert.equal(hepaticNicheUnit.questions.length,16);assert.equal(hepaticNicheUnit.reading.length,4);assert.equal(new Set(hepaticNicheUnit.questions.map(q=>q.id)).size,16);assert.equal(new Set(hepaticNicheUnit.patterns.map(p=>hepaticNicheUnit.graphic(p.id))).size,14);
+for(const p of hepaticNicheUnit.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/(medcell\.org\/histology\/sensory_systems_lab\/olfactory_epithelium\.php|(?:www\.)?histologyguide\.com\/(slideview|EM-view)\/|vmicro\.iusm\.iu\.edu\/(virtual_h|hs_vm)\/|pubmed\.ncbi\.nlm\.nih\.gov\/|digitalhistology\.org\/organs-systems\/digestive\/oral-cavity\/tooth\/|histology\.leeds\.ac\.uk\/home\/oral\/mouth\/|pmc\.ncbi\.nlm\.nih\.gov\/articles\/|tales\.nmc\.unibas\.ch\/en\/histologie-12\/|otopathology\.umn\.edu\/otitis-media|webpath\.med\.utah\.edu\/(HISTHTML\/NORMAL|RENAHTML)\/)/);assert.match(hepaticNicheUnit.graphic(p.id),/<svg.*role="img"/);assert.ok(findStudyItems(index,p.title,'Atlas modules').some(x=>x.href==='#atlas/digestive-hepatic-niche/'+p.id))}
+for(const q of hepaticNicheUnit.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&hepaticNicheUnit.patterns.some(p=>p.id===q.pattern))}
+for(const f of ['modules/hepatic-niche.js','modules/hepatic-niche-graphics.js','diagrams/hepatic-niche-classification.puml','diagrams/hepatic-niche-classification.svg'])assert.equal((await worker.fetch(req('/'+f))).status,200);
+assert.match(await readFile(new URL('../diagrams/hepatic-niche-classification.svg',import.meta.url),'utf8'),/data-diagram-type="MINDMAP"/);
+const seventyfive={...seventyfour,atlasProgress:{...seventyfour.atlasProgress,'digestive-hepatic-niche':{reviewed:['sieve','pore-plane'],attempts:1,best:16,last:16}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(seventyfive,newCatalogue,123456)),newCatalogue).study,seventyfive);console.log('PASS: fourteen hepatic niche stations, sixteen explained questions, authentic microscopy and human hepatic evidence, editable PlantUML and independent progress.');
+
+for(const r of hepaticNicheUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
 
 import {buildMixedBank,mixedGroups,createMixedSession,validMixedSession,mixedSummary,retryMixed} from '../mixed-practice.js';
 const mixedBank=buildMixedBank(atlasModules,questions,sources);
