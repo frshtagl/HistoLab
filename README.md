@@ -402,3 +402,6 @@ Fourteen original advanced visual stations and sixteen explained MCQs on endocri
 
 ### v1.0.27 — Comparative Histology Lab
 Compare any pair of 845 original illustrated stations with independent organ/station selectors and twenty curated practical differentials, including stomach regions, glands, urinary vs male genital tract and ovarian follicle stages. Swap panels, collapse ID notes, retain a deep link and download a two-station source-linked worksheet. Images are schematic rather than scale-matched micrographs.
+
+### v1.0.28 — Tendon and myotendinous junction
+Fourteen original human-evidence-informed visual stations, 16 explained MCQs, editable PlantUML map and linked human ultrastructural studies. Fascicular hierarchy, sheaths, molecular states, muscle–tendon interdigitation and clinical interfaces.
