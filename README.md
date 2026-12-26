@@ -338,3 +338,6 @@ Fourteen original stations and sixteen explained MCQs address auricular cartilag
 
 ### v1.0.7 — Mature tooth and periodontium
 Fourteen original stations and sixteen explained MCQs cover crown/root architecture, ground vs decalcification, rods and incremental markings, DEJ, tubular dentin, predentin/odontoblasts, pulp zones and apex, cementum, PDL, junctional epithelium, secondary/tertiary dentin and carious repair. Linked VCU Digital Histology and Leeds microscopy plus human tissue evidence, editable PlantUML and local progress. Dental development is reserved for a separate unit.
+
+### v1.0.8 — Odontogenesis
+Fourteen original developmental stations and sixteen explained MCQs cover dental lamina, bud/cap/bell, epithelial layers, reciprocal differentiation, matrix apposition, Tomes processes, HERS, cementogenesis, furcation, eruption, primary root resorption and enamel defects. Institution-linked sections, human evidence and editable PlantUML; distinct from mature dental histology.
