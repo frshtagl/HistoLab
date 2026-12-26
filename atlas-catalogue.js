@@ -70,7 +70,8 @@ import {larynx} from './modules/larynx.js';
 import {disc} from './modules/disc.js';
 import {nasal} from './modules/nasal.js';
 import {skinGlands} from './modules/skin-glands.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal,skinGlands];
+import {islets} from './modules/islets.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal,skinGlands,islets];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -82,6 +83,7 @@ export const atlasSections=[
   {id:'endocrine-pituitary',title:'Pituitary gland',status:'available',desc:'One unit · cell lineages, neural lobe and portal circulation',href:'#atlas/endocrine-pituitary'},
   {id:'endocrine-adrenal',title:'Adrenal gland',status:'available',desc:'One unit · zonation, steroidogenesis and chromaffin cells',href:'#atlas/endocrine-adrenal'},
   {id:'endocrine-parathyroid',title:'Parathyroid gland',status:'available',desc:'One unit · cell types, mineral feedback, ectopy and clinical diagnosis',href:'#atlas/endocrine-parathyroid'},
+  {id:'endocrine-islets',title:'Pancreatic islet microenvironment',status:'available',desc:'One unit · human endocrine architecture, matrix, cell polarity and diabetes',href:'#atlas/endocrine-islets'},
   {id:'endocrine-pineal',title:'Pineal gland',status:'available',desc:'One unit · cellular architecture, concretions, circadian physiology and differential',href:'#atlas/endocrine-pineal'}]},
  {title:'Organ-system atlas',description:'Explore normal tissue architecture organ by organ.',items:[
   {id:'musculoskeletal-joint',title:'Synovial joints and entheses',status:'available',desc:'Joint capsule, synovium, meniscus and attachments',href:'#atlas/musculoskeletal-joint'},

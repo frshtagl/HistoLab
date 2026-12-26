@@ -396,3 +396,6 @@ Fourteen new diagrams and sixteen explained questions: eccrine coil and acrosyri
 
 ### v1.0.25 — Visual Spotter
 Practical-style identification from a curated set of existing original diagrams, with label text, titles and original accessibility labels removed before answering. Choose system group, mixed sessions and study/exam modes. Study feedback includes the labelled original, identification points, caveats and linked real specimens. Retry missed and blank stations; previous module progress stays intact. Schematic recognition is not a substitute for identifying authentic slides.
+
+### v1.0.26 — Human pancreatic islet microenvironment
+Fourteen original advanced visual stations and sixteen explained MCQs on endocrine plate organization, regional PP cells, fetal clusters, immunoelectron microscopy, beta-cell polarity and multiple vascular contacts, double basement membranes, neurovascular and paracrine signaling, insulitis, amyloid and vascular remodeling. Primary human tissue studies, editable PlantUML and visual listening included.
