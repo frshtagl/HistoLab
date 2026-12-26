@@ -15,7 +15,21 @@ const groups=[
  ['Urinary and male genital tract',['urinary-glomerulus/poles','urinary-tract/ureter','male-ducts/vas','male-testis/tubule']],
  ['Ovarian follicles',['female-ovary/primordial','female-ovary/primary','female-ovary/multilayer','female-ovary/early-antral']],
  ['Neural and sensory organs',['nervous-cerebellum/folium','nervous-spinal-cord/orientation','sensory-cochlea/corti','sensory-anterior-eye/layers']],
- ['Endocrine and reproductive glands',['endocrine-adrenal/overview','endocrine-pituitary/whole','female-placenta/terminal','female-mammary/tdlu']]
+ ['Endocrine and reproductive glands',['endocrine-adrenal/overview','endocrine-pituitary/whole','female-placenta/terminal','female-mammary/tdlu']],
+ ["Gastric architecture",["digestive-stomach/fundus","digestive-stomach/pylorus","digestive-stomach/wall","digestive-stomach/junction-es"]],
+ ["Lingual papillae",["digestive-oral/filiform","digestive-oral/fungiform","digestive-oral/vallate","digestive-oral/foliate"]],
+ ["Renal architecture",["urinary-kidney/cortex","urinary-kidney/ray","urinary-kidney/medulla","urinary-kidney/papilla"]],
+ ["Nephron segments",["urinary-nephron/pct","urinary-nephron/dct","urinary-nephron/collecting","urinary-nephron/thin"]],
+ ["Glomerular interfaces",["urinary-glomerulus/mesangium","urinary-glomerulus/barrier","urinary-glomerulus/pedicels","urinary-glomerulus/jga"]],
+ ["Peripheral blood leukocytes",["blood-erythrocytes-granulocytes/neutrophil","blood-erythrocytes-granulocytes/eosinophil","blood-erythrocytes-granulocytes/basophil","blood-marrow/monocyte"]],
+ ["Lymphoid microanatomy",["blood-thymus/hassall","blood-lymph-node/germinal","blood-lymph-node/hev-route","blood-spleen/red-pulp"]],
+ ["Male excurrent ducts",["male-ducts/recti","male-ducts/rete","male-ducts/efferent","male-ducts/epididymis"]],
+ ["Male accessory organs",["male-glands/vesicle","male-glands/acini","male-glands/cowper","male-glands/trabeculae"]],
+ ["Ovarian cycle",["female-ovarian-cycle/rupture","female-ovarian-cycle/hemorrhagicum","female-ovarian-cycle/luteal-architecture","female-ovarian-cycle/albicans"]],
+ ["Uterine tube regions",["female-uterine-tube/fimbriae","female-uterine-tube/ampulla","female-uterine-tube/isthmus","female-uterine-tube/intramural"]],
+ ["Endometrial states",["female-uterus/proliferative","female-uterus/vacuoles","female-uterus/midsecretory","female-uterus/menstrual"]],
+ ["Cervix and vagina",["female-cervix-vagina/orientation","female-cervix-vagina/crypts","female-cervix-vagina/junction","female-cervix-vagina/vagwall"]],
+ ["Musculoskeletal interfaces",["musculoskeletal-joint/joint","musculoskeletal-joint/meniscus","musculoskeletal-joint/enthesis","musculoskeletal-joint/bursa"]]
 ];
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 export function blindSVG(svg){
@@ -33,7 +47,7 @@ export function buildSpotterBank(modules){
  return bank;
 }
 export function createSpotterSession(bank,{group='all',size=12,mode='study'}={},random=Math.random){
- if(!Number.isInteger(size)||size<1||size>56||!['study','exam'].includes(mode))throw Error('Invalid settings');
+ if(!Number.isInteger(size)||size<1||size>bank.length||!['study','exam'].includes(mode))throw Error('Invalid settings');
  const pool=bank.filter(q=>group==='all'||q.group===group);if(!pool.length)throw Error('No stations');
  const queues=shuffled([...new Set(pool.map(q=>q.group))],random).map(g=>shuffled(pool.filter(q=>q.group===g),random)),selected=[];
  while(selected.length<Math.min(size,pool.length))for(const q of queues){if(selected.length>=Math.min(size,pool.length))break;if(q.length)selected.push(q.shift())}
@@ -54,7 +68,7 @@ export function renderVisualSpotter(page,bank){
  const head=(k,t,d)=>'<a class="back-link" href="#atlas">← Atlas catalogue</a><div class="eyebrow">'+esc(k)+'</div><h1>'+esc(t)+'</h1><p class="lead">'+esc(d)+'</p>';
  const goTop=()=>window.scrollTo(0,0);
  function setup(){
- page.innerHTML=head('VISUAL SPOTTER · SCHEMATIC RECALL','Identify before you reveal.','A practical-style exercise using selected original diagrams with their labels removed. These are not stained patient samples.')+'<section class="card mixed-setup"><div><span class="pill">CURATED VISUAL BANK</span><h2>'+bank.length+' unlabelled stations</h2><p>Pick a tissue family or mix all groups. Study mode reveals the labelled diagram, identification points and authentic specimen after each answer. Exam mode hides the answers until submission.</p></div><form id="spotForm"><label>Visual pool<select id="spotGroup"><option value="all">All tissues</option>'+groups.map(g=>'<option>'+esc(g)+'</option>').join('')+'</select></label><label>Station count<select id="spotSize"><option>4</option><option>12</option><option>20</option><option>40</option></select></label><label>Mode<select id="spotMode"><option value="study">Study · immediate feedback</option><option value="exam">Exam · deferred feedback</option></select></label><p id="spotEstimate" class="muted"></p><button class="primary">Start visual spotter</button></form></section>'+(session?'<section class="card section"><h2>Previous session</h2><p>'+(session.finished?'Completed session available.':session.items.filter(i=>i.answer!==null).length+' of '+session.items.length+' answered.')+'</p><button id="spotResume">'+(session.finished?'View results':'Resume session')+' →</button></section>':'');
+ page.innerHTML=head('VISUAL SPOTTER · SCHEMATIC RECALL','Identify before you reveal.','A practical-style exercise using selected original diagrams with their labels removed. These are not stained patient samples.')+'<section class="card mixed-setup"><div><span class="pill">CURATED VISUAL BANK</span><h2>'+bank.length+' unlabelled stations</h2><p>Pick a focused practical group or mix all groups. For a comprehensive exam, choose all eligible stations. The answer options remain matched to each station’s own group. Study mode reveals the labelled diagram, identification points and authentic specimen after each answer. Exam mode hides the answers until submission.</p></div><form id="spotForm"><label>Visual pool<select id="spotGroup"><option value="all">All tissues</option>'+groups.map(g=>'<option value="'+esc(g)+'">'+esc(g)+' · '+bank.filter(q=>q.group===g).length+'</option>').join('')+'</select></label><label>Station count<select id="spotSize"><option>4</option><option>12</option><option>20</option><option>40</option><option>60</option><option value="'+bank.length+'">All eligible stations</option></select></label><label>Mode<select id="spotMode"><option value="study">Study · immediate feedback</option><option value="exam">Exam · deferred feedback</option></select></label><p id="spotEstimate" class="muted"></p><button class="primary">Start visual spotter</button></form></section>'+(session?'<section class="card section"><h2>Previous session</h2><p>'+(session.finished?'Completed session available.':session.items.filter(i=>i.answer!==null).length+' of '+session.items.length+' answered.')+'</p><button id="spotResume">'+(session.finished?'View results':'Resume session')+' →</button></section>':'');
  const estimate=()=>{let pool=bank.filter(q=>$('spotGroup').value==='all'||q.group===$('spotGroup').value).length;$('spotEstimate').textContent=Math.min(pool,Number($('spotSize').value))+' actual stations · '+pool+' eligible'};
  $('spotSize').value='12';$('spotSize').onchange=$('spotGroup').onchange=estimate;estimate();
  $('spotForm').onsubmit=e=>{e.preventDefault();session=createSpotterSession(bank,{group:$('spotGroup').value,size:Number($('spotSize').value),mode:$('spotMode').value});save();draw();goTop()};

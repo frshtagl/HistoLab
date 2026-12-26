@@ -420,3 +420,6 @@ Regenerated six earlier anatomy masters (13 scenes) from their original builders
 
 ### v1.0.33 — Human hepatic sinusoidal microenvironment
 Fourteen advanced stations and sixteen explained questions on human fixation-sensitive ultrastructure, zonated endothelial and hepatocyte signatures, macrophage and stellate heterogeneity, caveolin-linked remodeling and the fibrotic multicellular niche. Includes original diagrams, visual listening, and editable PlantUML; no quantitative or diagnostic inference from schematic anatomy.
+
+### v1.0.34 — Expanded visual spotter practical
+Doubles the curated blind schematic bank from 56 to 112 distinct stations in 28 focused groups. Adds gastric architecture, tongue papillae, renal regions and nephron/filtration interfaces, leukocytes, lymphoid details, male ducts and accessory organs, ovarian cycle, uterine tube and endometrium, cervix/vagina and musculoskeletal interfaces. All 56 new de-labelled views visually reviewed. Adds 60-station and all-eligible options, preserves legacy session IDs and order, and keeps authentic source links and labelled feedback available after answering. This is schematic-recognition practice, not a substitute for histological microscopy.
