@@ -1,0 +1,27 @@
+@startmindmap
+skinparam BackgroundColor white
+skinparam defaultFontName Arial
+skinparam shadowing false
+* Human testicular niches
+** Developmental states
+*** Fetal somatic divergence (inferred)
+*** State 0-like fetal germ cells
+*** Neonatal marker-defined populations
+*** Pubertal Sertoli maturation
+** Adult neighborhoods
+*** Sertoli / germ cells and basal junctions
+*** Peritubular myoid and ECM
+*** Leydig, endothelial and macrophages
+*** Spatial RNA complements dissociation
+left side
+** Tissue remodeling
+*** Claudin-11 location versus amount
+*** Mixed atrophy: contractile markers
+*** Mast cells and decorin
+*** Macrophage redistribution
+** Age and androgen context
+*** Heterogeneous lifespan changes
+*** NRG2 candidate niche signal
+*** Ectopic interstitial WT1
+*** Distinguish human observations from experimental effects
+@endmindmap

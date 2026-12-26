@@ -198,7 +198,7 @@ assert.deepEqual(recallQueue(recall,dates,'all','due',5,time),[0,4,5,6,7]);asser
 
 import {atlasSections,atlasModules,findAtlasModule} from '../atlas-catalogue.js';
 import {epitheliumGraphic} from '../modules/epithelium-graphics.js';
-assert.equal(atlasModules.length,78);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
+assert.equal(atlasModules.length,79);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
 for(const p of epithelial.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/histologyguide\.com\/slideview\//);assert.match(epitheliumGraphic(p.id),/<svg.*role="img"/);assert.ok(!epitheliumGraphic(p.id).includes('<script'))}
 for(const q of epithelial.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&epithelial.patterns.some(p=>p.id===q.pattern))}
 assert.equal(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='available').length,23);assert.ok(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='planned').every(x=>!x.href));for(const f of ['atlas-catalogue.js','atlas-view.js','modules/epithelium.js','modules/epithelium-graphics.js','diagrams/epithelium-classification.svg','diagrams/epithelium-classification.puml'])assert.equal((await worker.fetch(req('/'+f))).status,200);
@@ -789,6 +789,15 @@ const seventyeight={...seventyseven,atlasProgress:{...seventyseven.atlasProgress
 
 for(const r of dentalNicheUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
 
+const testicularNicheUnit=findAtlasModule('male-testicular-niche');assert.equal(testicularNicheUnit.patterns.length,14);assert.equal(testicularNicheUnit.questions.length,16);assert.equal(testicularNicheUnit.reading.length,4);assert.equal(new Set(testicularNicheUnit.questions.map(q=>q.id)).size,16);assert.equal(new Set(testicularNicheUnit.patterns.map(p=>testicularNicheUnit.graphic(p.id))).size,14);
+for(const p of testicularNicheUnit.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/(medcell\.org\/histology\/sensory_systems_lab\/olfactory_epithelium\.php|(?:www\.)?histologyguide\.com\/(slideview|EM-view)\/|vmicro\.iusm\.iu\.edu\/(virtual_h|hs_vm)\/|pubmed\.ncbi\.nlm\.nih\.gov\/|digitalhistology\.org\/organs-systems\/digestive\/oral-cavity\/tooth\/|histology\.leeds\.ac\.uk\/home\/oral\/mouth\/|doi\.org\/|pmc\.ncbi\.nlm\.nih\.gov\/articles\/|tales\.nmc\.unibas\.ch\/en\/histologie-12\/|otopathology\.umn\.edu\/otitis-media|webpath\.med\.utah\.edu\/(HISTHTML\/NORMAL|RENAHTML)\/)/);assert.match(testicularNicheUnit.graphic(p.id),/<svg.*role="img"/);assert.ok(findStudyItems(index,p.title,'Atlas modules').some(x=>x.href==='#atlas/male-testicular-niche/'+p.id))}
+for(const q of testicularNicheUnit.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&testicularNicheUnit.patterns.some(p=>p.id===q.pattern))}
+for(const f of ['modules/testicular-niche.js','modules/testicular-niche-graphics.js','diagrams/testicular-niche-classification.puml','diagrams/testicular-niche-classification.svg'])assert.equal((await worker.fetch(req('/'+f))).status,200);
+assert.match(await readFile(new URL('../diagrams/testicular-niche-classification.svg',import.meta.url),'utf8'),/data-diagram-type="MINDMAP"/);
+const seventynine={...seventyeight,atlasProgress:{...seventyeight.atlasProgress,'male-testicular-niche':{reviewed:['fetal-spec','spatial-mapping'],attempts:1,best:16,last:16}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(seventynine,newCatalogue,123456)),newCatalogue).study,seventynine);console.log('PASS: fourteen testicular niche stations, sixteen explained questions, primary human evidence, editable PlantUML and independent progress.');
+
+for(const r of testicularNicheUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
+
 import {buildMixedBank,mixedGroups,createMixedSession,validMixedSession,mixedSummary,retryMixed} from '../mixed-practice.js';
 const mixedBank=buildMixedBank(atlasModules,questions,sources);
 assert.equal(mixedBank.length,questions.length+atlasModules.reduce((n,m)=>n+m.questions.length,0));assert.ok(mixedBank.length>=1018);assert.equal(new Set(mixedBank.map(q=>q.id)).size,mixedBank.length);
@@ -917,7 +926,7 @@ console.log('PASS: intestinal practical graded four-option choices, randomized p
 
 import {workbookPools,workbookSelect,workbookCode,workbookMarkup,workbookDocument} from '../atlas-workbook.js';
 const wb=workbookPools(atlasModules);
-assert.equal(wb.blind.length,112);assert.equal(wb.guided.length,929);
+assert.equal(wb.blind.length,112);assert.equal(wb.guided.length,943);
 const wrows=workbookSelect(wb,'blind','Gastric architecture',12,()=>.27);
 assert.equal(wrows.length,4);assert.equal(new Set(wrows.map(x=>x.id)).size,4);
 const blank=workbookDocument(wrows,'blind'),key=workbookDocument(wrows,'blind',true),code=workbookCode(wrows,'blind');
@@ -929,7 +938,7 @@ const wg=workbookSelect(wb,'guided','digestive-small-intestine',4,()=>.27);asser
 assert.ok(wg.every(q=>workbookMarkup(wg,'guided').includes(q.picture)));
 assert.equal(workbookSelect(wb,'blind','all',12).length,12);assert.throws(()=>workbookSelect(wb,'blind','all',13));assert.throws(()=>workbookSelect(wb,'wrong','all',4));
 assert.equal((await worker.fetch(req('/atlas-workbook.js'))).status,200);
-console.log('PASS: printable workbook 112 blind/901 guided diagrams, unique scoped selection, matching keys, no answer leakage or private assets, self-contained offline HTML.');
+console.log('PASS: printable workbook 112 blind/943 guided diagrams, unique scoped selection, matching keys, no answer leakage or private assets, self-contained offline HTML.');
 
 const sensoryModels=findAtlasModule('integument-sensory').models;
 assert.equal(sensoryModels.items.length,3);

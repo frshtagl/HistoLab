@@ -77,7 +77,8 @@ import {hepaticNiche} from './modules/hepatic-niche.js';
 import {cutaneousSensory} from './modules/cutaneous-sensory.js';
 import {marrowNiche} from './modules/marrow-niche.js';
 import {dentalNiche} from './modules/dental-niche.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal,skinGlands,islets,tendon,lymphatics,hepaticNiche,cutaneousSensory,marrowNiche,dentalNiche];
+import {testicularNiche} from './modules/testicular-niche.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal,skinGlands,islets,tendon,lymphatics,hepaticNiche,cutaneousSensory,marrowNiche,dentalNiche,testicularNiche];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -102,7 +103,7 @@ export const atlasSections=[
   {id:'digestive',title:'Digestive tract',status:'available',desc:'Five units · oral cavity, esophagus, stomach, small and large intestine',href:'#atlas/digestive-stomach'},
   {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Four units · salivary, hepatobiliary, pancreas and hepatic niche',href:'#atlas/digestive-salivary'},
   {id:'urinary',title:'Urinary',status:'available',desc:'Four units · renal architecture, filtration, tubules and urinary outflow',href:'#atlas/urinary-kidney'},
-  {id:'male',title:'Male reproductive',status:'available',desc:'Three units · testis, excurrent ducts and accessory glands',href:'#atlas/male-testis'},
+  {id:'male',title:'Male reproductive',status:'available',desc:'Four units · testis, somatic niches, excurrent ducts and accessory glands',href:'#atlas/male-testis'},
   {id:'female',title:'Female reproductive',status:'available',desc:'Eight units · ovaries, luteal cycle, tube, uterus, cervix/vagina, placenta, fetal membranes and mammary gland',href:'#atlas/female-ovary'},
   {id:'sensory',title:'Special senses',status:'available',desc:'Six units · retina, anterior eye, lens, cochlea, vestibule and olfaction',href:'#atlas/sensory-retina'}]}
 ];
