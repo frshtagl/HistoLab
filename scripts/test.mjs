@@ -752,3 +752,18 @@ assert.equal(tourPlayer.play({pattern:tour.patterns[0],voice:fakeVoices[0],rate:
 tourPlayer.play({pattern:tour.patterns[1],voice:fakeVoices[0],rate:1});testU.onend();assert.equal(advanced,1);assert.equal(tourPlayer.mode,'ready');tourPlayer.play({pattern:tour.patterns[2],voice:fakeVoices[0],rate:1});testU.onerror();assert.match(lastTourStatus,/did not complete/);assert.equal(advanced,1);
 assert.equal((await worker.fetch(req('/atlas-listening.js'))).status,200);
 console.log('PASS: complete source-linked atlas audio-tour transcripts, local-only voice selection, pause/resume, cancellation, stale callbacks, error fallback and end-of-station advancement.');
+
+import {buildSpotterBank,createSpotterSession,validSpotterSession,scoreSpotter,retrySpotter,blindSVG} from '../visual-spotter.js';
+const sbank=buildSpotterBank(atlasModules);
+assert.equal(sbank.length,56);
+assert.equal(new Set(sbank.map(q=>q.id)).size,sbank.length);
+assert.equal(new Set(sbank.map(q=>q.group)).size,14);
+for(const q of sbank){assert.equal(q.options.length,4);assert.equal(new Set(q.options).size,4);assert.equal(q.options[q.correct],q.title);assert.match(q.picture,/aria-label="Unlabelled teaching diagram"/);assert.doesNotMatch(q.picture,/<(?:text|title|desc|metadata|foreignObject)\b/i);assert.ok(!q.picture.includes(q.title));assert.ok(q.labelled!==q.picture);assert.ok(q.review.startsWith('#atlas/'));assert.ok(q.points.length>=3)}
+assert.equal(blindSVG('<svg aria-label="answer"><title>answer</title><text x="1">answer</text><path d="M1 1"/></svg>'),'<svg role="img" aria-label="Unlabelled teaching diagram"><path d="M1 1"/></svg>');
+const ss=createSpotterSession(sbank,{size:20,mode:'exam'},()=>.4);assert.ok(validSpotterSession(ss,sbank));assert.equal(new Set(ss.items.map(i=>i.id)).size,20);assert.equal(new Set(ss.items.map(i=>sbank.find(q=>q.id===i.id).group)).size,14);
+ss.items[0].answer=sbank.find(q=>q.id===ss.items[0].id).correct;assert.equal(scoreSpotter(ss,sbank).correct,1);assert.equal(scoreSpotter(ss,sbank).blank,19);
+assert.equal(retrySpotter(ss,sbank,()=>.5).items.length,19);
+const spotScoped=createSpotterSession(sbank,{group:'Ovarian follicles',size:20,mode:'study'});assert.equal(spotScoped.items.length,4);assert.ok(validSpotterSession(JSON.parse(JSON.stringify(spotScoped)),sbank));
+assert.equal(validSpotterSession({...ss,items:[ss.items[0],ss.items[0]]},sbank),false);assert.equal(validSpotterSession({...ss,items:[{...ss.items[0],order:[0,0,1,2]}]},sbank),false);
+assert.equal((await worker.fetch(req('/visual-spotter.js'))).status,200);
+console.log('PASS: curated unlabelled schematic recall bank, no source text/answer aria leakage, balanced sessions, scoped questions, answer permutation, result and retry.');

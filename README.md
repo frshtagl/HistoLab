@@ -393,3 +393,6 @@ Fourteen source-linked stations and sixteen explained questions on turbinate, se
 
 ### v1.0.24 — Cutaneous secretory gland microarchitecture
 Fourteen new diagrams and sixteen explained questions: eccrine coil and acrosyringium, clear/dark cell ultrastructure, myoepithelial support, duct transport, axillary apocrine outlets and antigen profiles, sebocyte differentiation, follicular pathology in hidradenitis, and disputed apoeccrine identity. Includes human source links, visual listening and editable PlantUML.
+
+### v1.0.25 — Visual Spotter
+Practical-style identification from a curated set of existing original diagrams, with label text, titles and original accessibility labels removed before answering. Choose system group, mixed sessions and study/exam modes. Study feedback includes the labelled original, identification points, caveats and linked real specimens. Retry missed and blank stations; previous module progress stays intact. Schematic recognition is not a substitute for identifying authentic slides.
