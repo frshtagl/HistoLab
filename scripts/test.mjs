@@ -695,3 +695,20 @@ assert.match(await readFile(new URL('../diagrams/larynx-classification.svg',impo
 const sixtyeight={...sixtyseven,atlasProgress:{...sixtyseven.atlasProgress,'respiratory-larynx':{reviewed:['ventricle','edge'],attempts:1,best:16,last:16}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(sixtyeight,newCatalogue,123456)),newCatalogue).study,sixtyeight);console.log('PASS: fourteen larynx stations, sixteen explained questions, authentic microscopy and human molecular evidence, editable PlantUML and independent progress.');
 
 for(const r of larynxUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
+
+import {buildMixedBank,mixedGroups,createMixedSession,validMixedSession,mixedSummary,retryMixed} from '../mixed-practice.js';
+const mixedBank=buildMixedBank(atlasModules,questions,sources);
+assert.equal(mixedBank.length,questions.length+atlasModules.reduce((n,m)=>n+m.questions.length,0));assert.ok(mixedBank.length>=1018);assert.equal(new Set(mixedBank.map(q=>q.id)).size,mixedBank.length);
+assert.ok(mixedBank.every(q=>q.options.length===4&&q.why.length===4&&q.review.startsWith('#')));
+assert.equal(mixedGroups(mixedBank).reduce((n,g)=>n+g.count,0),mixedBank.length);
+const mixedDraft=createMixedSession(mixedBank,{size:30,mode:'exam'},()=>.37);
+assert.ok(validMixedSession(mixedDraft,mixedBank));assert.equal(mixedDraft.items.length,30);
+assert.equal(new Set(mixedDraft.items.map(i=>i.id)).size,30);assert.equal(new Set(mixedDraft.items.map(i=>mixedBank.find(q=>q.id===i.id).group)).size,mixedGroups(mixedBank).length);
+const scoped=createMixedSession(mixedBank,{group:'Respiratory',size:50},()=>.27);
+assert.ok(validMixedSession(scoped,mixedBank));assert.equal(scoped.items.length,Math.min(50,mixedBank.filter(q=>q.group==='Respiratory').length));
+for(const i of mixedDraft.items.slice(0,4))i.answer=mixedBank.find(q=>q.id===i.id).correct;
+const mscore=mixedSummary(mixedDraft,mixedBank);assert.equal(mscore.correct,4);assert.equal(mscore.answered,4);assert.equal(mscore.groups.reduce((n,g)=>n+g.total,0),30);
+const retry=retryMixed(mixedDraft,mixedBank,()=>.4);assert.equal(retry.items.length,26);assert.ok(validMixedSession(retry,mixedBank));assert.ok(retry.items.every(i=>i.answer===null&&!mixedDraft.items.slice(0,4).some(k=>k.id===i.id)));
+assert.ok(!validMixedSession({...mixedDraft,items:[mixedDraft.items[0],mixedDraft.items[0]]},mixedBank));assert.ok(!validMixedSession({...mixedDraft,items:[{id:'unknown',order:[0,1,2,3],answer:null}]},mixedBank));
+assert.equal((await worker.fetch(req('/mixed-practice.js'))).status,200);
+console.log('PASS: atlas-wide mixed retrieval across existing question bank, balanced system coverage, scoped sessions, stable answer order, grading and missed-only retry.');

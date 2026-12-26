@@ -378,3 +378,6 @@ Fourteen original stations, sixteen explained questions and editable PlantUML. H
 
 ### v1.0.19 — Specialized vocal fold histology
 14 original stations, 16 explained MCQs; human epithelial anchorage, layered ECM, maculae flavae, microvascular and developmental microscopy, benign lesions. Editable PlantUML.
+
+### v1.0.20 — Atlas-wide mixed practice
+Interleaved study and exam sessions from the existing 1,018 explained questions; scope by organ system, 10–50 questions, shuffled options, session-tab resume, per-system performance and missed-only retry. Atlas home now reports actual teaching units and links into mixed practice. Previous progress records are unchanged.
