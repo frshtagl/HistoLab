@@ -347,3 +347,7 @@ Fourteen original stations and sixteen explained MCQs cover folia, cortical laye
 
 ### v1.0.10 — Cerebral neocortex
 Fourteen original stations, sixteen explained MCQs and editable PlantUML cover radial sections, six-layer cytoarchitecture, neurons and neuropil, motor and visual cortex, myelin, human fetal outer SVZ, ILAE cortical dysplasia concepts and laminar injury. Human pathology and comparative rat teaching slides distinguished.
+
+### v1.0.11 — Hippocampus and dentate gyrus
+
+Fourteen original histology stations with human microscopic evidence, sixteen explained questions and editable PlantUML map. Human CA fields, dentate strata, axonal pathways, neurogenesis uncertainty and ILAE hippocampal sclerosis.
