@@ -438,3 +438,6 @@ Build a customized blind paper-based practical using the 112 previously reviewed
 
 ### v1.0.39 — Human spatial marrow microenvironment
 14 new original diagrams and 16 explained MCQs: tissue preparation, stromal/mural endothelial phenotypes, human peri-adipocytic HSPCs and arterio-endosteal myelopoiesis, 2026 human 3D clearing and age-related CAR proximity, IL15 human expression versus animal functional evidence, and AML-associated blast/MSC neighborhoods. Human primary literature links, visual listening, and editable PlantUML. This is an explanatory atlas, not reconstructed patient tissue or a diagnostic tool.
+
+### v1.0.40 — Original 3D sensory corpuscle cutaways
+Three new Blender-rendered sectional views: longitudinal Pacinian corpuscle, transverse annular slab, and Meissner corpuscle with a winding afferent and stacked terminal glia. Each has an accessible description and corresponding atlas identification station. Human immunohistochemistry supports the CD34 intermediate region and GLUT1/EMA outer core (PMID 28163202) and the Meissner lamellar and capsule phenotypes (PMIDs 38109982, 31867731). Model colors, shape and dimensions are schematic, not measured tissue or a simulation. Includes editable three-scene master, builder, source notes and reopen QA in the release archives.

@@ -921,3 +921,14 @@ assert.ok(wg.every(q=>workbookMarkup(wg,'guided').includes(q.picture)));
 assert.equal(workbookSelect(wb,'blind','all',12).length,12);assert.throws(()=>workbookSelect(wb,'blind','all',13));assert.throws(()=>workbookSelect(wb,'wrong','all',4));
 assert.equal((await worker.fetch(req('/atlas-workbook.js'))).status,200);
 console.log('PASS: printable workbook 112 blind/901 guided diagrams, unique scoped selection, matching keys, no answer leakage or private assets, self-contained offline HTML.');
+
+const sensoryModels=findAtlasModule('integument-sensory').models;
+assert.equal(sensoryModels.items.length,3);
+for(const item of sensoryModels.items){
+ assert.ok(findAtlasModule('integument-sensory').patterns.some(p=>p.id===item.pattern));
+ assert.ok(item.alt.length>50&&item.caption.length>50);
+ const response=await worker.fetch(req('/'+item.file));assert.equal(response.status,200);
+ assert.match(response.headers.get('content-type'),/image\/jpeg/);
+ let bytes=new Uint8Array(await response.arrayBuffer());assert.ok(bytes.length>12000&&bytes.length<400000);assert.equal(bytes[0],255);assert.equal(bytes[1],216);
+}
+console.log('PASS: three original sensory corpuscle Blender cutaways and linked identification stations.');
