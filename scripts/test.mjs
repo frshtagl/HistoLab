@@ -747,6 +747,11 @@ assert.match(await readFile(new URL('../diagrams/lymphatics-classification.svg',
 const seventyfour={...seventythree,atlasProgress:{...seventythree.atlasProgress,'cardiovascular-lymphatics':{reviewed:['dermal-network','blind-end'],attempts:1,best:16,last:16}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(seventyfour,newCatalogue,123456)),newCatalogue).study,seventyfour);console.log('PASS: fourteen lymphatic stations, sixteen explained questions, authentic microscopy and human lymphatic evidence, editable PlantUML and independent progress.');
 
 for(const r of lymphaticsUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
+assert.equal(lymphaticsUnit.models.items.length,3);
+for(const item of lymphaticsUnit.models.items){assert.ok(lymphaticsUnit.patterns.some(p=>p.id===item.pattern));assert.ok(item.alt.length>50&&item.caption.length>50);const response=await worker.fetch(req('/'+item.file));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/image\/jpeg/);let bytes=new Uint8Array(await response.arrayBuffer());assert.ok(bytes.length>12000&&bytes.length<200000);assert.equal(bytes[0],255);assert.equal(bytes[1],216)}
+const lymphMovie=await worker.fetch(req('/'+lymphaticsUnit.models.motion.file));assert.equal(lymphMovie.status,200);assert.match(lymphMovie.headers.get('content-type'),/video\/mp4/);assert.ok((await lymphMovie.arrayBuffer()).byteLength>10000);
+console.log('PASS: three source-linked lymphatic Blender cutaways and silent MP4 valve cycle.');
+
 
 import {buildMixedBank,mixedGroups,createMixedSession,validMixedSession,mixedSummary,retryMixed} from '../mixed-practice.js';
 const mixedBank=buildMixedBank(atlasModules,questions,sources);

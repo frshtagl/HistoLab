@@ -411,3 +411,6 @@ A browser-local coverage dashboard for all general atlas units: system progress,
 
 ### v1.0.30 — Lymphatic vessels and valves
 Fourteen original diagrams and 16 explained questions, editable PlantUML and source-linked human dermal 3D imaging, precollector and collector ultrastructure, valve phenotypes and lymphedema wall changes. Distinguishes human-specific observations from animal-derived mechanisms.
+
+### v1.0.31 — Original Blender lymphatic valve teaching cutaways
+Three matched rendered views and a silent illustrative valve cycle, with editable Blender source generation and reopen validation. The capillary matrix attachment and two opposite valve configurations are illustrative rather than measured.
