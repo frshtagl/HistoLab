@@ -64,7 +64,8 @@ import {cnsInterfaces} from './modules/cns-interfaces.js';
 import {brainstem} from './modules/brainstem.js';
 import {peripheralNerve} from './modules/peripheral-nerve.js';
 import {deepNuclei} from './modules/deep-nuclei.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei];
+import {hairNail} from './modules/hair-nail.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -78,7 +79,7 @@ export const atlasSections=[
   {id:'endocrine-parathyroid',title:'Parathyroid gland',status:'available',desc:'One unit · cell types, mineral feedback, ectopy and clinical diagnosis',href:'#atlas/endocrine-parathyroid'},
   {id:'endocrine-pineal',title:'Pineal gland',status:'available',desc:'One unit · cellular architecture, concretions, circadian physiology and differential',href:'#atlas/endocrine-pineal'}]},
  {title:'Organ-system atlas',description:'Explore normal tissue architecture organ by organ.',items:[
-  {id:'integument',title:'Integumentary system',status:'available',desc:'One unit · epidermis, appendages and receptors',href:'#atlas/integument'},
+  {id:'integument',title:'Integumentary system',status:'available',desc:'Two units · skin, hair and nail microarchitecture',href:'#atlas/integument'},
   {id:'cardiovascular',title:'Cardiovascular',status:'available',desc:'Three units · vascular walls, microcirculation and heart',href:'#atlas/cardiovascular-vessels'},
   {id:'blood-immune',title:'Blood & lymphoid organs',status:'available',desc:'Six units · blood, marrow, lymph node, spleen, thymus and MALT',href:'#atlas/blood-erythrocytes-granulocytes'},
   {id:'respiratory',title:'Respiratory',status:'available',desc:'Two units · conducting airways, alveoli and pleura',href:'#atlas/respiratory-airways'},

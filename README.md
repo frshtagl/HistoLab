@@ -369,3 +369,6 @@ Fourteen original stations, sixteen explained questions and editable PlantUML. H
 
 ### v1.0.16 — Basal ganglia and thalamus
 14 original identification stations, 16 explained questions, human Golgi, Nissl, AChE and immunohistochemical studies, marker-based compartments, LGN lamination and Huntington disease comparison. Editable PlantUML.
+
+### v1.0.17 — Hair follicles and nail unit
+14 original identification stations; 16 explained MCQs; scalp slides, human hair-cycle and keratin studies, clinical biopsy distinctions, nail matrix, bed and barrier histology. Editable PlantUML.
