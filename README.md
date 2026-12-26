@@ -359,3 +359,7 @@ Fourteen original stations, sixteen explained questions and editable PlantUML ma
 ### v1.0.13 — Meninges and CNS interfaces
 
 Fourteen original stations, sixteen explained MCQs and a PlantUML map covering leptomeninges, dural cleavage, choroid plexus, ventricular ependyma, CSF drainage, differential barrier structure and clinically relevant pathology.
+
+### v1.0.14 — Brainstem microarchitecture
+
+Fourteen original stations, sixteen explained questions and editable PlantUML. Human Nissl, myelin and immunohistochemical atlas data, selected cranial nuclei and fiber systems, pigment-related pathology and fetal development.
