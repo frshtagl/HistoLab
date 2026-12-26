@@ -432,3 +432,6 @@ Two CC BY 3.0 human gastric mucosal panels (Carrasco & Corvalan 2013, Fig 1) wit
 
 ### v1.0.37 — Real small-intestine microscopy comparison
 The authentic practical now includes gastric and small intestinal routes. Two additional individually licensed real fields: Jpogi human duodenal Brunner-gland section (public domain, stain not documented) and CoRus13 terminal ileal H&E biopsy (CC BY-SA 4.0). Six-mark blind scoring emphasizes visible features and biopsy sampling limitations, independent zoom and guided sketching. Source originals archived with both release packages; derivative image license preserved.
+
+### v1.0.38 — Printable atlas workbook
+Build a customized blind paper-based practical using the 112 previously reviewed unlabelled diagrams, or choose guided sketching from all 901 atlas diagrams and 76 general modules. Generates up to 12 unique station pages with matching form code, clear drawing space, printable student and key previews, and separately downloadable self-contained HTML documents. Answer key includes source-linked rubric and interpretation traps. No private textbook material enters workbooks; no study record mutation. Open saved HTML offline and print or save as PDF using browser print.

@@ -896,3 +896,19 @@ for(const s of intestinalSpecimens){
 }
 assert.equal((await worker.fetch(req('/intestinal-practical.js'))).status,200);
 console.log('PASS: intestinal practical graded four-option choices, randomized pair, checksum-verified license-preserved sources and JPEGs.');
+
+import {workbookPools,workbookSelect,workbookCode,workbookMarkup,workbookDocument} from '../atlas-workbook.js';
+const wb=workbookPools(atlasModules);
+assert.equal(wb.blind.length,112);assert.equal(wb.guided.length,901);
+const wrows=workbookSelect(wb,'blind','Gastric architecture',12,()=>.27);
+assert.equal(wrows.length,4);assert.equal(new Set(wrows.map(x=>x.id)).size,4);
+const blank=workbookDocument(wrows,'blind'),key=workbookDocument(wrows,'blind',true),code=workbookCode(wrows,'blind');
+assert.match(blank,new RegExp(code));assert.match(key,new RegExp(code));assert.notEqual(code,workbookCode([...wrows].reverse(),'blind'));
+assert.equal((blank.match(/class="wb-page"/g)||[]).length,4);assert.equal((key.match(/class="wb-page"/g)||[]).length,4);
+for(const q of wrows){assert.ok(!blank.includes(q.title));assert.ok(!blank.includes(q.source));assert.ok(!blank.includes(q.trap));assert.ok(key.includes(q.source));assert.ok(key.includes(q.labelled));}
+assert.ok(!/<script\b|assets\/private-figures|<img\b|<iframe\b/i.test(blank));assert.ok(!/<script\b|assets\/private-figures|<img\b|<iframe\b/i.test(key));
+const wg=workbookSelect(wb,'guided','digestive-small-intestine',4,()=>.27);assert.equal(wg.length,4);assert.ok(wg.every(q=>q.groupId==='digestive-small-intestine'));
+assert.ok(wg.every(q=>workbookMarkup(wg,'guided').includes(q.picture)));
+assert.equal(workbookSelect(wb,'blind','all',12).length,12);assert.throws(()=>workbookSelect(wb,'blind','all',13));assert.throws(()=>workbookSelect(wb,'wrong','all',4));
+assert.equal((await worker.fetch(req('/atlas-workbook.js'))).status,200);
+console.log('PASS: printable workbook 112 blind/901 guided diagrams, unique scoped selection, matching keys, no answer leakage or private assets, self-contained offline HTML.');
