@@ -68,7 +68,8 @@ import {hairNail} from './modules/hair-nail.js';
 import {synovialJoint} from './modules/synovial-joint.js';
 import {larynx} from './modules/larynx.js';
 import {disc} from './modules/disc.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc];
+import {nasal} from './modules/nasal.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -87,7 +88,7 @@ export const atlasSections=[
   {id:'integument',title:'Integumentary system',status:'available',desc:'Two units · skin, hair and nail microarchitecture',href:'#atlas/integument'},
   {id:'cardiovascular',title:'Cardiovascular',status:'available',desc:'Three units · vascular walls, microcirculation and heart',href:'#atlas/cardiovascular-vessels'},
   {id:'blood-immune',title:'Blood & lymphoid organs',status:'available',desc:'Six units · blood, marrow, lymph node, spleen, thymus and MALT',href:'#atlas/blood-erythrocytes-granulocytes'},
-  {id:'respiratory',title:'Respiratory',status:'available',desc:'Three units · airways, alveoli, pleura and vocal fold',href:'#atlas/respiratory-airways'},
+  {id:'respiratory',title:'Respiratory',status:'available',desc:'Four units · nasal mucosa, airways, alveoli and vocal fold',href:'#atlas/respiratory-airways'},
   {id:'digestive',title:'Digestive tract',status:'available',desc:'Five units · oral cavity, esophagus, stomach, small and large intestine',href:'#atlas/digestive-stomach'},
   {id:'accessory-digestive',title:'Digestive glands',status:'available',desc:'Three units · salivary, hepatobiliary and pancreas',href:'#atlas/digestive-salivary'},
   {id:'urinary',title:'Urinary',status:'available',desc:'Four units · renal architecture, filtration, tubules and urinary outflow',href:'#atlas/urinary-kidney'},

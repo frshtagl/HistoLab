@@ -198,7 +198,7 @@ assert.deepEqual(recallQueue(recall,dates,'all','due',5,time),[0,4,5,6,7]);asser
 
 import {atlasSections,atlasModules,findAtlasModule} from '../atlas-catalogue.js';
 import {epitheliumGraphic} from '../modules/epithelium-graphics.js';
-assert.equal(atlasModules.length,69);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
+assert.equal(atlasModules.length,70);const epithelial=findAtlasModule('epithelium');assert.equal(epithelial.patterns.length,7);assert.equal(epithelial.questions.length,8);assert.equal(epithelial.reading.length,4);assert.equal(new Set(epithelial.patterns.map(p=>p.id)).size,7);assert.equal(new Set(epithelial.questions.map(q=>q.id)).size,8);
 for(const p of epithelial.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/histologyguide\.com\/slideview\//);assert.match(epitheliumGraphic(p.id),/<svg.*role="img"/);assert.ok(!epitheliumGraphic(p.id).includes('<script'))}
 for(const q of epithelial.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&epithelial.patterns.some(p=>p.id===q.pattern))}
 assert.equal(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='available').length,21);assert.ok(atlasSections.flatMap(s=>s.items).filter(x=>x.status==='planned').every(x=>!x.href));for(const f of ['atlas-catalogue.js','atlas-view.js','modules/epithelium.js','modules/epithelium-graphics.js','diagrams/epithelium-classification.svg','diagrams/epithelium-classification.puml'])assert.equal((await worker.fetch(req('/'+f))).status,200);
@@ -704,6 +704,15 @@ assert.match(await readFile(new URL('../diagrams/disc-classification.svg',import
 const sixtynine={...sixtyeight,atlasProgress:{...sixtyeight.atlasProgress,'musculoskeletal-disc':{reviewed:['overview','outer'],attempts:1,best:16,last:16}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(sixtynine,newCatalogue,123456)),newCatalogue).study,sixtynine);console.log('PASS: fourteen disc stations, sixteen explained questions, authentic microscopy and human molecular evidence, editable PlantUML and independent progress.');
 
 for(const r of discUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
+
+const nasalUnit=findAtlasModule('respiratory-nasal');assert.equal(nasalUnit.patterns.length,14);assert.equal(nasalUnit.questions.length,16);assert.equal(nasalUnit.reading.length,4);assert.equal(new Set(nasalUnit.questions.map(q=>q.id)).size,16);assert.equal(new Set(nasalUnit.patterns.map(p=>nasalUnit.graphic(p.id))).size,14);
+for(const p of nasalUnit.patterns){assert.equal(p.points.length,3);assert.match(p.url,/^https:\/\/(medcell\.org\/histology\/sensory_systems_lab\/olfactory_epithelium\.php|(?:www\.)?histologyguide\.com\/(slideview|EM-view)\/|vmicro\.iusm\.iu\.edu\/(virtual_h|hs_vm)\/|pubmed\.ncbi\.nlm\.nih\.gov\/|digitalhistology\.org\/organs-systems\/digestive\/oral-cavity\/tooth\/|histology\.leeds\.ac\.uk\/home\/oral\/mouth\/|pmc\.ncbi\.nlm\.nih\.gov\/articles\/|tales\.nmc\.unibas\.ch\/en\/histologie-12\/|otopathology\.umn\.edu\/otitis-media|webpath\.med\.utah\.edu\/(HISTHTML\/NORMAL|RENAHTML)\/)/);assert.match(nasalUnit.graphic(p.id),/<svg.*role="img"/);assert.ok(findStudyItems(index,p.title,'Atlas modules').some(x=>x.href==='#atlas/respiratory-nasal/'+p.id))}
+for(const q of nasalUnit.questions){assert.equal(q.options.length,4);assert.equal(q.why.length,4);assert.ok(q.correct>=0&&q.correct<4&&nasalUnit.patterns.some(p=>p.id===q.pattern))}
+for(const f of ['modules/nasal.js','modules/nasal-graphics.js','diagrams/nasal-classification.puml','diagrams/nasal-classification.svg'])assert.equal((await worker.fetch(req('/'+f))).status,200);
+assert.match(await readFile(new URL('../diagrams/nasal-classification.svg',import.meta.url),'utf8'),/data-diagram-type="MINDMAP"/);
+const seventy={...sixtynine,atlasProgress:{...sixtynine.atlasProgress,'respiratory-nasal':{reviewed:['turbinate','regional'],attempts:1,best:16,last:16}}};assert.deepEqual(parseStudyBackup(JSON.stringify(makeStudyBackup(seventy,newCatalogue,123456)),newCatalogue).study,seventy);console.log('PASS: fourteen nasal stations, sixteen explained questions, authentic microscopy and human molecular evidence, editable PlantUML and independent progress.');
+
+for(const r of nasalUnit.related){assert.ok(Array.isArray(r)&&r.length===2&&r[1].startsWith('#atlas/'));assert.ok(findAtlasModule(r[1].slice(7)))}
 
 import {buildMixedBank,mixedGroups,createMixedSession,validMixedSession,mixedSummary,retryMixed} from '../mixed-practice.js';
 const mixedBank=buildMixedBank(atlasModules,questions,sources);

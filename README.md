@@ -387,3 +387,6 @@ Fourteen original histology stations and sixteen explained questions covering an
 
 ### v1.0.22 — Atlas visual listening tours
 Continuous local-only TTS tours across every general atlas module, with active anatomical diagram, station navigation, playback speed and pause/resume, visible identification points and source-linked downloadable unit transcripts. No new questions or duplicated teaching content. Thyroid listening studio retained.
+
+### v1.0.23 — Nasal respiratory mucosa and sinuses
+Fourteen source-linked stations and sixteen explained questions on turbinate, septal swell body, sinus epithelium, vascular/glandular architecture, rare epithelial populations, inflammatory polyps and nasal ciliary ultrastructure. Includes visual listening tours and editable PlantUML.
