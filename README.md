@@ -375,3 +375,6 @@ Fourteen original stations, sixteen explained questions and editable PlantUML. H
 
 ### v1.0.18 — Synovial joints and entheses
 14 original stations, 16 explained MCQs, human synovial markers, meniscus vascularity, osteochondral junction, attachments, bursae and OA/RA/PRG4 correlations. Editable PlantUML.
+
+### v1.0.19 — Specialized vocal fold histology
+14 original stations, 16 explained MCQs; human epithelial anchorage, layered ECM, maculae flavae, microvascular and developmental microscopy, benign lesions. Editable PlantUML.
