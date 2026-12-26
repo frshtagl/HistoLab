@@ -399,3 +399,6 @@ Practical-style identification from a curated set of existing original diagrams,
 
 ### v1.0.26 — Human pancreatic islet microenvironment
 Fourteen original advanced visual stations and sixteen explained MCQs on endocrine plate organization, regional PP cells, fetal clusters, immunoelectron microscopy, beta-cell polarity and multiple vascular contacts, double basement membranes, neurovascular and paracrine signaling, insulitis, amyloid and vascular remodeling. Primary human tissue studies, editable PlantUML and visual listening included.
+
+### v1.0.27 — Comparative Histology Lab
+Compare any pair of 845 original illustrated stations with independent organ/station selectors and twenty curated practical differentials, including stomach regions, glands, urinary vs male genital tract and ovarian follicle stages. Swap panels, collapse ID notes, retain a deep link and download a two-station source-linked worksheet. Images are schematic rather than scale-matched micrographs.

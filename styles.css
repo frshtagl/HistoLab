@@ -278,3 +278,14 @@
 .spotter-image svg{display:block;width:100%;height:auto;max-height:480px;object-fit:contain}
 .mixed-question .spotter-image{margin-top:20px;margin-bottom:24px}
 .mixed-question .answer{overflow-wrap:anywhere;white-space:normal}
+/* Comparative histology: two independent, responsive visual stations. */
+.compare-controls{display:grid;gap:16px}.compare-controls label{display:grid;gap:6px;font-weight:650;min-width:0}
+.compare-controls select{width:100%;min-width:0;padding:12px;border-radius:11px;border:1px solid var(--line);background:var(--card);color:var(--text);font:inherit}
+.compare-select-grid,.compare-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+.compare-picker{display:grid;gap:12px;padding:14px;border:1px solid var(--line);border-radius:14px;min-width:0}
+.compare-picker .pill{justify-self:start}.compare-grid{align-items:start}.compare-panel{min-width:0}.compare-panel h2{overflow-wrap:anywhere}
+.compare-art{width:100%;background:#fff8f3;border-radius:14px;overflow:hidden;border:1px solid var(--line);padding:10px;display:flex;align-items:center;justify-content:center;min-height:150px;aspect-ratio:320/190}
+.compare-art svg{display:block;max-height:100%;width:100%;height:auto}
+.compare-caption{font-size:.8rem;line-height:1.45}.compare-panel summary{font-weight:700;cursor:pointer;line-height:1.4;margin-bottom:12px}
+.compare-focus p{font-size:1.12rem;line-height:1.6;margin-bottom:0}
+@media(max-width:680px){.compare-select-grid,.compare-grid{grid-template-columns:1fr}.compare-art{min-height:0}.compare-actions{align-items:stretch}.compare-actions button{width:100%}}

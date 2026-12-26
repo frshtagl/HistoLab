@@ -776,3 +776,12 @@ const spotScoped=createSpotterSession(sbank,{group:'Ovarian follicles',size:20,m
 assert.equal(validSpotterSession({...ss,items:[ss.items[0],ss.items[0]]},sbank),false);assert.equal(validSpotterSession({...ss,items:[{...ss.items[0],order:[0,0,1,2]}]},sbank),false);
 assert.equal((await worker.fetch(req('/visual-spotter.js'))).status,200);
 console.log('PASS: curated unlabelled schematic recall bank, no source text/answer aria leakage, balanced sessions, scoped questions, answer permutation, result and retry.');
+
+import {buildComparisonIndex,comparisonPresets,resolveComparison,comparisonHash,comparisonNotes} from '../atlas-compare.js';
+const ciBank=buildComparisonIndex(atlasModules),ciPresets=comparisonPresets(ciBank);
+assert.equal(ciBank.size,atlasModules.reduce((n,m)=>n+m.patterns.length,0));assert.equal(ciPresets.length,20);
+for(const p of ciPresets){const [a,b]=resolveComparison(ciBank,p.a,p.b);assert.notEqual(a.id,b.id);assert.equal(a.id,p.a);assert.equal(b.id,p.b);assert.equal(comparisonHash(a,b),'#atlas/compare/'+p.a+'/'+p.b);const n=comparisonNotes(a,b,p.focus);assert.ok(n.includes(a.pattern.title)&&n.includes(b.pattern.title)&&n.includes(a.pattern.url)&&n.includes(b.pattern.url)&&n.includes(p.focus));for(let x of [a,b])assert.ok(x.module.graphic(x.pattern.id).startsWith('<svg'))}
+let [compA,compB]=resolveComparison(ciBank,'missing','missing');assert.ok(compA&&compB&&compA.id!==compB.id);
+[compA,compB]=resolveComparison(ciBank,'digestive-stomach/fundus','digestive-stomach/fundus');assert.equal(compA.id,'digestive-stomach/fundus');assert.ok(compB.id.startsWith('digestive-stomach/')&&compB.id!==compA.id);
+assert.equal((await worker.fetch(req('/atlas-compare.js'))).status,200);
+console.log('PASS: atlas-wide comparison index, twenty curated differentials, deep links, distinct-station fallback and source-linked worksheet.');
