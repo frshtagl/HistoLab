@@ -1,0 +1,29 @@
+@startmindmap
+skinparam backgroundColor transparent
+skinparam defaultFontName SansSerif
+* Cerebellar histology
+** Folia and lamination
+*** Molecular neuropil
+*** Purkinje row
+*** Granular layer
+*** Central white matter
+** Excitatory pathways
+*** Mossy rosette → granule dendrites
+*** Granule axon → parallel fibers
+*** Inferior olive → climbing fibers
+** Inhibition
+*** Stellate / basket → Purkinje
+*** Golgi → granule
+*** Purkinje → cerebellar / vestibular nuclei
+** Glia
+*** Bergmann radial processes
+*** White-matter oligodendroglia
+** Development
+*** Rhombic lip → external granular layer
+*** Inward migration → internal granular layer
+*** Regional timing and transient strata
+** Practical interpretation
+*** Nissl / Golgi / immunohistochemistry
+*** Purkinje loss and gliosis
+*** Human morphological variation
+@endmindmap

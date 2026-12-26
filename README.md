@@ -341,3 +341,6 @@ Fourteen original stations and sixteen explained MCQs cover crown/root architect
 
 ### v1.0.8 — Odontogenesis
 Fourteen original developmental stations and sixteen explained MCQs cover dental lamina, bud/cap/bell, epithelial layers, reciprocal differentiation, matrix apposition, Tomes processes, HERS, cementogenesis, furcation, eruption, primary root resorption and enamel defects. Institution-linked sections, human evidence and editable PlantUML; distinct from mature dental histology.
+
+### v1.0.9 — Cerebellar cytoarchitecture
+Fourteen original stations and sixteen explained MCQs cover folia, cortical layers, Purkinje dendrites and human variation, interneurons, granule fibers, glomeruli, climbing and mossy inputs, Bergmann glia, deep nuclei, fetal histogenesis, stains and pathology. Comparative specimens and primary human evidence are explicitly separated. Editable PlantUML and independent study progress.
