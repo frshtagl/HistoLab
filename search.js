@@ -12,10 +12,39 @@ const categories=['Atlas modules','Reading','Diagrams','Textbook figures','Micro
 export const studyCategories=categories;
 export function buildStudyIndex(c){
  const rows=[];
- const add=(id,category,title,context,preview,terms,href,external=false)=>{
-  rows.push({id,category,title,context,preview,href,external,fields:[normalizeStudyText(title),normalizeStudyText(context),normalizeStudyText(preview),normalizeStudyText(terms)]});
+ const add=(id,category,title,context,preview,terms,href,external=false,scope='thyroid')=>{
+  rows.push({id,category,title,context,preview,href,external,scope,fields:[normalizeStudyText(title),normalizeStudyText(context),normalizeStudyText(preview),normalizeStudyText(terms)]});
  };
- atlasModules.forEach(m=>{add('atlas:'+m.id,'Atlas modules',m.title,m.stage,m.description,m.objectives.join(' '),'#atlas/'+m.id);m.patterns.forEach(p=>add('atlas:'+m.id+':'+p.id,'Atlas modules',p.title,m.title+' · '+p.tag,p.role,p.sites+' '+p.points.join(' '),'#atlas/'+m.id+'/'+p.id));});
+ // Index real destinations instead of duplicating lesson data or revealing MCQ answers.
+ const atlasAdd=(...args)=>add(...args.slice(0,7),args[7]??false,'general');
+ atlasModules.forEach(m=>{
+  const base='#atlas/'+m.id,key='atlas:'+m.id;
+  atlasAdd(key,'Atlas modules',m.title,m.group,m.description,m.objectives.join(' '),base);
+  m.patterns.forEach(p=>{
+   atlasAdd(key+':'+p.id,'Atlas modules',p.title,m.title+' · '+p.tag,p.role,p.sites+' '+p.points.join(' '),base+'/'+p.id);
+   atlasAdd(key+':listen:'+p.id,'Listening',p.title,m.title+' · visual listening tour',p.role,p.sites+' '+p.points.join(' '),'#atlas/listen/'+m.id+'/'+p.id);
+  });
+  m.reading.forEach(([title,body],i)=>atlasAdd(key+':read:'+i,'Reading',title,m.title,body,'',base+'/reading-'+i));
+  atlasAdd(key+':concept-map','Diagrams',m.diagram.title,m.title+' · editable PlantUML',m.diagram.alt,'mind map flowchart classification',base+'/concept-map');
+  m.questions.forEach(q=>atlasAdd(key+':question:'+q.id,'MCQs',q.q,m.title,'Practice this question without revealing the answer.','',base+'/question-'+q.id));
+  m.sources.forEach(([title,url],i)=>atlasAdd(key+':source:'+i,'Sources',title,m.title,'Open the cited specimen or research source.','',url,true));
+  (m.models?.items||[]).forEach((v,i)=>atlasAdd(key+':model:'+i,'3D and motion',v.title,m.title+' · original Blender cutaway',v.caption,v.alt,base+'/model-'+i));
+  if(m.models?.motion)atlasAdd(key+':motion','3D and motion',m.models.motion.title,m.title+' · original Blender animation',m.models.motion.caption,'motion animation',base+'/models');
+ });
+ [
+  ['gastric','Gastric micrograph practical','Human fundic and antral mucosa · A/B identification','fundus antrum pyloric gastric gland stomach',' #atlas/micrographs'],
+  ['intestinal','Small-intestine micrograph practical','Human duodenum and terminal ileum · A/B identification','Brunner glands Peyer patches villi small intestine','#atlas/micrographs/intestine'],
+  ['large-intestine','Large-intestine micrograph practical','Human colon and appendix · A/B identification','crypt lymphoid follicle colon appendix','#atlas/micrographs/large-intestine']
+ ].forEach(([id,title,context,terms,url])=>atlasAdd('atlas:micrographs:'+id,'Microscopy',title,context,'Compare two authentic human micrographs; submit before revealing feedback.',terms,url.trim()));
+ [
+  ['spotter','Visual spotter','Blind original schematic identification and practical grading','#atlas/spotter'],
+  ['recall','Spaced visual recall','Review unlabelled diagrams using Again, Hard and Good scheduling','#atlas/recall'],
+  ['compare','Comparative histology lab','Compare any two original atlas diagrams side by side','#atlas/compare'],
+  ['workbook','Printable histology workbook','Create guided or blind sketch worksheets and separate answer keys','#atlas/workbook'],
+  ['progress','Atlas progress dashboard','Review local learning progress and export a record','#atlas/progress'],
+  ['practice','Mixed question practice','Practice MCQs across human histology units','#atlas/practice']
+ ].forEach(([id,title,preview,url])=>atlasAdd('atlas:tool:'+id,id==='compare'?'Comparisons':'Atlas modules',title,'Atlas study tools',preview,'',url));
+
  studyPaths.forEach(p=>add('path:'+p.id,'Reading',p.title,'Guided study path · '+p.minutes+' min suggested',p.summary,p.steps.map(s=>s.title).join(' '),'#learn/paths/'+p.id));
  c.courseUnits.forEach(u=>u.sections.forEach(([title,body],i)=>add('unit:'+u.id+':'+i,'Reading',title,u.title,body,u.objectives.join(' '),'#learn/'+u.id+'/'+i)));
  c.maps.forEach(m=>add('map:'+m.id,'Diagrams',m.title,'Interactive concept map',m.summary,m.nodes.map(n=>n.slice(1,3).join(' ')).join(' '),'#mind/'+m.id));
@@ -47,7 +76,7 @@ export function buildStudyIndex(c){
  c.sources.forEach(([id,title,href])=>add('source:'+id,'Sources',title,'Scientific reference','Open the original source or bibliographic record.','',href,true));
  return rows;
 }
-export function findStudyItems(index,query,category='all'){
+export function findStudyItems(index,query,category='all',scope='all'){
  let norm=normalizeStudyText(String(query??'').slice(0,150));
  // Join common anatomical variants without broadening a term into an unrelated one.
  const aliases={'hurthle':'oncocytic','hurtle':'oncocytic','thyrotropin':'tsh','calcitonin cells':'c cells'};
@@ -59,6 +88,7 @@ export function findStudyItems(index,query,category='all'){
  const result=[];
  for(const row of index){
   if(category!=='all'&&row.category!==category)continue;
+  if(scope!=='all'&&row.scope!==scope)continue;
   let best=0;
   for(const alt of new Set(alternatives)){
    const tokens=alt.split(' ').filter(Boolean),[title,context,preview,terms]=row.fields;

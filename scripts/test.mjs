@@ -70,8 +70,8 @@ console.log('PASS: all 30 listening sections have an accessible visual companion
 import {buildStudyIndex,findStudyItems,studySnippet,studyCategories,normalizeStudyText} from '../search.js';
 import * as searchContent from '../content.js';
 const index=buildStudyIndex({...searchContent,transportStages,sketchfabModels,figureComparisons});assert.ok(index.length>200);assert.equal(new Set(index.map(r=>r.id)).size,index.length);assert.equal(studyCategories.length,11);assert.equal(normalizeStudyText('HÜrthle—C cells'),'hurthle c cells');
-for(const r of index){assert.ok(r.href.startsWith('#')||r.href.startsWith('https://'));assert.ok(r.title.length);assert.ok(studyCategories.includes(r.category));if(r.category==='MCQs'){const q=questions.find(q=>'question:'+q[0]===r.id);assert.equal(r.title,q[1]);assert.equal(r.fields[3],'');assert.equal(r.preview,'Practice this question without revealing the answer.');assert.equal(r.href,'#quiz/question/'+q[0])}}
-assert.equal(index.filter(r=>r.category==='MCQs').length,questions.length);assert.equal(index.filter(r=>r.category==='Textbook figures').length,textbookFigures.length);assert.equal(index.filter(r=>r.category==='Listening').length,listeningLessons.reduce((n,l)=>n+l.parts.length,0));
+for(const r of index){assert.ok(r.href.startsWith('#')||r.href.startsWith('https://'));assert.ok(r.title.length);assert.ok(studyCategories.includes(r.category));if(r.category==='MCQs'&&r.scope==='thyroid'){const q=questions.find(q=>'question:'+q[0]===r.id);assert.equal(r.title,q[1]);assert.equal(r.fields[3],'');assert.equal(r.preview,'Practice this question without revealing the answer.');assert.equal(r.href,'#quiz/question/'+q[0])}}
+assert.equal(index.filter(r=>r.category==='MCQs').length,questions.length+atlasModules.reduce((n,m)=>n+m.questions.length,0));assert.equal(index.filter(r=>r.category==='Textbook figures').length,textbookFigures.length);assert.equal(index.filter(r=>r.category==='Listening').length,listeningLessons.reduce((n,l)=>n+l.parts.length,0)+atlasModules.reduce((n,m)=>n+m.patterns.length,0));
 assert.equal(findStudyItems(index,'21.17')[0].id,'figure:r2117');assert.equal(findStudyItems(index,'21.17','Textbook figures')[0].id,'figure:r2117');assert.ok(findStudyItems(index,'megalin','Listening').some(r=>r.id==='listen:ultrastructure:1'));assert.ok(findStudyItems(index,'Hurt hle').length>0);assert.ok(findStudyItems(index,'Hürthle').length>0);assert.ok(findStudyItems(index,'hurthle').some(r=>r.category==='Reading'));assert.ok(findStudyItems(index,'T4').length>0);assert.ok(!findStudyItems(index,'C cells').some(r=>r.id==='question:t65'));assert.equal(findStudyItems(index,'<script>zzzz</script>').length,0);assert.equal(findStudyItems(index,'').length,0);assert.ok(studySnippet(index.find(r=>r.category==='Reading'),'colloid').length<=192);assert.equal((await worker.fetch(new Request('http://127.0.0.1:8787/search.js'))).status,200);
 console.log('PASS: local study search index, diacritics, short tokens, edition-specific figure matching and MCQ spoiler prevention.');
 
@@ -117,7 +117,7 @@ assert.throws(()=>sketchfabEmbedURL('https://example.com'));assert.equal(findSke
 assert.equal((await worker.fetch(new Request('http://127.0.0.1:8787/sketchfab-models.js'))).status,200);
 console.log('PASS: five verified Sketchfab model IDs, allowlisted opt-in embeds, no external scripts or expanded connect-src.');
 
-assert.equal(index.filter(r=>r.category==='3D and motion').length,17);assert.equal(index.filter(r=>r.category==='Comparisons').length,10);assert.ok(findStudyItems(index,'Blender','3D and motion').some(r=>r.href==='#slide/3d'));assert.equal(findStudyItems(index,'Sketchfab','3D and motion').length,5);assert.ok(findStudyItems(index,'NIS','3D and motion').some(r=>r.href==='#slide/transport-motion/uptake'));assert.ok(findStudyItems(index,'21.17','Comparisons').some(r=>r.href==='#mind/figure-compare/hormone-trafficking'));for(const p of figureComparisons){const r=index.find(r=>r.id==='figure-compare:'+p.id);assert.equal(r.preview,p.prompt);assert.ok(!r.fields.some(f=>f.includes(normalizeStudyText(p.takeaway))))}console.log('PASS: 27 advanced visual search entries, direct deep links, source/model terms and comparison-answer spoiler prevention.');
+assert.equal(index.filter(r=>r.category==='3D and motion'&&r.scope==='thyroid').length,17);assert.equal(index.filter(r=>r.category==='Comparisons'&&r.scope==='thyroid').length,10);assert.ok(findStudyItems(index,'Blender','3D and motion').some(r=>r.href==='#slide/3d'));assert.equal(findStudyItems(index,'Sketchfab','3D and motion').length,5);assert.ok(findStudyItems(index,'NIS','3D and motion').some(r=>r.href==='#slide/transport-motion/uptake'));assert.ok(findStudyItems(index,'21.17','Comparisons').some(r=>r.href==='#mind/figure-compare/hormone-trafficking'));for(const p of figureComparisons){const r=index.find(r=>r.id==='figure-compare:'+p.id);assert.equal(r.preview,p.prompt);assert.ok(!r.fields.some(f=>f.includes(normalizeStudyText(p.takeaway))))}console.log('PASS: 27 advanced visual search entries, direct deep links, source/model terms and comparison-answer spoiler prevention.');
 
 import {paraLandmarks,paraChecks} from '../para-anatomy.js';
 assert.equal(paraLandmarks.length,4);assert.equal(new Set(paraLandmarks.map(f=>f.id)).size,4);assert.ok(paraLandmarks.every(f=>f.x>0&&f.x<100&&f.y>0&&f.y<100&&f.description.length>50));for(const q of paraChecks){assert.equal(q.options.length,3);assert.ok(q.options[q.correct]&&q.why.length>30)};assert.equal(paraChecks.length,2);assert.equal((await worker.fetch(new Request('http://127.0.0.1:8787/assets/3d/parathyroid.jpg'))).headers.get('Content-Type'),'image/jpeg');assert.ok(findStudyItems(index,'parathyroid','3D and motion').some(r=>r.href==='#slide/3d/parathyroid'));console.log('PASS: original parathyroid render, projected landmarks, two practical checks and direct searchable route.');
@@ -980,3 +980,21 @@ for(const specimen of largeIntestineSpecimens){
 }
 assert.equal((await worker.fetch(req('/large-intestine-practical.js'))).status,200);
 console.log('PASS: human colon and appendix microscopy pair, blind randomized order, full/wrong/blank grades, linked original JPEG checksums and licensed runtime versions.');
+
+const globalEntries=new Map(index.map(r=>[r.id,r]));
+for(const m of atlasModules){
+ const base='atlas:'+m.id,route='#atlas/'+m.id;
+ for(const q of m.questions){const r=globalEntries.get(base+':question:'+q.id);assert.equal(r.title,q.q);assert.equal(r.fields[3],'');assert.equal(r.preview,'Practice this question without revealing the answer.');assert.equal(r.href,route+'/question-'+q.id);assert.equal(r.scope,'general')}
+ for(const p of m.patterns){assert.equal(globalEntries.get(base+':listen:'+p.id).href,'#atlas/listen/'+m.id+'/'+p.id)}
+ for(const [i,[title,body]] of m.reading.entries()){const r=globalEntries.get(base+':read:'+i);assert.equal(r.preview,body);assert.equal(r.href,route+'/reading-'+i)}
+ assert.equal(globalEntries.get(base+':concept-map').href,route+'/concept-map');
+ for(const [i,[title,url]] of m.sources.entries()){const r=globalEntries.get(base+':source:'+i);assert.equal(r.href,url);assert.ok(r.external)}
+ for(const [i,v] of (m.models?.items||[]).entries()){assert.equal(globalEntries.get(base+':model:'+i).href,route+'/model-'+i)}
+}
+assert.ok(findStudyItems(index,'podocyte','MCQs','general').length>0);
+assert.equal(findStudyItems(index,'podocyte','MCQs','thyroid').length,0);
+assert.ok(findStudyItems(index,'Pacinian','3D and motion','general').length>0);
+assert.ok(findStudyItems(index,'appendix','Microscopy','general').some(x=>x.href==='#atlas/micrographs/large-intestine'));
+assert.ok(findStudyItems(index,'21.17','Textbook figures','thyroid').length>0);
+assert.equal(findStudyItems(index,'21.17','Textbook figures','general').length,0);
+console.log('PASS: '+index.length+' unique atlas-wide search rows, exact reading/map/model/listening/question routes, all general MCQ stems without answers or rationales, and scope isolation.');

@@ -351,3 +351,5 @@
 .ar-import{display:grid;gap:6px;min-width:0;max-width:100%;font-size:14px}
 .ar-import input{max-width:100%;min-width:0}
 @media(max-width:420px){.ar-ratings{gap:5px}.ar-ratings button{padding:8px 4px}.ar-card{padding:12px}}
+
+.search-scope{width:100%;max-width:340px;padding:10px 12px;margin:0 0 14px;border:1px solid var(--line);border-radius:12px;background:var(--card);color:var(--text);font:inherit;min-height:44px}.search-result h3{overflow-wrap:anywhere}.search-result small{overflow-wrap:anywhere}
