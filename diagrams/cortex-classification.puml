@@ -1,0 +1,27 @@
+@startmindmap
+skinparam backgroundColor transparent
+skinparam defaultFontName SansSerif
+* Cerebral neocortex
+** Laminar organization
+*** I molecular
+*** II external granular
+*** III external pyramidal
+*** IV internal granular
+*** V internal pyramidal
+*** VI multiform
+** Regional specialization
+*** Motor · agranular / deep Betz cells
+*** Visual · granular / stria of Gennari
+** Microarchitecture
+*** Pyramidal dendrites and axon
+*** GABAergic interneurons
+*** Neuropil / synapses
+*** Radial and tangential fibers
+** Development
+*** Ventricular radial glia
+*** Inner / outer SVZ
+*** Cortical plate · inside-out projection neurons
+** Histopathology
+*** Dysplasia · integrated ILAE criteria
+*** Laminar injury and gliosis
+@endmindmap
