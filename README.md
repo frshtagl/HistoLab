@@ -408,3 +408,6 @@ Fourteen original human-evidence-informed visual stations, 16 explained MCQs, ed
 
 ### v1.0.29 — Atlas learning dashboard
 A browser-local coverage dashboard for all general atlas units: system progress, unit filters, latest and best quiz scores, actionable next-station suggestions, CSV revision report and link to portable JSON backup. Existing progress data is unchanged. No score prediction or claims of mastery.
+
+### v1.0.30 — Lymphatic vessels and valves
+Fourteen original diagrams and 16 explained questions, editable PlantUML and source-linked human dermal 3D imaging, precollector and collector ultrastructure, valve phenotypes and lymphedema wall changes. Distinguishes human-specific observations from animal-derived mechanisms.
