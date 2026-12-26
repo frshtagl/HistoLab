@@ -429,3 +429,6 @@ Two CC BY 3.0 human gastric mucosal panels (Carrasco & Corvalan 2013, Fig 1) wit
 
 ### v1.0.36 — Human cutaneous sensory microanatomy
 14 original visual stations and 16 explained questions on human Merkel and Meissner interfaces, Pacinian molecular compartments, sparse Ruffini profiles, developmental detection of PIEZO2, synaptophysin, ageing and human genetic evidence. Source-linked visual listening and editable PlantUML mind map. Marker localization is not equivalent to tested function.
+
+### v1.0.37 — Real small-intestine microscopy comparison
+The authentic practical now includes gastric and small intestinal routes. Two additional individually licensed real fields: Jpogi human duodenal Brunner-gland section (public domain, stain not documented) and CoRus13 terminal ileal H&E biopsy (CC BY-SA 4.0). Six-mark blind scoring emphasizes visible features and biopsy sampling limitations, independent zoom and guided sketching. Source originals archived with both release packages; derivative image license preserved.

@@ -877,3 +877,22 @@ for(const s of gastricSpecimens){
 }
 assert.equal((await worker.fetch(req('/gastric-practical.js'))).status,200);
 console.log('PASS: genuine H&E blind order, complete/wrong/blank grading, byte-verified licensed source PNGs and runtime JPEGs.');
+
+import {intestinalSpecimens,intestinalOrder,intestinalGrade} from '../intestinal-practical.js';
+assert.equal(intestinalSpecimens.length,2);
+for(const random of [()=>0,()=>.99]){
+ const order=intestinalOrder(random);assert.notEqual(order[0].id,order[1].id);
+ assert.equal(intestinalGrade(order,[{},{}]).answered,0);
+ const correct=order.map(({region,feature,context})=>({region,feature,context}));
+ assert.deepEqual([intestinalGrade(order,correct).correct,intestinalGrade(order,correct).answered],[6,6]);
+ const wrong=[{region:1,feature:2,context:2},{region:3,feature:3,context:3}];
+ assert.deepEqual([intestinalGrade(order,wrong).correct,intestinalGrade(order,wrong).answered],[0,6]);
+ assert.equal(intestinalGrade(order,[{region:4},{}]).answered,0);
+}
+for(const s of intestinalSpecimens){
+ assert.match(s.file,/^assets\/micrographs\/intestinal-0[12]\.jpg$/);
+ for(const [file,hash] of [[s.file,s.sha256],[s.original,s.originalSha256]])assert.equal(gastricHash('sha256').update(await gastricRead(file)).digest('hex'),hash);
+ const response=await worker.fetch(req('/'+s.file));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/image\/jpeg/);
+}
+assert.equal((await worker.fetch(req('/intestinal-practical.js'))).status,200);
+console.log('PASS: intestinal practical graded four-option choices, randomized pair, checksum-verified license-preserved sources and JPEGs.');
