@@ -847,3 +847,24 @@ assert.match(progressReport(dashRows),/"Not attempted"/);
 assert.equal(JSON.stringify(dashboardState),originalDashboard);
 assert.equal((await worker.fetch(req('/atlas-progress.js'))).status,200);
 console.log('PASS: atlas coverage dashboard, validated local records, filters, latest scores, actionable nonduplicative suggestions, CSV, no data mutation.');
+
+import {gastricSpecimens,gastricOrder,gastricGrade} from '../gastric-practical.js';
+import {createHash as gastricHash} from 'node:crypto';
+import {readFile as gastricRead} from 'node:fs/promises';
+assert.equal(gastricSpecimens.length,2);
+for(const random of [()=>0,()=>.99]){
+ const order=gastricOrder(random);assert.notEqual(order[0].id,order[1].id);
+ assert.equal(gastricGrade(order,[{},{}]).answered,0);
+ let correct=order.map(({region,pits,glands})=>({region,pits,glands}));
+ assert.deepEqual([gastricGrade(order,correct).correct,gastricGrade(order,correct).answered],[6,6]);
+ let wrong=correct.map(x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[k,1-v])));
+ assert.deepEqual([gastricGrade(order,wrong).correct,gastricGrade(order,wrong).answered],[0,6]);
+ assert.equal(gastricGrade(order,[{region:3},{}]).answered,0);
+}
+for(const s of gastricSpecimens){
+ assert.match(s.file,/^assets\/micrographs\/gastric-0[12]\.jpg$/);
+ for(const [file,hash] of [[s.file,s.sha256],[s.original,s.originalSha256]])assert.equal(gastricHash('sha256').update(await gastricRead(file)).digest('hex'),hash);
+ const image=await worker.fetch(req('/'+s.file));assert.equal(image.status,200);assert.match(image.headers.get('content-type'),/image\/jpeg/);
+}
+assert.equal((await worker.fetch(req('/gastric-practical.js'))).status,200);
+console.log('PASS: genuine H&E blind order, complete/wrong/blank grading, byte-verified licensed source PNGs and runtime JPEGs.');

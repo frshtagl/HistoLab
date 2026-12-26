@@ -423,3 +423,6 @@ Fourteen advanced stations and sixteen explained questions on human fixation-sen
 
 ### v1.0.34 — Expanded visual spotter practical
 Doubles the curated blind schematic bank from 56 to 112 distinct stations in 28 focused groups. Adds gastric architecture, tongue papillae, renal regions and nephron/filtration interfaces, leukocytes, lymphoid details, male ducts and accessory organs, ovarian cycle, uterine tube and endometrium, cervix/vagina and musculoskeletal interfaces. All 56 new de-labelled views visually reviewed. Adds 60-station and all-eligible options, preserves legacy session IDs and order, and keeps authentic source links and labelled feedback available after answering. This is schematic-recognition practice, not a substitute for histological microscopy.
+
+### v1.0.35 — Genuine gastric H&E practical
+Two CC BY 3.0 human gastric mucosal panels (Carrasco & Corvalan 2013, Fig 1) with randomized blind ordering, independent digital zoom, six observations scored after submission, source-linked feedback and sketch prompt. Link from atlas, gastric module, comparison and visual spotter. Original PNGs preserved in source handoff; runtime uses neutral-name JPEGs without cropping. See [microscopy provenance](microscopy-sources/README.md).
