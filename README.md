@@ -435,3 +435,6 @@ The authentic practical now includes gastric and small intestinal routes. Two ad
 
 ### v1.0.38 — Printable atlas workbook
 Build a customized blind paper-based practical using the 112 previously reviewed unlabelled diagrams, or choose guided sketching from all 901 atlas diagrams and 76 general modules. Generates up to 12 unique station pages with matching form code, clear drawing space, printable student and key previews, and separately downloadable self-contained HTML documents. Answer key includes source-linked rubric and interpretation traps. No private textbook material enters workbooks; no study record mutation. Open saved HTML offline and print or save as PDF using browser print.
+
+### v1.0.39 — Human spatial marrow microenvironment
+14 new original diagrams and 16 explained MCQs: tissue preparation, stromal/mural endothelial phenotypes, human peri-adipocytic HSPCs and arterio-endosteal myelopoiesis, 2026 human 3D clearing and age-related CAR proximity, IL15 human expression versus animal functional evidence, and AML-associated blast/MSC neighborhoods. Human primary literature links, visual listening, and editable PlantUML. This is an explanatory atlas, not reconstructed patient tissue or a diagnostic tool.

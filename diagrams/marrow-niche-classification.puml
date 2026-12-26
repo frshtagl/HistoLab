@@ -1,0 +1,23 @@
+@startmindmap
+skinparam backgroundColor #FFF8F3
+skinparam defaultFontName SansSerif
+* Human bone marrow spatial niche
+** Evidence and techniques
+*** Preserved spatial imaging
+*** Single-cell phenotype
+*** Culture and functional assays
+** Molecular compartments
+*** CXCL12 / LEPR / PDGFRA stroma
+*** RGS5 / PDGFRB mural cells
+*** Arterial and sinusoidal EC states
+** Spatial neighborhoods
+*** Osteo / Fibro-MSC endosteal
+*** Adipo / THY1 more central
+*** Early HSPCs near adipocytes
+*** Early myeloid arterio-endosteal
+** 3D and clinical evidence
+*** Reticular stromal processes
+*** Age-related proximity change
+*** IL15 expression vs mouse mechanism
+*** AML blast / MSC co-enrichment
+@endmindmap
