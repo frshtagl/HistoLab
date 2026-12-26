@@ -390,3 +390,6 @@ Continuous local-only TTS tours across every general atlas module, with active a
 
 ### v1.0.23 — Nasal respiratory mucosa and sinuses
 Fourteen source-linked stations and sixteen explained questions on turbinate, septal swell body, sinus epithelium, vascular/glandular architecture, rare epithelial populations, inflammatory polyps and nasal ciliary ultrastructure. Includes visual listening tours and editable PlantUML.
+
+### v1.0.24 — Cutaneous secretory gland microarchitecture
+Fourteen new diagrams and sixteen explained questions: eccrine coil and acrosyringium, clear/dark cell ultrastructure, myoepithelial support, duct transport, axillary apocrine outlets and antigen profiles, sebocyte differentiation, follicular pathology in hidradenitis, and disputed apoeccrine identity. Includes human source links, visual listening and editable PlantUML.
