@@ -26,6 +26,12 @@ if(edition==='private'){
 }
 const assets=await runtimeAssets(sourceRoot,privateFigures);
 const sourceFiles=['package.json','README.md','MIGRATION.md','worker.js','server.mjs','.env.example','.gitignore','scripts/build.mjs','scripts/runtime-assets.mjs','scripts/export-release.mjs','scripts/verify-release.mjs','scripts/export-static.mjs','scripts/verify-static.mjs','scripts/export-listening.mjs','scripts/render-follicle.py','scripts/render-parathyroid.py','scripts/render-tg-retention.py','scripts/render-folliculogenesis.py','scripts/render-vascular-walls.py','scripts/render-lymphatic-valves.py','scripts/validate-lymphatic-valves.py','masters/HistoLab-lymphatic-cutaways.blend','masters/README-lymphatic.md','scripts/render-endometrial-network.py','scripts/test.mjs'];
+sourceFiles.push('scripts/recover-blender-masters.py','scripts/validate-recovered-master.py','masters/README-recovered.md','masters/recovery-report.json');
+// Editable legacy master checkpoints are deliberately excluded from runtime.
+// A fresh source clone includes all checkpoint binaries; fail if any is missing.
+for(const f of ['thyroid-follicle.blend','parathyroid.blend','folliculogenesis.blend','tg-secretory-pathway.blend','vascular-wall-cutaways.blend','endometrial-gland-network.blend']){
+ sourceFiles.push('masters/'+f)
+}
 if(edition==='public')sourceFiles.push('.nojekyll');
 const files=[...new Set([...assets,...sourceFiles])].sort();
 // Keep real secrets, host-specific deployment credentials, Git metadata, build artifacts and learner records out.

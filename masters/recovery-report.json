@@ -1,0 +1,154 @@
+[
+  {
+    "file": "thyroid-follicle.blend",
+    "bytes": 233259,
+    "sha256": "b631ce2c7c9a65cb3ba7117cecf9843d95c0dfc3801f717911e6a50d0c34b6fb",
+    "blender": "4.3.2",
+    "scenes": [
+      {
+        "scene": "Scene",
+        "objects": 145,
+        "meshes": 138,
+        "vertices": 11169,
+        "camera": "Teaching camera | cutaway",
+        "animated_objects": 1
+      }
+    ]
+  },
+  {
+    "file": "parathyroid.blend",
+    "bytes": 269408,
+    "sha256": "7f0628581b9ddfeefa82f58523a1355375e8db1c53a31625cf4db15b11e589f3",
+    "blender": "4.3.2",
+    "scenes": [
+      {
+        "scene": "Scene",
+        "objects": 129,
+        "meshes": 122,
+        "vertices": 27002,
+        "camera": "Teaching camera | parathyroid cords",
+        "animated_objects": 0
+      }
+    ]
+  },
+  {
+    "file": "folliculogenesis.blend",
+    "bytes": 388147,
+    "sha256": "c3ccca260c60070c7e41f4e32961f4f698169a44fc0b27e5f9555174ab531e13",
+    "blender": "4.3.2",
+    "scenes": [
+      {
+        "scene": "01 | Pre-colloid epithelial precursors",
+        "objects": 70,
+        "meshes": 66,
+        "vertices": 37636,
+        "camera": "Teaching cutaway camera",
+        "animated_objects": 0
+      },
+      {
+        "scene": "02 | Extracellular cleft \u00b7 conceptual",
+        "objects": 58,
+        "meshes": 54,
+        "vertices": 11045,
+        "camera": "Teaching cutaway camera.001",
+        "animated_objects": 0
+      },
+      {
+        "scene": "03 | Nascent colloid-containing follicle",
+        "objects": 109,
+        "meshes": 102,
+        "vertices": 13925,
+        "camera": "Teaching cutaway camera.002",
+        "animated_objects": 0
+      }
+    ]
+  },
+  {
+    "file": "tg-secretory-pathway.blend",
+    "bytes": 287566,
+    "sha256": "81e0d554c2cbe56f6dd1c8bc023891958e9d49e69eee5875566e72a2f6ea0c91",
+    "blender": "4.3.2",
+    "scenes": [
+      {
+        "scene": "01 | Normal Tg secretory route",
+        "objects": 170,
+        "meshes": 157,
+        "vertices": 16138,
+        "camera": "Matched oblique teaching camera",
+        "animated_objects": 0
+      },
+      {
+        "scene": "02 | ER retention teaching example",
+        "objects": 180,
+        "meshes": 167,
+        "vertices": 16278,
+        "camera": "Matched oblique teaching camera.001",
+        "animated_objects": 0
+      }
+    ]
+  },
+  {
+    "file": "vascular-wall-cutaways.blend",
+    "bytes": 320078,
+    "sha256": "6d2e61305ba1a7fa96caabed7c315e1235f543a72b3e91d7ef30f5cd498f87ea",
+    "blender": "4.3.2",
+    "scenes": [
+      {
+        "scene": "01 | Elastic vascular wall cutaway",
+        "objects": 175,
+        "meshes": 171,
+        "vertices": 24092,
+        "camera": "Matched top-oblique cutaway",
+        "animated_objects": 0
+      },
+      {
+        "scene": "02 | Muscular vascular wall cutaway",
+        "objects": 136,
+        "meshes": 132,
+        "vertices": 14316,
+        "camera": "Matched top-oblique cutaway.001",
+        "animated_objects": 0
+      },
+      {
+        "scene": "03 | Large-Vein vascular wall cutaway",
+        "objects": 154,
+        "meshes": 150,
+        "vertices": 14876,
+        "camera": "Matched top-oblique cutaway.002",
+        "animated_objects": 0
+      }
+    ]
+  },
+  {
+    "file": "endometrial-gland-network.blend",
+    "bytes": 8042759,
+    "sha256": "f09efe46ae6ef2b9fb5f36df4869a8060ffb86431467d5593e9492cada402fa0",
+    "blender": "4.3.2",
+    "scenes": [
+      {
+        "scene": "01 | Human basal gland network - isolated 3D",
+        "objects": 22,
+        "meshes": 18,
+        "vertices": 178640,
+        "camera": "Teaching camera",
+        "animated_objects": 0
+      },
+      {
+        "scene": "02 | Functional layer - transverse section",
+        "objects": 191,
+        "meshes": 187,
+        "vertices": 32162,
+        "camera": "Teaching camera.001",
+        "animated_objects": 0
+      },
+      {
+        "scene": "03 | Basal layer - transverse section",
+        "objects": 109,
+        "meshes": 105,
+        "vertices": 41148,
+        "camera": "Teaching camera.002",
+        "animated_objects": 0
+      }
+    ]
+  }
+]

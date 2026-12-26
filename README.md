@@ -414,3 +414,6 @@ Fourteen original diagrams and 16 explained questions, editable PlantUML and sou
 
 ### v1.0.31 — Original Blender lymphatic valve teaching cutaways
 Three matched rendered views and a silent illustrative valve cycle, with editable Blender source generation and reopen validation. The capillary matrix attachment and two opposite valve configurations are illustrative rather than measured.
+
+### v1.0.32 — Editable Blender source recovery
+Regenerated six earlier anatomy masters (13 scenes) from their original builders, reopened and validated each with Blender 4.3.2. The existing lymphatic master and all published renders remain unchanged. See [recovery instructions](masters/README-recovered.md) and the [verification report](masters/recovery-report.json). All seven masters are required in source backups, never in the runtime or static web export; the original builders remain reproducible.
