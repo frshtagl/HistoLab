@@ -351,3 +351,7 @@ Fourteen original stations, sixteen explained MCQs and editable PlantUML cover r
 ### v1.0.11 — Hippocampus and dentate gyrus
 
 Fourteen original histology stations with human microscopic evidence, sixteen explained questions and editable PlantUML map. Human CA fields, dentate strata, axonal pathways, neurogenesis uncertainty and ILAE hippocampal sclerosis.
+
+### v1.0.12 — Spinal cord
+
+Fourteen original stations, sixteen explained questions and editable PlantUML map: segmental histology, Rexed laminae, sensory and motor nuclei, root entry, adult central canal variation, human developmental biology and neuropathology.
