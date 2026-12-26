@@ -961,3 +961,22 @@ const arMerged=mergeRecall(arRs,{v:1,records:{[arRa]:arHard,[arRb]:rateRecall(ar
 assert.deepEqual(arMerged.records[arRa],arAgain);assert.equal(arMerged.records[arRb].interval,4*arRd);assert.deepEqual(arMerged.records[arRc],arHard);
 assert.equal((await worker.fetch(req('/atlas-recall.js'))).status,200);
 console.log('PASS: 112 spaced recall cards, exact due boundaries, bounded intervals, scoped selection, validated backups, non-destructive newer-only merge.');
+
+import {largeIntestineSpecimens,largeIntestineOrder,largeIntestineGrade} from '../large-intestine-practical.js';
+assert.equal(largeIntestineSpecimens.length,2);
+for(const random of [()=>0,()=>.99]){
+ const order=largeIntestineOrder(random);assert.notEqual(order[0].id,order[1].id);
+ assert.equal(largeIntestineGrade(order,[{},{}]).answered,0);
+ const correct=order.map(({region,feature,context})=>({region,feature,context}));
+ assert.deepEqual([largeIntestineGrade(order,correct).correct,largeIntestineGrade(order,correct).answered],[6,6]);
+ const wrong=correct.map(x=>Object.fromEntries(Object.entries(x).map(([k,v])=>[k,2+v])));
+ assert.deepEqual([largeIntestineGrade(order,wrong).correct,largeIntestineGrade(order,wrong).answered],[0,6]);
+ assert.equal(largeIntestineGrade(order,[{region:4},{}]).answered,0);
+}
+for(const specimen of largeIntestineSpecimens){
+ assert.match(specimen.file,/^assets\/micrographs\/large-intestine-0[12]\.jpg$/);
+ for(const [file,hash] of [[specimen.file,specimen.sha256],[specimen.original,specimen.originalSha256]])assert.equal(gastricHash('sha256').update(await gastricRead(file)).digest('hex'),hash);
+ const response=await worker.fetch(req('/'+specimen.file));assert.equal(response.status,200);assert.match(response.headers.get('content-type'),/image\/jpeg/);
+}
+assert.equal((await worker.fetch(req('/large-intestine-practical.js'))).status,200);
+console.log('PASS: human colon and appendix microscopy pair, blind randomized order, full/wrong/blank grades, linked original JPEG checksums and licensed runtime versions.');
