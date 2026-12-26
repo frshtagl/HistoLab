@@ -363,3 +363,6 @@ Fourteen original stations, sixteen explained MCQs and a PlantUML map covering l
 ### v1.0.14 — Brainstem microarchitecture
 
 Fourteen original stations, sixteen explained questions and editable PlantUML. Human Nissl, myelin and immunohistochemical atlas data, selected cranial nuclei and fiber systems, pigment-related pathology and fetal development.
+
+### v1.0.15 — Peripheral nerve specialization
+14 original identification stations, 16 explained MCQs, human nerve and endplate microscopy, nerve barrier microanatomy, Remak bundles, repair and biopsy correlations; editable PlantUML.
