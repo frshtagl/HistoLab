@@ -1,0 +1,47 @@
+// Guided listening tours reuse reviewed atlas stations, never upload text to a speech provider.
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+export const stationNarration=p=>[p.title,p.role,'Typical sites: '+p.sites,'Identification points:',...p.points,'Interpretation trap:',p.trap].map(s=>String(s).trim()).filter(Boolean).join('\n');
+export function tourTranscript(m){
+ return [m.title,'HistoLab visual listening tour · original schematics with referenced microscopy',...m.patterns.map((p,i)=>[String(i+1)+'. '+stationNarration(p),'Specimen: '+p.specimen,p.url].join('\n')),'Sources:',...m.sources.map(([title,url])=>title+' — '+url)].join('\n\n');
+}
+export const localEnglishVoices=voices=>voices.filter(v=>v.localService===true&&/^en(?:[-_]|$)/i.test(v.lang));
+export function createTourPlayer({synth,makeUtterance,onState=()=>{},onAdvance=()=>{}}){
+ let epoch=0,mode='ready',current=null,config=null;
+ const emit=(next,status)=>{mode=next;onState(mode,status)};
+ const stop=(status='Stopped.')=>{epoch++;if(current){try{synth.cancel()}catch{}current=null}emit('ready',status)};
+ function play(c){
+  if(!c.voice||!synth||!makeUtterance){emit('ready','No local English speech voice. Use the transcript.');return false}
+  stop('Starting narration…');config=c;const token=++epoch;
+  try{
+   const u=makeUtterance(stationNarration(c.pattern));current=u;u.voice=c.voice;u.lang=c.voice.lang;u.rate=c.rate;
+   u.onstart=()=>{if(token===epoch&&mode==='playing')emit('playing','Reading on this device.')};
+   u.onend=()=>{if(token!==epoch)return;current=null;emit('ready','Station finished.');onAdvance(config)};
+   u.onerror=()=>{if(token!==epoch)return;current=null;emit('ready','Local speech did not complete. Read the transcript or try another voice.')};
+   emit('playing','Starting local narration…');synth.speak(u);return true;
+  }catch{current=null;emit('ready','Local speech is unavailable. Use the transcript.');return false}
+ }
+ function pause(){if(mode==='playing'&&current){try{synth.pause();emit('paused','Paused.')}catch{stop('Pause unavailable.')}}}
+ function resume(){if(mode==='paused'&&current){try{synth.resume();emit('playing','Resuming narration…')}catch{stop('Resume unavailable.')}}}
+ return {play,pause,resume,stop,get mode(){return mode}};
+}
+export function renderAtlasListening(page,modules,moduleId,patternId,setDispose){
+ const m0=modules.find(m=>m.id===moduleId)||modules[0];let m=m0,i=Math.max(0,m.patterns.findIndex(p=>p.id===patternId)),rate=1,auto=true,voices=[],selectedVoice='',disposed=false;
+ const synth=window.speechSynthesis,available=Boolean(synth&&window.SpeechSynthesisUtterance),$=s=>page.querySelector(s);
+ const getVoice=()=>voices.find(v=>v.voiceURI===selectedVoice)||null;
+ const groupList=[...new Set(modules.map(m=>m.group))];
+ page.innerHTML='<a class="back-link" href="#atlas">← Atlas catalogue</a><div class="eyebrow">VISUAL LISTENING STUDIO</div><h1>Listen. Look. Identify.</h1><p class="lead">Study the atlas one annotated diagram at a time. Use continuous on-device narration or read the same transcripts silently.</p><div class="card tour-header"><div><span class="pill">GUIDED ATLAS TOUR</span><h2>'+modules.length+' teaching units</h2><p>'+modules.reduce((n,x)=>n+x.patterns.length,0)+' visual stations, drawn from existing reviewed lessons. The thyroid listening studio remains separate.</p></div><div><label for="tourModule">Teaching unit</label><select id="tourModule">'+groupList.map(g=>'<optgroup label="'+esc(g)+'">'+modules.filter(x=>x.group===g).map(x=>'<option value="'+esc(x.id)+'">'+esc(x.title)+'</option>').join('')+'</optgroup>').join('')+'</select><label for="tourStation">Station</label><select id="tourStation"></select></div></div><section class="card section tour-stage"><div><div class="row tour-counter"><span class="pill" id="tourCount"></span><span class="muted" id="tourTag"></span></div><div class="bar"><span id="tourBar"></span></div><div class="tour-graphic" id="tourGraphic"></div><p class="muted" id="tourCaption"></p></div><div><h2 id="tourTitle"></h2><p id="tourRole"></p><p class="muted" id="tourSite"></p><h3>Identification points</h3><ol id="tourPoints"></ol><div class="feedback"><strong>Interpretation trap</strong><p id="tourTrap"></p></div><div class="row" id="tourLinks"></div></div></section><section class="card section tour-controls"><div><h2>Playback</h2><div class="row"><button id="tourPrev">← Previous</button><button class="primary" id="tourPlay">Read aloud</button><button id="tourPause" disabled>Pause</button><button id="tourStop" disabled>Stop</button><button id="tourNext">Next →</button></div><p class="muted" role="status" id="tourStatus"></p></div><div><label for="tourVoice">Local English voice</label><select id="tourVoice"></select><label for="tourRate">Playback speed</label><select id="tourRate"><option value="0.75">0.75× · Slow</option><option value="1" selected>1× · Normal</option><option value="1.25">1.25× · Fast</option></select><label class="tour-check"><input type="checkbox" id="tourAuto" checked> Continue to next station automatically</label></div></section><section class="card section"><div class="row"><h2>Transcript and revision</h2><button id="tourDownload">Download unit transcript (.txt)</button></div><details><summary>Read current station transcript</summary><p id="tourTranscript" class="tour-transcript"></p></details><p class="muted">No speech is sent to an external server; voices marked local by your device are the only selectable voices. If none is installed, the entire visual tour and transcript remain available.</p><a href="#listen">Open original thyroid listening studio →</a></section>';
+ const renderStatus=(mode,message)=>{if(disposed)return;$('#tourStatus').textContent=message;$('#tourPlay').disabled=mode!=='ready'||!getVoice();$('#tourPause').disabled=mode==='ready';$('#tourPause').textContent=mode==='paused'?'Resume':'Pause';$('#tourStop').disabled=mode==='ready'};
+ const player=createTourPlayer({synth,makeUtterance:available?t=>new SpeechSynthesisUtterance(t):null,onState:renderStatus,onAdvance:()=>{if(auto&&i<m.patterns.length-1){i++;draw();play()}else{renderStatus('ready',i===m.patterns.length-1?'Unit complete. Choose another unit or replay this station.':'Station finished.')}}});
+ function refreshVoices(){if(disposed)return;try{voices=available?localEnglishVoices(synth.getVoices()):[]}catch{voices=[]}if(!voices.some(v=>v.voiceURI===selectedVoice))selectedVoice=voices[0]?.voiceURI||'';$('#tourVoice').innerHTML=voices.length?voices.map(v=>'<option value="'+esc(v.voiceURI)+'">'+esc(v.name)+' · '+esc(v.lang)+'</option>').join(''):'<option>No local English voice</option>';$('#tourVoice').disabled=!voices.length;$('#tourVoice').value=selectedVoice||$('#tourVoice').options[0].value;if(player.mode==='ready')renderStatus('ready',voices.length?'Ready. Narration starts only when you press Read aloud.':'No local English speech voice detected. Transcript mode is available.');}
+ function stations(){ $('#tourStation').innerHTML=m.patterns.map((p,j)=>'<option value="'+j+'">'+(j+1)+'. '+esc(p.title)+'</option>').join(''); }
+ function draw(){
+  const p=m.patterns[i];$('#tourModule').value=m.id;$('#tourStation').value=String(i);$('#tourCount').textContent='STATION '+(i+1)+' / '+m.patterns.length;$('#tourTag').textContent=p.tag;$('#tourBar').style.width=100*(i+1)/m.patterns.length+'%';$('#tourGraphic').innerHTML=m.graphic(p.id);$('#tourCaption').textContent=m.graphicCaption;$('#tourTitle').textContent=p.title;$('#tourRole').textContent=p.role;$('#tourSite').textContent='Typical sites: '+p.sites;$('#tourPoints').innerHTML=p.points.map(t=>'<li>'+esc(t)+'</li>').join('');$('#tourTrap').textContent=p.trap;$('#tourLinks').innerHTML='<a href="'+esc(p.url)+'" target="_blank" rel="noopener">'+esc(p.specimen)+' ↗</a><a href="#atlas/'+esc(m.id)+'/'+esc(p.id)+'">Open full lesson →</a>';$('#tourTranscript').textContent=stationNarration(p);$('#tourPrev').disabled=i===0;$('#tourNext').disabled=i===m.patterns.length-1;
+ }
+ function play(){player.play({pattern:m.patterns[i],voice:getVoice(),rate})}
+ function changeStation(j){player.stop('Station changed.');i=j;draw();refreshVoices()}
+ $('#tourModule').onchange=()=>{player.stop();m=modules.find(x=>x.id===$('#tourModule').value)||m;i=0;stations();draw();refreshVoices()};
+ $('#tourStation').onchange=()=>changeStation(Number($('#tourStation').value));$('#tourPrev').onclick=()=>{if(i>0)changeStation(i-1)};$('#tourNext').onclick=()=>{if(i<m.patterns.length-1)changeStation(i+1)};
+ $('#tourPlay').onclick=play;$('#tourPause').onclick=()=>player.mode==='paused'?player.resume():player.pause();$('#tourStop').onclick=()=>player.stop();$('#tourVoice').onchange=()=>{player.stop();selectedVoice=$('#tourVoice').value;refreshVoices()};$('#tourRate').onchange=()=>{player.stop('Speed changed. Press Read aloud.');rate=Number($('#tourRate').value);refreshVoices()};$('#tourAuto').onchange=()=>{auto=$('#tourAuto').checked};
+ $('#tourDownload').onclick=()=>{const url=URL.createObjectURL(new Blob([tourTranscript(m)],{type:'text/plain;charset=utf-8'}));const a=document.createElement('a');a.href=url;a.download='HistoLab-'+m.id+'-listening.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),1000)};
+ stations();draw();refreshVoices();if(available)synth.addEventListener('voiceschanged',refreshVoices);setDispose(()=>{disposed=true;player.stop();if(available)synth.removeEventListener('voiceschanged',refreshVoices)});
+}

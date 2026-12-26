@@ -721,3 +721,16 @@ const retry=retryMixed(mixedDraft,mixedBank,()=>.4);assert.equal(retry.items.len
 assert.ok(!validMixedSession({...mixedDraft,items:[mixedDraft.items[0],mixedDraft.items[0]]},mixedBank));assert.ok(!validMixedSession({...mixedDraft,items:[{id:'unknown',order:[0,1,2,3],answer:null}]},mixedBank));
 assert.equal((await worker.fetch(req('/mixed-practice.js'))).status,200);
 console.log('PASS: atlas-wide mixed retrieval across existing question bank, balanced system coverage, scoped sessions, stable answer order, grading and missed-only retry.');
+
+import {stationNarration,tourTranscript,localEnglishVoices,createTourPlayer} from '../atlas-listening.js';
+const tour=atlasModules.find(m=>m.id==='musculoskeletal-disc'),tourText=tourTranscript(tour);
+assert.ok(tourText.includes(tour.title)&&tourText.includes(tour.patterns[0].url));
+for(const m of atlasModules){const t=tourTranscript(m);for(const p of m.patterns){assert.ok(stationNarration(p).includes(p.title)&&stationNarration(p).includes(p.trap)&&p.points.every(x=>stationNarration(p).includes(x)));assert.ok(t.includes(p.url)&&t.includes(p.title))}}
+const fakeVoices=[{lang:'en-US',localService:true,voiceURI:'en'},{lang:'en-GB',localService:false,voiceURI:'remote'},{lang:'ur-PK',localService:true,voiceURI:'ur'}];assert.deepEqual(localEnglishVoices(fakeVoices),[fakeVoices[0]]);
+let testU,played=0,paused=0,resumed=0,cancelled=0,advanced=0,lastTourStatus='';
+const tourPlayer=createTourPlayer({synth:{speak:u=>{testU=u;played++},pause:()=>paused++,resume:()=>resumed++,cancel:()=>cancelled++},makeUtterance:text=>({text}),onAdvance:()=>advanced++,onState:(_,s)=>lastTourStatus=s});
+assert.equal(tourPlayer.play({pattern:tour.patterns[0],voice:null,rate:1}),false);assert.match(lastTourStatus,/No local/);
+assert.equal(tourPlayer.play({pattern:tour.patterns[0],voice:fakeVoices[0],rate:0.75}),true);assert.equal(testU.rate,0.75);assert.equal(played,1);assert.equal(tourPlayer.mode,'playing');tourPlayer.pause();assert.equal(paused,1);assert.equal(tourPlayer.mode,'paused');tourPlayer.resume();assert.equal(resumed,1);assert.equal(tourPlayer.mode,'playing');const stale=testU;tourPlayer.stop();stale.onend();assert.equal(cancelled,1);assert.equal(advanced,0);
+tourPlayer.play({pattern:tour.patterns[1],voice:fakeVoices[0],rate:1});testU.onend();assert.equal(advanced,1);assert.equal(tourPlayer.mode,'ready');tourPlayer.play({pattern:tour.patterns[2],voice:fakeVoices[0],rate:1});testU.onerror();assert.match(lastTourStatus,/did not complete/);assert.equal(advanced,1);
+assert.equal((await worker.fetch(req('/atlas-listening.js'))).status,200);
+console.log('PASS: complete source-linked atlas audio-tour transcripts, local-only voice selection, pause/resume, cancellation, stale callbacks, error fallback and end-of-station advancement.');

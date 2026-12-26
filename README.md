@@ -384,3 +384,6 @@ Interleaved study and exam sessions from the existing 1,018 explained questions;
 
 ### v1.0.21 — Intervertebral disc and endplates
 Fourteen original histology stations and sixteen explained questions covering annular lamellae, nucleus matrix, developmental phenotype, endplate diffusion and degeneration. Human tissue references and editable PlantUML.
+
+### v1.0.22 — Atlas visual listening tours
+Continuous local-only TTS tours across every general atlas module, with active anatomical diagram, station navigation, playback speed and pause/resume, visible identification points and source-linked downloadable unit transcripts. No new questions or duplicated teaching content. Thyroid listening studio retained.
