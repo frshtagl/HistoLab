@@ -74,7 +74,8 @@ import {lymphatics} from './modules/lymphatics.js';
 import {tendon} from './modules/tendon.js';
 import {islets} from './modules/islets.js';
 import {hepaticNiche} from './modules/hepatic-niche.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal,skinGlands,islets,tendon,lymphatics,hepaticNiche];
+import {cutaneousSensory} from './modules/cutaneous-sensory.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces,brainstem,peripheralNerve,deepNuclei,hairNail,synovialJoint,larynx,disc,nasal,skinGlands,islets,tendon,lymphatics,hepaticNiche,cutaneousSensory];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
@@ -92,7 +93,7 @@ export const atlasSections=[
   {id:'musculoskeletal-joint',title:'Synovial joints and entheses',status:'available',desc:'Joint capsule, synovium, meniscus and attachments',href:'#atlas/musculoskeletal-joint'},
   {id:'musculoskeletal-tendon',title:'Tendon and myotendinous junction',status:'available',desc:'Fascicles, junctional folds, stromal cell states and clinical interfaces',href:'#atlas/musculoskeletal-tendon'},
   {id:'musculoskeletal-disc',title:'Intervertebral disc',status:'available',desc:'Annular lamellae, nucleus, cartilage endplates and degeneration',href:'#atlas/musculoskeletal-disc'},
-  {id:'integument',title:'Integumentary system',status:'available',desc:'Three units · skin, hair, nail and secretory glands',href:'#atlas/integument'},
+  {id:'integument',title:'Integumentary system',status:'available',desc:'Four units · skin, appendages, glands and sensory corpuscles',href:'#atlas/integument'},
   {id:'cardiovascular',title:'Cardiovascular',status:'available',desc:'Four units · vascular walls, microcirculation, heart and lymphatics',href:'#atlas/cardiovascular-vessels'},
   {id:'blood-immune',title:'Blood & lymphoid organs',status:'available',desc:'Six units · blood, marrow, lymph node, spleen, thymus and MALT',href:'#atlas/blood-erythrocytes-granulocytes'},
   {id:'respiratory',title:'Respiratory',status:'available',desc:'Four units · nasal mucosa, airways, alveoli and vocal fold',href:'#atlas/respiratory-airways'},

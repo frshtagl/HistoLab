@@ -426,3 +426,6 @@ Doubles the curated blind schematic bank from 56 to 112 distinct stations in 28 
 
 ### v1.0.35 — Genuine gastric H&E practical
 Two CC BY 3.0 human gastric mucosal panels (Carrasco & Corvalan 2013, Fig 1) with randomized blind ordering, independent digital zoom, six observations scored after submission, source-linked feedback and sketch prompt. Link from atlas, gastric module, comparison and visual spotter. Original PNGs preserved in source handoff; runtime uses neutral-name JPEGs without cropping. See [microscopy provenance](microscopy-sources/README.md).
+
+### v1.0.36 — Human cutaneous sensory microanatomy
+14 original visual stations and 16 explained questions on human Merkel and Meissner interfaces, Pacinian molecular compartments, sparse Ruffini profiles, developmental detection of PIEZO2, synaptophysin, ageing and human genetic evidence. Source-linked visual listening and editable PlantUML mind map. Marker localization is not equivalent to tested function.
