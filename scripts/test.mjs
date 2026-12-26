@@ -941,3 +941,23 @@ for(const item of sensoryModels.items){
  let bytes=new Uint8Array(await response.arrayBuffer());assert.ok(bytes.length>12000&&bytes.length<400000);assert.equal(bytes[0],255);assert.equal(bytes[1],216);
 }
 console.log('PASS: three original sensory corpuscle Blender cutaways and linked identification stations.');
+
+import {recallDelay,rateRecall,parseRecall,mergeRecall,recallPool,recallQueue as atlasRecallQueue} from '../atlas-recall.js';
+const arRt=1700000000000,arRd=86400000,arRa=sbank[0].id,arRb=sbank[1].id,arRc=sbank[2].id;
+const arAgain=rateRecall(null,'again',arRt),arHard=rateRecall(null,'hard',arRt),arGood=rateRecall(null,'good',arRt);
+assert.equal(arAgain.dueAt,arRt+600000);assert.equal(arHard.dueAt,arRt+arRd);assert.equal(arGood.dueAt,arRt+2*arRd);
+assert.equal(recallDelay(arGood,'good'),4*arRd);assert.equal(recallDelay({interval:28*arRd},'good'),30*arRd);
+assert.equal(rateRecall(arGood,'again',arRt+arRd).reviews,2);
+const arRs={v:1,records:{[arRa]:arAgain,[arRb]:arGood}};
+assert.deepEqual(parseRecall(JSON.stringify(arRs),sbank),arRs);
+assert.equal(recallPool(sbank,arRs.records,'all',arRt).later.length,2);
+assert.equal(recallPool(sbank,arRs.records,'all',arRt+600000).due[0].id,arRa);
+assert.equal(atlasRecallQueue(sbank,arRs.records,{now:arRt+600000,size:4})[0].id,arRa);
+assert.equal(atlasRecallQueue(sbank,arRs.records,{now:arRt,size:4,newCards:false}).length,0);
+assert.equal(atlasRecallQueue(sbank,{}, {group:sbank[0].group,size:20}).length,4);
+assert.throws(()=>parseRecall({v:1,records:{[arRa]:{...arAgain,dueAt:0}}},sbank));
+assert.throws(()=>parseRecall({v:1,records:{unknown:arAgain}},sbank));
+const arMerged=mergeRecall(arRs,{v:1,records:{[arRa]:arHard,[arRb]:rateRecall(arGood,'good',arRt+3*arRd),[arRc]:arHard}},sbank);
+assert.deepEqual(arMerged.records[arRa],arAgain);assert.equal(arMerged.records[arRb].interval,4*arRd);assert.deepEqual(arMerged.records[arRc],arHard);
+assert.equal((await worker.fetch(req('/atlas-recall.js'))).status,200);
+console.log('PASS: 112 spaced recall cards, exact due boundaries, bounded intervals, scoped selection, validated backups, non-destructive newer-only merge.');
