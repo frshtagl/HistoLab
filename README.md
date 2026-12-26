@@ -366,3 +366,6 @@ Fourteen original stations, sixteen explained questions and editable PlantUML. H
 
 ### v1.0.15 — Peripheral nerve specialization
 14 original identification stations, 16 explained MCQs, human nerve and endplate microscopy, nerve barrier microanatomy, Remak bundles, repair and biopsy correlations; editable PlantUML.
+
+### v1.0.16 — Basal ganglia and thalamus
+14 original identification stations, 16 explained questions, human Golgi, Nissl, AChE and immunohistochemical studies, marker-based compartments, LGN lamination and Huntington disease comparison. Editable PlantUML.
