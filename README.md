@@ -372,3 +372,6 @@ Fourteen original stations, sixteen explained questions and editable PlantUML. H
 
 ### v1.0.17 — Hair follicles and nail unit
 14 original identification stations; 16 explained MCQs; scalp slides, human hair-cycle and keratin studies, clinical biopsy distinctions, nail matrix, bed and barrier histology. Editable PlantUML.
+
+### v1.0.18 — Synovial joints and entheses
+14 original stations, 16 explained MCQs, human synovial markers, meniscus vascularity, osteochondral junction, attachments, bursae and OA/RA/PRG4 correlations. Editable PlantUML.
