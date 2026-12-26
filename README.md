@@ -355,3 +355,7 @@ Fourteen original histology stations with human microscopic evidence, sixteen ex
 ### v1.0.12 — Spinal cord
 
 Fourteen original stations, sixteen explained questions and editable PlantUML map: segmental histology, Rexed laminae, sensory and motor nuclei, root entry, adult central canal variation, human developmental biology and neuropathology.
+
+### v1.0.13 — Meninges and CNS interfaces
+
+Fourteen original stations, sixteen explained MCQs and a PlantUML map covering leptomeninges, dural cleavage, choroid plexus, ventricular ependyma, CSF drainage, differential barrier structure and clinically relevant pathology.

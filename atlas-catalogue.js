@@ -60,13 +60,14 @@ import {cerebellum} from './modules/cerebellum.js';
 import {cortex} from './modules/cortex.js';
 import {hippocampus} from './modules/hippocampus.js';
 import {spinalCord} from './modules/spinal-cord.js';
-export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord];
+import {cnsInterfaces} from './modules/cns-interfaces.js';
+export const atlasModules=[epithelium,glandularEpithelium,epithelialUltrastructure,connectiveTissue,cartilage,bone,muscle,nervous,skin,stomach,esophagus,oral,smallIntestine,largeIntestine,salivary,hepatic,pancreatic,airways,alveolar,vessels,microvascular,heart,blood,marrow,lymphNode,spleen,thymus,malt,kidney,glomerulus,nephron,urinaryTract,testis,maleDucts,maleGlands,ovary,ovarianCycle,uterineTube,uterus,cervixVagina,placenta,fetalMembranes,mammary,pituitary,adrenal,parathyroid,pineal,retina,anteriorEye,lensCiliary,cochlea,vestibular,olfactory,taste,middleEar,tooth,odontogenesis,cerebellum,cortex,hippocampus,spinalCord,cnsInterfaces];
 export const atlasSections=[
  {title:'Basic tissues',description:'Start with the four tissue families that build every organ.',items:[
   {id:'epithelium',title:'Epithelium',status:'available',desc:'Three units · lining, glands and ultrastructure',href:'#atlas/epithelium'},
   {id:'connective',title:'Connective tissue',status:'available',desc:'Three units · matrix, adipose, cartilage and bone',href:'#atlas/connective'},
   {id:'muscle',title:'Muscle tissue',status:'available',desc:'One unit · skeletal, cardiac and smooth muscle',href:'#atlas/muscle'},
-  {id:'nervous',title:'Nervous tissue',status:'available',desc:'Five units · nervous tissue, cerebellum, neocortex, hippocampus and spinal cord',href:'#atlas/nervous'}]},
+  {id:'nervous',title:'Nervous tissue',status:'available',desc:'Six units · nervous tissue, cerebellum, neocortex, hippocampus, spinal cord and CNS interfaces',href:'#atlas/nervous'}]},
  {title:'Endocrine system',description:'The original complete teaching prototype remains accessible.',items:[
   {id:'thyroid',title:'Thyroid gland',status:'available',desc:'Complete first module · established learning studio',href:'#learn'},
   {id:'endocrine-pituitary',title:'Pituitary gland',status:'available',desc:'One unit · cell lineages, neural lobe and portal circulation',href:'#atlas/endocrine-pituitary'},
